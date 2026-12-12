@@ -69,7 +69,7 @@ export function Hero() {
         .to(".hero-tech", { autoAlpha: 1, duration: 0.6 }, "-=0.4")
         .to(".scroll-cue", { autoAlpha: 1, duration: 0.5 }, "-=0.25");
 
-      gsap.to(".hero-portrait", {
+      gsap.to(".hero__visual", {
         ease: "none",
         scrollTrigger: {
           end: "bottom top",

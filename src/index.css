@@ -387,6 +387,12 @@ video {
   margin-left: 0.5rem;
 }
 
+.nav-cta:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .hero-section {
   display: grid;
   isolation: isolate;
@@ -514,6 +520,7 @@ video {
   align-content: center;
   display: grid;
   gap: 1.25rem;
+  isolation: isolate;
   justify-items: center;
   min-height: 520px;
   position: relative;
@@ -527,6 +534,7 @@ video {
   max-width: min(420px, 100%);
   position: relative;
   width: 100%;
+  z-index: 0;
 }
 
 .hero-portrait::before {
@@ -558,6 +566,8 @@ video {
   margin: 0;
   max-width: 420px;
   padding: 0;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-tech li {
