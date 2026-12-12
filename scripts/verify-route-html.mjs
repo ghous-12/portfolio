@@ -122,6 +122,40 @@ for (const expectation of expectations) {
   }
 }
 
+{
+  const html = readFileSync(join(rootDir, "dist/404.html"), "utf8");
+  const checks = [
+    ["no canonical", !/rel=["']canonical["']/i.test(html)],
+    ["noindex", /content=["']noindex,\s*follow["']/i.test(html)],
+    ["title", /<title>Page not found \| Syed Ghous<\/title>/i.test(html)],
+    ["absolute assets", /src=["']\/assets\/[^"']+\.js["']/i.test(html)],
+    ["root div", /id=["']root["']/.test(html)],
+  ];
+  const failures = checks.filter(([, ok]) => !ok).map(([name]) => name);
+  if (failures.length) {
+    failed = true;
+    console.error(`FAIL dist/404.html: ${failures.join(", ")}`);
+  } else {
+    console.log("OK   dist/404.html");
+  }
+}
+
+{
+  const vercel = JSON.parse(readFileSync(join(rootDir, "vercel.json"), "utf8"));
+  const rewrites = vercel.rewrites || [];
+  const hasCatchAll = rewrites.some(
+    (rule) =>
+      rule.source === "/(.*)" &&
+      (rule.destination === "/index.html" || rule.destination === "index.html"),
+  );
+  if (hasCatchAll) {
+    failed = true;
+    console.error("FAIL vercel.json still contains catch-all rewrite to index.html");
+  } else {
+    console.log("OK   vercel.json has no catch-all SPA rewrite");
+  }
+}
+
 if (failed) {
   process.exit(1);
 }

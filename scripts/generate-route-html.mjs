@@ -174,17 +174,51 @@ function replaceAttrValue(html, pattern, value, label) {
   return html.replace(pattern, `$1${escapeAttr(value)}$3`);
 }
 
-function applyRouteMeta(html, page) {
+function applySharedMeta(html, { title, description }) {
   let next = html;
 
-  next = replaceTitle(next, page.title);
+  next = replaceTitle(next, title);
 
   next = replaceAttrValue(
     next,
     /(<meta\s[^>]*name=["']description["'][^>]*content=["'])([^"']*)(["'])/i,
-    page.description,
+    description,
     "meta description",
   );
+
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*property=["']og:title["'][^>]*content=["'])([^"']*)(["'])/i,
+    title,
+    "og:title",
+  );
+
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*property=["']og:description["'][^>]*content=["'])([^"']*)(["'])/i,
+    description,
+    "og:description",
+  );
+
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*name=["']twitter:title["'][^>]*content=["'])([^"']*)(["'])/i,
+    title,
+    "twitter:title",
+  );
+
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*name=["']twitter:description["'][^>]*content=["'])([^"']*)(["'])/i,
+    description,
+    "twitter:description",
+  );
+
+  return next;
+}
+
+function applyRouteMeta(html, page) {
+  let next = applySharedMeta(html, page);
 
   next = replaceAttrValue(
     next,
@@ -200,34 +234,6 @@ function applyRouteMeta(html, page) {
     "og:url",
   );
 
-  next = replaceAttrValue(
-    next,
-    /(<meta\s[^>]*property=["']og:title["'][^>]*content=["'])([^"']*)(["'])/i,
-    page.title,
-    "og:title",
-  );
-
-  next = replaceAttrValue(
-    next,
-    /(<meta\s[^>]*property=["']og:description["'][^>]*content=["'])([^"']*)(["'])/i,
-    page.description,
-    "og:description",
-  );
-
-  next = replaceAttrValue(
-    next,
-    /(<meta\s[^>]*name=["']twitter:title["'][^>]*content=["'])([^"']*)(["'])/i,
-    page.title,
-    "twitter:title",
-  );
-
-  next = replaceAttrValue(
-    next,
-    /(<meta\s[^>]*name=["']twitter:description["'][^>]*content=["'])([^"']*)(["'])/i,
-    page.description,
-    "twitter:description",
-  );
-
   const canonicalCount = (next.match(/rel=["']canonical["']/gi) || []).length;
   if (canonicalCount !== 1) {
     throw new Error(
@@ -236,6 +242,47 @@ function applyRouteMeta(html, page) {
   }
 
   return next;
+}
+
+function applyNotFoundMeta(html, { title, description }) {
+  let next = applySharedMeta(html, { title, description });
+
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*name=["']robots["'][^>]*content=["'])([^"']*)(["'])/i,
+    "noindex, follow",
+    "robots meta",
+  );
+
+  // Avoid advertising the homepage as the canonical of unknown URLs.
+  next = next.replace(/\s*<link\s[^>]*rel=["']canonical["'][^>]*\/?>\s*/i, "\n");
+  next = next.replace(
+    /\s*<meta\s[^>]*property=["']og:url["'][^>]*\/?>\s*/i,
+    "\n",
+  );
+
+  if (/rel=["']canonical["']/i.test(next)) {
+    throw new Error("404.html still contains a canonical link");
+  }
+
+  if (!/content=["']noindex,\s*follow["']/i.test(next)) {
+    throw new Error("404.html is missing noindex, follow");
+  }
+
+  return next;
+}
+
+function extractNotFoundPage(constantSource) {
+  const seoBlock = extractObjectBlock(constantSource, "seo");
+  const notFoundBlock = extractNamedChildBlock(seoBlock, "notFound");
+  const title = extractStringProp(notFoundBlock, "title");
+  const description = extractStringProp(notFoundBlock, "description");
+
+  if (!title || !description) {
+    throw new Error("seo.notFound title/description missing");
+  }
+
+  return { title, description };
 }
 
 function outputPathForRoute(path) {
@@ -251,6 +298,13 @@ function main() {
   const templateHtml = readFileSync(distIndexPath, "utf8");
   const constantSource = readFileSync(constantPath, "utf8");
   const pages = buildPages(constantSource);
+  const notFound = extractNotFoundPage(constantSource);
+
+  if (!/src=["']\/assets\//i.test(templateHtml)) {
+    throw new Error(
+      "Built index.html must reference root-absolute /assets/ paths so 404.html works on nested unknown URLs",
+    );
+  }
 
   for (const page of pages) {
     const html = applyRouteMeta(templateHtml, page);
@@ -260,7 +314,14 @@ function main() {
     console.log(`Wrote ${page.path} -> ${outputPath.replace(rootDir, ".")}`);
   }
 
-  console.log(`Generated ${pages.length} route HTML files.`);
+  const notFoundHtml = applyNotFoundMeta(templateHtml, notFound);
+  const notFoundPath = join(rootDir, "dist", "404.html");
+  writeFileSync(notFoundPath, notFoundHtml, "utf8");
+  console.log(`Wrote 404 -> ${notFoundPath.replace(rootDir, ".")}`);
+
+  console.log(
+    `Generated ${pages.length} route HTML files and dist/404.html.`,
+  );
 }
 
 main();
