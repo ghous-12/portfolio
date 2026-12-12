@@ -1,10 +1,36 @@
+import { useRef } from "react";
 import { Container } from "../../shared/Container.jsx";
 import { SectionHeading } from "../../shared/SectionHeading.jsx";
+import { useGsapContext } from "../../../hooks/useGsapContext.js";
 import { education } from "../../../utils/constant.jsx";
 
 export function Education() {
+  const sectionRef = useRef(null);
+
+  useGsapContext(
+    sectionRef,
+    ({ gsap }) => {
+      gsap.fromTo(
+        ".education-card",
+        { autoAlpha: 0, y: 36 },
+        {
+          autoAlpha: 1,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            start: "top 78%",
+            trigger: ".education-list",
+          },
+          stagger: 0.14,
+          y: 0,
+        },
+      );
+    },
+    [],
+  );
+
   return (
-    <section className="section education-section" id="education">
+    <section ref={sectionRef} className="section education-section" id="education">
       <Container>
         <SectionHeading
           align="center"

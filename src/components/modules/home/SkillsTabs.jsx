@@ -11,6 +11,7 @@ import {
 import { Container } from "../../shared/Container.jsx";
 import { SectionHeading } from "../../shared/SectionHeading.jsx";
 import { gsap } from "../../../lib/gsap.js";
+import { useGsapContext } from "../../../hooks/useGsapContext.js";
 import { useReducedMotion } from "../../../hooks/useReducedMotion.js";
 import { skillCategories } from "../../../utils/constant.jsx";
 
@@ -26,9 +27,47 @@ const iconMap = {
 export function SkillsTabs() {
   const [activeIndex, setActiveIndex] = useState(0);
   const panelRef = useRef(null);
+  const sectionRef = useRef(null);
   const tabRefs = useRef([]);
   const reducedMotion = useReducedMotion();
   const activeCategory = skillCategories[activeIndex];
+
+  useGsapContext(
+    sectionRef,
+    ({ gsap: gsapInstance }) => {
+      gsapInstance.fromTo(
+        ".skills-shell",
+        { autoAlpha: 0, y: 32 },
+        {
+          autoAlpha: 1,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: {
+            start: "top 78%",
+            trigger: ".skills-shell",
+          },
+          y: 0,
+        },
+      );
+
+      gsapInstance.fromTo(
+        ".skills-tabs button",
+        { autoAlpha: 0, x: -16 },
+        {
+          autoAlpha: 1,
+          duration: 0.5,
+          ease: "power2.out",
+          scrollTrigger: {
+            start: "top 75%",
+            trigger: ".skills-shell",
+          },
+          stagger: 0.06,
+          x: 0,
+        },
+      );
+    },
+    [],
+  );
 
   useEffect(() => {
     if (reducedMotion || !panelRef.current) {
@@ -40,6 +79,18 @@ export function SkillsTabs() {
         panelRef.current,
         { autoAlpha: 0, x: 18 },
         { autoAlpha: 1, duration: 0.35, ease: "power2.out", x: 0 },
+      );
+
+      gsap.fromTo(
+        ".skill-pill-list li",
+        { autoAlpha: 0, y: 12 },
+        {
+          autoAlpha: 1,
+          duration: 0.4,
+          ease: "power2.out",
+          stagger: 0.04,
+          y: 0,
+        },
       );
     }, panelRef);
 
@@ -74,7 +125,7 @@ export function SkillsTabs() {
   };
 
   return (
-    <section className="section skills-section" id="skills">
+    <section ref={sectionRef} className="section skills-section" id="skills">
       <Container>
         <SectionHeading
           eyebrow="Skills"

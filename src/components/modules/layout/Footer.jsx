@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { FiMail, FiPhone } from "react-icons/fi";
+import { Button } from "../../shared/Button.jsx";
 import { gsap } from "../../../lib/gsap.js";
 import { useReducedMotion } from "../../../hooks/useReducedMotion.js";
 import {
@@ -22,16 +23,32 @@ export function Footer() {
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".footer-word",
-        { autoAlpha: 0.06, y: 48 },
+        ".footer-cta, .footer-meta, .footer-nav, .footer-copy",
+        { autoAlpha: 0, y: 28 },
         {
-          autoAlpha: 0.14,
+          autoAlpha: 1,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            start: "top 85%",
+            trigger: footerRef.current,
+          },
+          stagger: 0.1,
+          y: 0,
+        },
+      );
+
+      gsap.fromTo(
+        ".footer-word",
+        { autoAlpha: 0.04, y: 64 },
+        {
+          autoAlpha: 0.16,
           ease: "none",
           scrollTrigger: {
-            trigger: footerRef.current,
+            end: "bottom bottom",
             scrub: 0.7,
             start: "top bottom",
-            end: "bottom bottom",
+            trigger: footerRef.current,
           },
           y: 0,
         },
@@ -47,9 +64,7 @@ export function Footer() {
         <div className="footer-cta">
           <p className="eyebrow">{siteConfig.footer.eyebrow}</p>
           <h2>{siteConfig.footer.ctaTitle}</h2>
-          <Link className="button button--primary" to="/#contact">
-            <span>{contactDetails.cta}</span>
-          </Link>
+          <Button to="/#contact">{contactDetails.cta}</Button>
         </div>
 
         <div className="footer-meta">

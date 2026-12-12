@@ -1,13 +1,19 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "react-icons/fi";
+import { useMagnetic } from "../../hooks/useMagnetic.js";
 
 export function MagneticLink({
   children,
   className = "",
   external = false,
   href,
+  strength = 0.28,
   to,
 }) {
+  const ref = useRef(null);
+  useMagnetic(ref, { strength });
+
   const content = (
     <>
       <span>{children}</span>
@@ -17,7 +23,7 @@ export function MagneticLink({
 
   if (to) {
     return (
-      <Link className={`magnetic-link ${className}`.trim()} to={to}>
+      <Link ref={ref} className={`magnetic-link ${className}`.trim()} to={to}>
         {content}
       </Link>
     );
@@ -25,6 +31,7 @@ export function MagneticLink({
 
   return (
     <a
+      ref={ref}
       className={`magnetic-link ${className}`.trim()}
       href={href}
       rel={external ? "noopener noreferrer" : undefined}

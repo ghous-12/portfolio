@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { SectionHeading } from "../../shared/SectionHeading.jsx";
+import { useGsapContext } from "../../../hooks/useGsapContext.js";
 import { contactDetails, formConfig } from "../../../utils/constant.jsx";
 
 const initialValues = {
@@ -15,10 +16,48 @@ const initialValues = {
 };
 
 export function Contact() {
+  const sectionRef = useRef(null);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ message: "", type: "idle" });
   const [submitting, setSubmitting] = useState(false);
   const [values, setValues] = useState(initialValues);
+
+  useGsapContext(
+    sectionRef,
+    ({ gsap }) => {
+      gsap.fromTo(
+        ".contact-cards > *",
+        { autoAlpha: 0, y: 18 },
+        {
+          autoAlpha: 1,
+          duration: 0.65,
+          ease: "power3.out",
+          scrollTrigger: {
+            start: "top 80%",
+            trigger: ".contact-cards",
+          },
+          stagger: 0.08,
+          y: 0,
+        },
+      );
+
+      gsap.fromTo(
+        ".contact-form",
+        { autoAlpha: 0, y: 40 },
+        {
+          autoAlpha: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            start: "top 82%",
+            trigger: ".contact-form",
+          },
+          y: 0,
+        },
+      );
+    },
+    [],
+  );
 
   const endpointReady = useMemo(
     () =>
@@ -103,7 +142,7 @@ export function Contact() {
   };
 
   return (
-    <section className="section contact-section" id="contact">
+    <section ref={sectionRef} className="section contact-section" id="contact">
       <Container className="contact-grid">
         <div>
           <SectionHeading

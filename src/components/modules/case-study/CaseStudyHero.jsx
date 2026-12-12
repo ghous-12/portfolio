@@ -1,8 +1,38 @@
+import { useRef } from "react";
 import { Container } from "../../shared/Container.jsx";
+import { useGsapContext } from "../../../hooks/useGsapContext.js";
 
 export function CaseStudyHero({ study }) {
+  const sectionRef = useRef(null);
+
+  useGsapContext(
+    sectionRef,
+    ({ gsap }) => {
+      gsap
+        .timeline({ defaults: { ease: "power3.out" } })
+        .fromTo(
+          ".case-hero .eyebrow",
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, duration: 0.55, y: 0 },
+        )
+        .fromTo(
+          ".case-hero h1",
+          { autoAlpha: 0, y: 28 },
+          { autoAlpha: 1, duration: 0.85, y: 0 },
+          "-=0.25",
+        )
+        .fromTo(
+          [".case-hero__lead", ".case-hero .tag-list", ".case-hero__figure"],
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, duration: 0.75, stagger: 0.12, y: 0 },
+          "-=0.45",
+        );
+    },
+    [],
+  );
+
   return (
-    <section className="section case-hero">
+    <section ref={sectionRef} className="section case-hero">
       <Container>
         <p className="eyebrow">{study.eyebrow}</p>
         <h1>

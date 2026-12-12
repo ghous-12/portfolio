@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal.jsx";
+
 export function SectionHeading({
   align = "left",
   eyebrow,
@@ -5,10 +7,14 @@ export function SectionHeading({
   title,
 }) {
   return (
-    <div className={`section-heading section-heading--${align}`}>
+    <Reveal
+      className={`section-heading section-heading--${align}`}
+      stagger
+      y={22}
+    >
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h2>{title}</h2>
       {intro ? <p>{intro}</p> : null}
-    </div>
+    </Reveal>
   );
 }

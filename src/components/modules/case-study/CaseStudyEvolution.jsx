@@ -1,6 +1,37 @@
+import { useRef } from "react";
+import { useGsapContext } from "../../../hooks/useGsapContext.js";
+
 export function CaseStudyEvolution({ evolution, onOpenStage }) {
+  const sectionRef = useRef(null);
+
+  useGsapContext(
+    sectionRef,
+    ({ gsap }) => {
+      gsap.fromTo(
+        ".case-stage",
+        { autoAlpha: 0, y: 36 },
+        {
+          autoAlpha: 1,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            start: "top 78%",
+            trigger: ".case-evolution__grid",
+          },
+          stagger: 0.14,
+          y: 0,
+        },
+      );
+    },
+    [],
+  );
+
   return (
-    <section className="case-block case-evolution" id="evolution">
+    <section
+      ref={sectionRef}
+      className="case-block case-evolution"
+      id="evolution"
+    >
       <p className="eyebrow">{evolution.kicker}</p>
       <h2>
         {evolution.title}

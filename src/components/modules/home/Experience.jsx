@@ -31,8 +31,19 @@ export function Experience() {
         const viewport = track.parentElement;
         let resizeFrame = 0;
 
-        const getDistance = () =>
-          Math.max(0, track.scrollWidth - viewport.clientWidth);
+        const getDistance = () => {
+          const lastCard = track.querySelector(".experience-card:last-child");
+
+          if (!lastCard) {
+            return 0;
+          }
+
+          // End when the last card's right edge reaches the viewport's right inset.
+          const endInset = 24;
+          const target = lastCard.offsetLeft + lastCard.offsetWidth + endInset;
+
+          return Math.max(0, target - viewport.clientWidth);
+        };
 
         const setScrollDistance = () => {
           section.style.setProperty(
@@ -50,6 +61,39 @@ export function Experience() {
         };
 
         setScrollDistance();
+
+        gsap.fromTo(
+          ".experience-card",
+          { autoAlpha: 0.55, scale: 0.96 },
+          {
+            autoAlpha: 1,
+            duration: 0.6,
+            ease: "power2.out",
+            scale: 1,
+            scrollTrigger: {
+              end: "bottom bottom",
+              scrub: 0.6,
+              start: "top top",
+              trigger: section,
+            },
+            stagger: 0.15,
+          },
+        );
+
+        gsap.fromTo(
+          ".experience-progress__bar",
+          { scaleX: 0 },
+          {
+            ease: "none",
+            scaleX: 1,
+            scrollTrigger: {
+              end: "bottom bottom",
+              scrub: true,
+              start: "top top",
+              trigger: section,
+            },
+          },
+        );
 
         const tween = gsap.to(track, {
           ease: "none",
@@ -76,6 +120,24 @@ export function Experience() {
           section.style.removeProperty("--experience-scroll-distance");
         };
       });
+
+      media.add("(max-width: 1023px)", () => {
+        gsap.fromTo(
+          ".experience-card",
+          { autoAlpha: 0, y: 32 },
+          {
+            autoAlpha: 1,
+            duration: 0.75,
+            ease: "power3.out",
+            scrollTrigger: {
+              start: "top 80%",
+              trigger: ".experience-viewport",
+            },
+            stagger: 0.14,
+            y: 0,
+          },
+        );
+      });
     }, sectionRef);
 
     return () => {
@@ -94,6 +156,9 @@ export function Experience() {
             intro="A focused timeline of shipped systems, form architecture, Shopify integrations, and frontend product work."
             title="Production work, carried from architecture to release."
           />
+          <div aria-hidden="true" className="experience-progress">
+            <span className="experience-progress__bar" />
+          </div>
         </Container>
 
         <div className="experience-viewport">

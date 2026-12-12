@@ -1,8 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ProjectCard } from "./ProjectCard.jsx";
+import { useGsapContext } from "../../../hooks/useGsapContext.js";
 import { projects } from "../../../utils/constant.jsx";
 
 export function ProjectsGrid() {
+  const sectionRef = useRef(null);
   const [activeFilter, setActiveFilter] = useState("All");
 
   const filters = useMemo(() => {
@@ -15,8 +17,30 @@ export function ProjectsGrid() {
       ? projects
       : projects.filter((project) => project.category === activeFilter);
 
+  useGsapContext(
+    sectionRef,
+    ({ gsap }) => {
+      gsap.fromTo(
+        ".projects-grid .project-card",
+        { autoAlpha: 0, y: 36 },
+        {
+          autoAlpha: 1,
+          duration: 0.75,
+          ease: "power3.out",
+          scrollTrigger: {
+            start: "top 78%",
+            trigger: ".projects-grid",
+          },
+          stagger: 0.1,
+          y: 0,
+        },
+      );
+    },
+    [activeFilter],
+  );
+
   return (
-    <section className="section projects-index-section">
+    <section ref={sectionRef} className="section projects-index-section">
       <div className="container">
         <div className="projects-toolbar">
           <p>

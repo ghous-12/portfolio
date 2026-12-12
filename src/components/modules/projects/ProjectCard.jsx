@@ -2,13 +2,18 @@ import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiExternalLink, FiGithub } from "react-icons/fi";
 
 export function ProjectArtwork({ project }) {
-  if (project.coverImage) {
+  const coverSrc =
+    project.coverImage ||
+    project.images?.find((image) => image?.src)?.src ||
+    "";
+
+  if (coverSrc) {
     return (
       <img
         alt={project.coverAlt || project.title}
         className="project-card__image"
         loading="lazy"
-        src={project.coverImage}
+        src={coverSrc}
       />
     );
   }
@@ -81,7 +86,7 @@ export function ProjectCard({ project, variant = "standard" }) {
               target="_blank"
             >
               <FiGithub aria-hidden="true" />
-              <span>GitHub</span>
+              <span>Code</span>
             </a>
           ) : null}
         </div>

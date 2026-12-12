@@ -16,8 +16,14 @@ export function PageTransition({ children }) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ref.current,
-        { autoAlpha: 0, y: 16 },
-        { autoAlpha: 1, duration: 0.55, ease: "power3.out", y: 0 },
+        { autoAlpha: 0, filter: "blur(6px)", y: 22 },
+        {
+          autoAlpha: 1,
+          duration: 0.65,
+          ease: "power3.out",
+          filter: "blur(0px)",
+          y: 0,
+        },
       );
     }, ref);
 

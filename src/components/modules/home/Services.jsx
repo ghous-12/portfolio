@@ -1,12 +1,54 @@
+import { useRef } from "react";
 import { FiCheckCircle } from "react-icons/fi";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { SectionHeading } from "../../shared/SectionHeading.jsx";
+import { useGsapContext } from "../../../hooks/useGsapContext.js";
 import { services } from "../../../utils/constant.jsx";
 
 export function Services() {
+  const sectionRef = useRef(null);
+
+  useGsapContext(
+    sectionRef,
+    ({ gsap }) => {
+      gsap.fromTo(
+        ".service-card",
+        { autoAlpha: 0, y: 40 },
+        {
+          autoAlpha: 1,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            start: "top 76%",
+            trigger: ".services-grid",
+          },
+          stagger: 0.12,
+          y: 0,
+        },
+      );
+
+      gsap.fromTo(
+        ".service-card__number",
+        { autoAlpha: 0, y: 18 },
+        {
+          autoAlpha: 1,
+          duration: 0.7,
+          ease: "power2.out",
+          scrollTrigger: {
+            start: "top 74%",
+            trigger: ".services-grid",
+          },
+          stagger: 0.12,
+          y: 0,
+        },
+      );
+    },
+    [],
+  );
+
   return (
-    <section className="section services-section" id="services">
+    <section ref={sectionRef} className="section services-section" id="services">
       <Container>
         <div className="section-split">
           <SectionHeading

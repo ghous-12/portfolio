@@ -1,5 +1,7 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiDownload } from "react-icons/fi";
+import { useMagnetic } from "../../hooks/useMagnetic.js";
 
 export function Button({
   children,
@@ -8,10 +10,14 @@ export function Button({
   external = false,
   href,
   icon = "arrow",
+  magnetic = true,
   to,
   variant = "primary",
   ...props
 }) {
+  const ref = useRef(null);
+  useMagnetic(ref, { disabled: !magnetic, strength: 0.26 });
+
   const buttonClass = `button button--${variant} ${className}`.trim();
   const iconElement =
     icon === "download" ? (
@@ -29,7 +35,7 @@ export function Button({
 
   if (to) {
     return (
-      <Link className={buttonClass} to={to} {...props}>
+      <Link ref={ref} className={buttonClass} to={to} {...props}>
         {content}
       </Link>
     );
@@ -38,6 +44,7 @@ export function Button({
   if (href) {
     return (
       <a
+        ref={ref}
         className={buttonClass}
         download={download}
         href={href}
@@ -51,7 +58,7 @@ export function Button({
   }
 
   return (
-    <button className={buttonClass} type="button" {...props}>
+    <button ref={ref} className={buttonClass} type="button" {...props}>
       {content}
     </button>
   );
