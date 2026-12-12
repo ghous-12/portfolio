@@ -36,7 +36,8 @@ export function Hero() {
           ".hero__actions",
           ".hero__contacts",
           ".hero__socials",
-          ".hero-orbit",
+          ".hero-portrait",
+          ".hero-tech",
           ".scroll-cue",
         ],
         { autoAlpha: 0 },
@@ -45,17 +46,8 @@ export function Hero() {
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
         .to(".hero__kicker", { autoAlpha: 1, duration: 0.55, y: 0 }, 0.05)
-        .fromTo(
-          ".hero__kicker",
-          { y: 16 },
-          { duration: 0.55, y: 0 },
-          0.05,
-        )
-        .to(
-          titleLines,
-          { duration: 1, stagger: 0.1, yPercent: 0 },
-          0.12,
-        )
+        .fromTo(".hero__kicker", { y: 16 }, { duration: 0.55, y: 0 }, 0.05)
+        .to(titleLines, { duration: 1, stagger: 0.1, yPercent: 0 }, 0.12)
         .to(
           [".hero__copy", ".hero__actions", ".hero__contacts", ".hero__socials"],
           { autoAlpha: 1, duration: 0.8, stagger: 0.1, y: 0 },
@@ -67,22 +59,18 @@ export function Hero() {
           { duration: 0.8, stagger: 0.1, y: 0 },
           "<",
         )
-        .to(
-          ".hero-orbit",
-          { autoAlpha: 1, duration: 1.05, scale: 1 },
-          "-=0.7",
-        )
+        .to(".hero-portrait", { autoAlpha: 1, duration: 1, scale: 1 }, "-=0.7")
         .fromTo(
-          ".hero-orbit",
-          { scale: 0.92 },
-          { duration: 1.05, scale: 1 },
+          ".hero-portrait",
+          { scale: 0.94 },
+          { duration: 1, scale: 1 },
           "<",
         )
-        .to(".scroll-cue", { autoAlpha: 1, duration: 0.5 }, "-=0.35");
+        .to(".hero-tech", { autoAlpha: 1, duration: 0.6 }, "-=0.4")
+        .to(".scroll-cue", { autoAlpha: 1, duration: 0.5 }, "-=0.25");
 
-      gsap.to(".hero-orbit", {
+      gsap.to(".hero-portrait", {
         ease: "none",
-        rotate: 8,
         scrollTrigger: {
           end: "bottom top",
           onUpdate: (self) => {
@@ -92,7 +80,7 @@ export function Hero() {
           start: "top top",
           trigger: heroRef.current,
         },
-        y: 90,
+        y: 70,
       });
 
       gsap.to(".hero__content", {
@@ -179,12 +167,19 @@ export function Hero() {
           ) : null}
         </div>
 
-        <div className="hero__visual" aria-hidden="true">
-          <div className="hero-orbit">
-            {profile.heroTechnologies.map((technology) => (
-              <span key={technology}>{technology}</span>
-            ))}
+        <div className="hero__visual">
+          <div className="hero-portrait">
+            <img
+              alt={siteConfig.name}
+              className="hero-portrait__image"
+              src="/profile/portrait.png"
+            />
           </div>
+          <ul className="hero-tech" aria-label="Core technologies">
+            {profile.heroTechnologies.map((technology) => (
+              <li key={technology}>{technology}</li>
+            ))}
+          </ul>
         </div>
       </Container>
       <a className="scroll-cue" href="#about" aria-label="Scroll to about">
