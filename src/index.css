@@ -452,7 +452,7 @@ video {
   padding-block: 0.12em 0.06em;
 }
 
-.hero__title span > em {
+.hero__title span>em {
   display: block;
   font-style: normal;
   line-height: 1.05;
@@ -983,13 +983,13 @@ video {
 
 .experience-card__date,
 .experience-card__company,
-.experience-card > p:not(.experience-card__date, .experience-card__company) {
+.experience-card>p:not(.experience-card__date, .experience-card__company) {
   font-size: 0.92rem;
 }
 
-.experience-card > p:not(.experience-card__date, .experience-card__company),
-.service-card > p,
-.project-card__body > p,
+.experience-card>p:not(.experience-card__date, .experience-card__company),
+.service-card>p,
+.project-card__body>p,
 .project-info__block p {
   color: var(--text-soft);
   margin: 0.35rem 0 0;
@@ -1033,9 +1033,9 @@ video {
 .education-list {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 3rem auto 0;
-  max-width: 900px;
+  max-width: 1000px;
 }
 
 .education-card {
@@ -1605,6 +1605,7 @@ video {
 }
 
 @media (max-width: 640px) {
+
   .project-gallery,
   .project-gallery__row {
     gap: 4px;
@@ -1842,11 +1843,9 @@ video {
 .about-section::before,
 .featured-section::before,
 .skills-section::before {
-  background: radial-gradient(
-    ellipse 70% 50% at 50% 0%,
-    rgba(225, 29, 46, 0.06),
-    transparent 70%
-  );
+  background: radial-gradient(ellipse 70% 50% at 50% 0%,
+      rgba(225, 29, 46, 0.06),
+      transparent 70%);
   content: "";
   inset: 0;
   pointer-events: none;
@@ -1855,11 +1854,9 @@ video {
 }
 
 .contact-section::before {
-  background: radial-gradient(
-    ellipse 60% 45% at 80% 20%,
-    rgba(225, 29, 46, 0.08),
-    transparent 65%
-  );
+  background: radial-gradient(ellipse 60% 45% at 80% 20%,
+      rgba(225, 29, 46, 0.08),
+      transparent 65%);
   content: "";
   inset: 0;
   pointer-events: none;
@@ -2595,6 +2592,7 @@ video {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

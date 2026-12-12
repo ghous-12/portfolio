@@ -101,6 +101,14 @@ export const education = [
     endDate: "2022",
     details: [],
   },
+  {
+    degree: "Computer Science (Matriculation)",
+    institution: "The Metropolitan Academy",
+    location: "Karachi",
+    startDate: "2018",
+    endDate: "2020",
+    details: [],
+  },
 ];
 
 export const certifications = [
@@ -263,13 +271,24 @@ export const projects = [
       { src: "/spiegelmax/Spiegelmax-3.webp" },
       { src: "/spiegelmax/Spiegelmax-4.webp" },
       { src: "/spiegelmax/Spiegelmax-5.webp" },
+      { src: "/spiegelmax/Spiegelmax-7.webp" },
+      { src: "/spiegelmax/Spiegelmax-6.webp" },
     ],
     videos: [
       {
         src: "https://player.cloudinary.com/embed/?cloud_name=twpyvygz&public_id=Spiegelmax-vid-1_cyfkyg",
       },
       {
-        src: "https://player.cloudinary.com/embed/?cloud_name=twpyvygz&public_id=Spiegelmax-vid-1_cyfkyg",
+        src: "https://player.cloudinary.com/embed/?cloud_name=twpyvygz&public_id=Spiegelmax-vid-2_bmulpr",
+      },
+      {
+        src: "https://player.cloudinary.com/embed/?cloud_name=twpyvygz&public_id=Spiegelmax-vid-3_lji8vk",
+      },
+      {
+        src: "https://player.cloudinary.com/embed/?cloud_name=twpyvygz&public_id=Spiegelmax-vid-4_o26ddd",
+      },
+      {
+        src: "https://player.cloudinary.com/embed/?cloud_name=twpyvygz&public_id=Spiegelmax-vid-5_cezokd",
       },
     ],
   },
@@ -300,6 +319,7 @@ export const projects = [
       "Node.js",
       "npm",
       "CLI",
+      "550+ installs",
     ],
     objectives: [
       "Create a practical CLI for adding the same import across many JS/TS/JSX/TSX files.",
@@ -336,11 +356,14 @@ export const projects = [
       "Demonstrates independent ownership of developer tooling beyond day-to-day feature work.",
     ],
     images: [
+      { src: "/import-pilot/import-pilot-1.webp" },
+      { src: "/import-pilot/import-pilot-2.webp" },
+    ],
+    videos: [
       {
-        src: "https://res.cloudinary.com/twpyvygz/image/upload/v1785342979/import-pilot_bbnocy.png",
+        src: "https://player.cloudinary.com/embed/?cloud_name=twpyvygz&public_id=import-pilot_duzllg",
       },
     ],
-    videos: [],
   },
   {
     id: "mini-rte",
@@ -370,6 +393,7 @@ export const projects = [
       "tsup",
       "Vitest",
       "Testing Library",
+      "400+ installs",
     ],
     objectives: [
       "Ship a tiny RTE that covers everyday formatting without dragging in a heavy editor framework",
@@ -420,87 +444,92 @@ export const projects = [
       "Lightweight alternative to TipTap/Slate/Quill for apps that only need basic formatting",
     ],
     images: [
-      {
-        src: "https://res.cloudinary.com/twpyvygz/image/upload/v1785342980/mini-rte_ajvqnv.png",
-      },
+      { src: "/mini-rte/mini-rte-4.webp" },
+      { src: "/mini-rte/mini-rte-3.webp" },
+      { src: "/mini-rte/mini-rte-2.webp" },
+      { src: "/mini-rte/mini-rte-1.webp" },
     ],
-    videos: [],
-  },
-  {
-    id: "render-verse",
-    title: "Render Verse",
-    association: "Personal",
-    featured: true,
-    category: "Architecture & Real Estate",
-    shortDescription:
-      "A premium portfolio website showcasing architectural visualizations through immersive galleries, animations, and category-driven browsing.",
-    description:
-      "Designed and developed a luxury-inspired portfolio website for an architectural visualization studio. The platform showcases over 500 architectural renders across multiple categories with immersive animations, custom parallax effects, and a refined browsing experience that emphasizes the studio's premium brand identity.",
-    role: "Frontend Developer",
-    client: "Render Verse",
-    startDate: "",
-    endDate: "",
-    status: "Production",
-    coverImage: "",
-    coverAlt: "Render Verse portfolio homepage",
-    liveUrl: "https://therenderverse.com",
-    githubUrl: "",
-    technologies: [
-      "React",
-      "ReactBits",
-      "JavaScript",
-      "CSS3",
-      "HTML5",
-      "Formspree",
-      "Animate on Scroll (AOS)",
-    ],
-    objectives: [
-      "Create a luxury-focused digital portfolio that reflects the client's premium brand.",
-      "Present over 500 architectural renders in a visually engaging and intuitive gallery.",
-      "Deliver smooth animations and interactions to elevate the browsing experience.",
-    ],
-    responsibilities: [
-      "Designed and developed the complete frontend application in React.",
-      "Built a categorized gallery system for browsing architectural renders.",
-      "Implemented custom parallax effects and scroll-triggered animations.",
-      "Developed responsive layouts optimized for desktop, tablet, and mobile devices.",
-      "Integrated a contact form using Formspree for lead generation.",
-    ],
-    features: [
-      "500+ architectural render showcase",
-      "Category-based gallery navigation",
-      "Interior, Exterior, Commercial, 3D Floor Plan, Virtual Tour, and Walk Through Animation categories",
-      "Luxury-inspired UI and visual design",
-      "Custom parallax scrolling effects",
-      "Animate-on-scroll transitions",
-      "Fully responsive design",
-      "Integrated contact form",
-    ],
-    challenges: [
-      "Designing a portfolio experience that felt premium while remaining intuitive to navigate.",
-      "Presenting a large collection of architectural renders without overwhelming users.",
-      "Creating smooth, visually engaging interactions that complemented the brand identity.",
-    ],
-    solutions: [
-      "Developed a clean category-based gallery that allows users to quickly browse different visualization types.",
-      "Implemented custom parallax effects and scroll-triggered animations to create a modern, immersive experience.",
-      "Focused on a minimal, luxury-inspired interface that highlights the client's work rather than distracting from it.",
-    ],
-    outcomes: [
-      "Delivered a production-ready portfolio website aligned with the client's premium branding.",
-      "Successfully showcased more than 500 architectural visualization projects within an organized browsing experience.",
-      "Created a distinctive online presence that effectively highlights the studio's capabilities and services.",
-    ],
-    images: [],
     videos: [
       {
-        src: "https://res.cloudinary.com/twpyvygz/video/upload/v1785344754/Home_page_Render_verse_kgdwk9.mp4",
-      },
-      {
-        src: "https://res.cloudinary.com/twpyvygz/video/upload/v1785344753/Portforlio_page_Render_verse_nuhqyp.mp4",
+        src: "https://player.cloudinary.com/embed/?cloud_name=twpyvygz&public_id=mini-rte_dwsovx",
       },
     ],
   },
+  // {
+  //   id: "render-verse",
+  //   title: "Render Verse",
+  //   association: "Personal",
+  //   featured: true,
+  //   category: "Architecture & Real Estate",
+  //   shortDescription:
+  //     "A premium portfolio website showcasing architectural visualizations through immersive galleries, animations, and category-driven browsing.",
+  //   description:
+  //     "Designed and developed a luxury-inspired portfolio website for an architectural visualization studio. The platform showcases over 500 architectural renders across multiple categories with immersive animations, custom parallax effects, and a refined browsing experience that emphasizes the studio's premium brand identity.",
+  //   role: "Frontend Developer",
+  //   client: "Render Verse",
+  //   startDate: "",
+  //   endDate: "",
+  //   status: "Production",
+  //   coverImage: "",
+  //   coverAlt: "Render Verse portfolio homepage",
+  //   liveUrl: "https://therenderverse.com",
+  //   githubUrl: "",
+  //   technologies: [
+  //     "React",
+  //     "ReactBits",
+  //     "JavaScript",
+  //     "CSS3",
+  //     "HTML5",
+  //     "Formspree",
+  //     "Animate on Scroll (AOS)",
+  //   ],
+  //   objectives: [
+  //     "Create a luxury-focused digital portfolio that reflects the client's premium brand.",
+  //     "Present over 500 architectural renders in a visually engaging and intuitive gallery.",
+  //     "Deliver smooth animations and interactions to elevate the browsing experience.",
+  //   ],
+  //   responsibilities: [
+  //     "Designed and developed the complete frontend application in React.",
+  //     "Built a categorized gallery system for browsing architectural renders.",
+  //     "Implemented custom parallax effects and scroll-triggered animations.",
+  //     "Developed responsive layouts optimized for desktop, tablet, and mobile devices.",
+  //     "Integrated a contact form using Formspree for lead generation.",
+  //   ],
+  //   features: [
+  //     "500+ architectural render showcase",
+  //     "Category-based gallery navigation",
+  //     "Interior, Exterior, Commercial, 3D Floor Plan, Virtual Tour, and Walk Through Animation categories",
+  //     "Luxury-inspired UI and visual design",
+  //     "Custom parallax scrolling effects",
+  //     "Animate-on-scroll transitions",
+  //     "Fully responsive design",
+  //     "Integrated contact form",
+  //   ],
+  //   challenges: [
+  //     "Designing a portfolio experience that felt premium while remaining intuitive to navigate.",
+  //     "Presenting a large collection of architectural renders without overwhelming users.",
+  //     "Creating smooth, visually engaging interactions that complemented the brand identity.",
+  //   ],
+  //   solutions: [
+  //     "Developed a clean category-based gallery that allows users to quickly browse different visualization types.",
+  //     "Implemented custom parallax effects and scroll-triggered animations to create a modern, immersive experience.",
+  //     "Focused on a minimal, luxury-inspired interface that highlights the client's work rather than distracting from it.",
+  //   ],
+  //   outcomes: [
+  //     "Delivered a production-ready portfolio website aligned with the client's premium branding.",
+  //     "Successfully showcased more than 500 architectural visualization projects within an organized browsing experience.",
+  //     "Created a distinctive online presence that effectively highlights the studio's capabilities and services.",
+  //   ],
+  //   images: [],
+  //   videos: [
+  //     {
+  //       src: "https://res.cloudinary.com/twpyvygz/video/upload/v1785344754/Home_page_Render_verse_kgdwk9.mp4",
+  //     },
+  //     {
+  //       src: "https://res.cloudinary.com/twpyvygz/video/upload/v1785344753/Portforlio_page_Render_verse_nuhqyp.mp4",
+  //     },
+  //   ],
+  // },
 ];
 
 export const services = [
