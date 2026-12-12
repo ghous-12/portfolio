@@ -1,0 +1,129 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { dirname } from "node:path";
+
+const rootDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+const expectations = [
+  {
+    file: "dist/index.html",
+    canonical: "https://www.syedghous.com/",
+    titleIncludes: "Syed Ghous | Software Engineer",
+  },
+  {
+    file: "dist/projects/index.html",
+    canonical: "https://www.syedghous.com/projects",
+    titleIncludes: "Projects | Syed Ghous",
+  },
+  {
+    file: "dist/case-study/index.html",
+    canonical: "https://www.syedghous.com/case-study",
+    titleIncludes: "Case Study | Spiegelmax",
+  },
+  {
+    file: "dist/projects/mirror-configurator/index.html",
+    canonical: "https://www.syedghous.com/projects/mirror-configurator",
+    titleIncludes: "Spiegelmax Mirror Configurator",
+  },
+  {
+    file: "dist/projects/import-pilot/index.html",
+    canonical: "https://www.syedghous.com/projects/import-pilot",
+    titleIncludes: "import-pilot | Syed Ghous",
+  },
+  {
+    file: "dist/projects/mini-rte/index.html",
+    canonical: "https://www.syedghous.com/projects/mini-rte",
+    titleIncludes: "mini-rte | Syed Ghous",
+  },
+];
+
+function getAttr(html, regex, label) {
+  const match = html.match(regex);
+  if (!match) {
+    throw new Error(`Missing ${label}`);
+  }
+  return match[1];
+}
+
+let failed = false;
+
+for (const expectation of expectations) {
+  const html = readFileSync(join(rootDir, expectation.file), "utf8");
+  const canonicalCount = (html.match(/rel=["']canonical["']/gi) || []).length;
+  const canonical = getAttr(
+    html,
+    /rel=["']canonical["'][^>]*href=["']([^"']+)["']/i,
+    `canonical in ${expectation.file}`,
+  );
+  const title = getAttr(html, /<title>([^<]*)<\/title>/i, `title in ${expectation.file}`);
+  const description = getAttr(
+    html,
+    /name=["']description["'][^>]*content=["']([^"']*)["']/i,
+    `description in ${expectation.file}`,
+  );
+  const ogUrl = getAttr(
+    html,
+    /property=["']og:url["'][^>]*content=["']([^"']*)["']/i,
+    `og:url in ${expectation.file}`,
+  );
+  const ogTitle = getAttr(
+    html,
+    /property=["']og:title["'][^>]*content=["']([^"']*)["']/i,
+    `og:title in ${expectation.file}`,
+  );
+  const ogDescription = getAttr(
+    html,
+    /property=["']og:description["'][^>]*content=["']([^"']*)["']/i,
+    `og:description in ${expectation.file}`,
+  );
+  const twitterTitle = getAttr(
+    html,
+    /name=["']twitter:title["'][^>]*content=["']([^"']*)["']/i,
+    `twitter:title in ${expectation.file}`,
+  );
+  const twitterDescription = getAttr(
+    html,
+    /name=["']twitter:description["'][^>]*content=["']([^"']*)["']/i,
+    `twitter:description in ${expectation.file}`,
+  );
+  const ogImage = getAttr(
+    html,
+    /property=["']og:image["'][^>]*content=["']([^"']*)["']/i,
+    `og:image in ${expectation.file}`,
+  );
+  const assetScript = /src=["']\/assets\/[^"']+\.js["']/i.test(html);
+
+  const checks = [
+    ["canonicalCount", canonicalCount === 1],
+    ["canonical", canonical === expectation.canonical],
+    ["og:url", ogUrl === expectation.canonical],
+    ["titleIncludes", title.includes(expectation.titleIncludes)],
+    ["og:title matches title", ogTitle === title],
+    ["twitter:title matches title", twitterTitle === title],
+    ["description non-empty", Boolean(description)],
+    ["og:description matches", ogDescription === description],
+    ["twitter:description matches", twitterDescription === description],
+    ["og:image preserved", ogImage === "https://www.syedghous.com/profile/portrait.png"],
+    ["asset script present", assetScript],
+    ["noindex absent", !/content=["']noindex/i.test(html)],
+  ];
+
+  const failures = checks.filter(([, ok]) => !ok).map(([name]) => name);
+
+  if (failures.length) {
+    failed = true;
+    console.error(`FAIL ${expectation.file}: ${failures.join(", ")}`);
+    console.error({ canonical, title, description: description.slice(0, 80) });
+  } else {
+    console.log(`OK   ${expectation.file}`);
+    console.log(`     canonical=${canonical}`);
+    console.log(`     title=${title}`);
+  }
+}
+
+if (failed) {
+  process.exit(1);
+}
+
+console.log("All route HTML files verified.");
