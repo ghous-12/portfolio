@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { FiBriefcase } from "react-icons/fi";
 import { Container } from "../../shared/Container.jsx";
 import { SectionHeading } from "../../shared/SectionHeading.jsx";
-import { gsap } from "../../../lib/gsap.js";
+import { gsap, ScrollTrigger } from "../../../lib/gsap.js";
 import { useReducedMotion } from "../../../hooks/useReducedMotion.js";
 import { experience } from "../../../utils/constant.jsx";
 
@@ -12,8 +12,56 @@ export function Experience() {
   const reducedMotion = useReducedMotion();
 
   useLayoutEffect(() => {
-    if (reducedMotion || !sectionRef.current || !timelineRef.current) {
+    const timeline = timelineRef.current;
+    const section = sectionRef.current;
+
+    if (!timeline || !section) {
       return undefined;
+    }
+
+    const rail = timeline.querySelector(".experience-timeline__rail");
+
+    const alignRailToMarkers = () => {
+      if (!rail) {
+        return;
+      }
+
+      const markers = timeline.querySelectorAll(".experience-item__marker");
+
+      if (!markers.length) {
+        return;
+      }
+
+      const timelineRect = timeline.getBoundingClientRect();
+      const firstRect = markers[0].getBoundingClientRect();
+      const lastRect = markers[markers.length - 1].getBoundingClientRect();
+      const firstCenter = firstRect.top + firstRect.height / 2 - timelineRect.top;
+      const lastCenter = lastRect.top + lastRect.height / 2 - timelineRect.top;
+
+      rail.style.top = `${firstCenter}px`;
+      rail.style.bottom = `${Math.max(timelineRect.height - lastCenter, 0)}px`;
+    };
+
+    alignRailToMarkers();
+
+    const resizeObserver = new ResizeObserver(() => {
+      alignRailToMarkers();
+
+      if (!reducedMotion) {
+        ScrollTrigger.refresh();
+      }
+    });
+
+    resizeObserver.observe(timeline);
+
+    if (reducedMotion) {
+      return () => {
+        resizeObserver.disconnect();
+        if (rail) {
+          rail.style.top = "";
+          rail.style.bottom = "";
+        }
+      };
     }
 
     const ctx = gsap.context(() => {
@@ -24,10 +72,10 @@ export function Experience() {
           ease: "none",
           scaleY: 1,
           scrollTrigger: {
-            end: "bottom 45%",
+            end: "bottom bottom",
             scrub: 0.55,
             start: "top 65%",
-            trigger: timelineRef.current,
+            trigger: timeline,
           },
         },
       );
@@ -58,9 +106,16 @@ export function Experience() {
           },
         });
       });
-    }, sectionRef);
+    }, section);
 
-    return () => ctx.revert();
+    return () => {
+      resizeObserver.disconnect();
+      if (rail) {
+        rail.style.top = "";
+        rail.style.bottom = "";
+      }
+      ctx.revert();
+    };
   }, [reducedMotion]);
 
   return (

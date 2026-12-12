@@ -97,6 +97,17 @@ export function Navbar() {
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <nav aria-label="Primary navigation" className="navbar">
+        <button
+          aria-controls="primary-menu"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className="nav-toggle"
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+        </button>
+
         <Link
           aria-label={`${siteConfig.name} home`}
           className="brand"
@@ -108,17 +119,6 @@ export function Navbar() {
           <span className="brand__mark">{siteConfig.initials}</span>
           <span className="brand__text">{siteConfig.name}</span>
         </Link>
-
-        <button
-          aria-controls="primary-menu"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="nav-toggle"
-          type="button"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
-        </button>
 
         <div
           className={`nav-panel ${menuOpen ? "is-open" : ""}`}
