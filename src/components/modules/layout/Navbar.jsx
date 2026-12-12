@@ -1,35 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
-import { useMagnetic } from "../../../hooks/useMagnetic.js";
 import {
   contactDetails,
   navigationLinks,
   siteConfig,
 } from "../../../utils/constant.jsx";
-
-function MagneticNavLink({
-  children,
-  className = "",
-  to,
-  onClick,
-  ...props
-}) {
-  const ref = useRef(null);
-  useMagnetic(ref, { strength: 0.22 });
-
-  return (
-    <Link
-      ref={ref}
-      className={className}
-      to={to}
-      onClick={onClick}
-      {...props}
-    >
-      {children}
-    </Link>
-  );
-}
 
 export function Navbar() {
   const location = useLocation();
@@ -121,7 +97,7 @@ export function Navbar() {
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <nav aria-label="Primary navigation" className="navbar">
-        <MagneticNavLink
+        <Link
           aria-label={`${siteConfig.name} home`}
           className="brand"
           to="/#home"
@@ -131,7 +107,7 @@ export function Navbar() {
         >
           <span className="brand__mark">{siteConfig.initials}</span>
           <span className="brand__text">{siteConfig.name}</span>
-        </MagneticNavLink>
+        </Link>
 
         <button
           aria-controls="primary-menu"
@@ -151,19 +127,19 @@ export function Navbar() {
           <ul className="nav-links">
             {navigationLinks.map((link) => (
               <li key={link.href}>
-                <MagneticNavLink
+                <Link
                   aria-current={isLinkActive(link) ? "page" : undefined}
                   className={isLinkActive(link) ? "is-active" : ""}
                   to={link.href}
                   onClick={(event) => handleNavigation(event, link)}
                 >
                   {link.label}
-                </MagneticNavLink>
+                </Link>
               </li>
             ))}
           </ul>
 
-          <MagneticNavLink
+          <Link
             className="nav-cta"
             to="/#contact"
             onClick={(event) =>
@@ -174,7 +150,7 @@ export function Navbar() {
             }
           >
             {contactDetails.cta}
-          </MagneticNavLink>
+          </Link>
         </div>
       </nav>
     </header>
