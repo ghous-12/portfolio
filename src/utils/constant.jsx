@@ -257,15 +257,19 @@ export const projects = [
       "Expanded store reach with DE/EN/FR/NL localization",
       "Established a repeatable Shopify deployment pipeline for hashed React assets",
     ],
-    media: [
-      { src: "https://picsum.photos/800/600" },
-      { src: "https://picsum.photos/1200/800" },
-      { src: "https://picsum.photos/1920/1080" },
-      { src: "https://placehold.co/800x600?text=Project+Screens" },
-      { src: "https://placehold.co/1200x800/0f172a/ffffff?text=Coming+Soon" },
+    images: [
+      { src: "/spiegelmax/Spiegelmax-1.webp" },
+      { src: "/spiegelmax/Spiegelmax-2.webp" },
+      { src: "/spiegelmax/Spiegelmax-3.webp" },
+      { src: "/spiegelmax/Spiegelmax-4.webp" },
+      { src: "/spiegelmax/Spiegelmax-5.webp" },
+    ],
+    videos: [
       {
-        type: "video",
-        src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        src: "https://player.cloudinary.com/embed/?cloud_name=twpyvygz&public_id=Spiegelmax-vid-1_cyfkyg",
+      },
+      {
+        src: "https://player.cloudinary.com/embed/?cloud_name=twpyvygz&public_id=Spiegelmax-vid-1_cyfkyg",
       },
     ],
   },
@@ -331,11 +335,12 @@ export const projects = [
       "Enables safe, repeatable bulk import updates without manual edits or fragile regex scripts.",
       "Demonstrates independent ownership of developer tooling beyond day-to-day feature work.",
     ],
-    media: [
+    images: [
       {
         src: "https://res.cloudinary.com/twpyvygz/image/upload/v1785342979/import-pilot_bbnocy.png",
       },
     ],
+    videos: [],
   },
   {
     id: "mini-rte",
@@ -414,11 +419,12 @@ export const projects = [
       "Test coverage for serialization and editor interactions",
       "Lightweight alternative to TipTap/Slate/Quill for apps that only need basic formatting",
     ],
-    media: [
+    images: [
       {
         src: "https://res.cloudinary.com/twpyvygz/image/upload/v1785342980/mini-rte_ajvqnv.png",
       },
     ],
+    videos: [],
   },
   {
     id: "render-verse",
@@ -485,13 +491,12 @@ export const projects = [
       "Successfully showcased more than 500 architectural visualization projects within an organized browsing experience.",
       "Created a distinctive online presence that effectively highlights the studio's capabilities and services.",
     ],
-    media: [
+    images: [],
+    videos: [
       {
-        type: "video",
         src: "https://res.cloudinary.com/twpyvygz/video/upload/v1785344754/Home_page_Render_verse_kgdwk9.mp4",
       },
       {
-        type: "video",
         src: "https://res.cloudinary.com/twpyvygz/video/upload/v1785344753/Portforlio_page_Render_verse_nuhqyp.mp4",
       },
     ],

@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { ProjectHero } from "../projects/ProjectHero.jsx";
 import { ProjectInformation } from "../projects/ProjectInformation.jsx";
 import { ProjectMediaCarousel } from "../projects/ProjectMediaCarousel.jsx";
+import { ProjectVideos } from "../projects/ProjectVideos.jsx";
 import { NotFoundPage } from "./NotFoundPage.jsx";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
 import { projects, siteConfig } from "../../../utils/constant.jsx";
@@ -30,7 +31,8 @@ export function ProjectDetailsPage() {
   return (
     <>
       <ProjectHero project={project} />
-      <ProjectMediaCarousel media={project.media} title={project.title} />
+      <ProjectMediaCarousel images={project.images} title={project.title} />
+      <ProjectVideos title={project.title} videos={project.videos} />
       <ProjectInformation
         nextProject={nextProject}
         previousProject={previousProject}
