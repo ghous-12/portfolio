@@ -25,14 +25,14 @@ if (!person || !website) {
 }
 
 const required = {
-  personId: person["@id"] === "https://syedghous.com/#person",
-  websiteId: website["@id"] === "https://syedghous.com/#website",
-  personUrl: person.url === "https://syedghous.com/",
-  websiteUrl: website.url === "https://syedghous.com/",
+  personId: person["@id"] === "https://www.syedghous.com/#person",
+  websiteId: website["@id"] === "https://www.syedghous.com/#website",
+  personUrl: person.url === "https://www.syedghous.com/",
+  websiteUrl: website.url === "https://www.syedghous.com/",
   linkedIn: person.sameAs?.includes("https://www.linkedin.com/in/syed-ghous-dev/"),
   github: person.sameAs?.includes("https://github.com/ghous-12"),
-  author: website.author?.["@id"] === "https://syedghous.com/#person",
-  publisher: website.publisher?.["@id"] === "https://syedghous.com/#person",
+  author: website.author?.["@id"] === "https://www.syedghous.com/#person",
+  publisher: website.publisher?.["@id"] === "https://www.syedghous.com/#person",
   language: website.inLanguage === "en",
 };
 

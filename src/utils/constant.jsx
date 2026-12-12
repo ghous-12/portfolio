@@ -7,7 +7,7 @@ export const siteConfig = {
   location: "Karachi, Pakistan",
   email: "sghous081@gmail.com",
   phone: "+92 333 279 7982",
-  url: "https://syedghous.com",
+  url: "https://www.syedghous.com",
   resumeUrl: "/resume/Syed-Ghous-Mohiuddin-Resume.docx",
   resumeLabel: "Download resume",
   availability: "",
