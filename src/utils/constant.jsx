@@ -48,9 +48,27 @@ export const profile = {
 export const experience = [
   {
     company: "SolCoders",
+    role: "Software Engineer",
+    startDate: "Sep 2024",
+    endDate: "Present",
+    location: "Karachi, Pakistan",
+    summary: "",
+    // "Architects and ships React applications, Shopify Plus integrations, and production-grade configurator systems.",
+    achievements: [
+      // "Architected and built HRMS and CRM systems from scratch using React, Zod, Redux Toolkit, and Context API.",
+      // "Designed multi-step form flows with progressive validation and full data-integrity checks before submission.",
+      // "Pioneered a React-in-Shopify Plus Liquid theme integration, mounting a full React application on a product page in place of the default Add to Cart flow.",
+      // "Built and maintains a production-grade Mirror Configurator supporting 71 templates, real-time pricing, live shape previews, and localization.",
+      // "Built a rich add-on feature system with nested sub-options, conditional disabling, contextual inline validation, and cart editing.",
+      // "Built a custom React admin panel for saved customer configurations, GDPR-compliant opt-in capture, and customer follow-up tracking.",
+      // "Delivered Shopify theme customizations using Shopify Liquid and Shopify Polaris.",
+    ],
+  },
+  {
+    company: "SolCoders",
     role: "Associate Software Engineer",
     startDate: "Nov 2024",
-    endDate: "Present",
+    endDate: "Aug 2026",
     location: "Karachi, Pakistan",
     summary:
       "Architects and ships React applications, Shopify Plus integrations, and production-grade configurator systems.",
