@@ -832,42 +832,11 @@ video {
 }
 
 .experience-section {
-  --experience-scroll-distance: 40vh;
-  height: calc(100svh + var(--experience-scroll-distance));
-  min-height: 100svh;
   overflow: visible;
-  padding-block: 0;
-}
-
-.experience-pin {
-  align-content: start;
-  display: grid;
-  min-height: 100svh;
-  padding-block: clamp(4.7rem, 7vh, 5.8rem) 1.25rem;
-  position: sticky;
-  top: 0;
 }
 
 .experience-heading {
-  margin-bottom: clamp(0.8rem, 1.6vh, 1.25rem);
-}
-
-.experience-progress {
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 999px;
-  height: 2px;
-  margin: 1.1rem auto 0;
-  max-width: 220px;
-  overflow: hidden;
-}
-
-.experience-progress__bar {
-  background: linear-gradient(90deg, var(--accent), var(--text));
-  display: block;
-  height: 100%;
-  transform: scaleX(0);
-  transform-origin: left center;
-  width: 100%;
+  margin-bottom: 3rem;
 }
 
 .experience-heading .section-heading {
@@ -887,18 +856,71 @@ video {
   max-width: 620px;
 }
 
-.experience-viewport {
+.experience-timeline {
+  display: grid;
+  gap: 1.75rem;
+  margin-inline: auto;
+  max-width: 860px;
+  padding-left: 2.4rem;
+  position: relative;
+}
+
+.experience-timeline__rail {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  bottom: 1.2rem;
+  left: 0.55rem;
   overflow: hidden;
+  position: absolute;
+  top: 0.4rem;
+  width: 2px;
+}
+
+.experience-timeline__progress {
+  background: var(--accent);
+  display: block;
+  height: 100%;
+  transform: scaleY(0);
+  transform-origin: top center;
   width: 100%;
 }
 
-.experience-track {
-  display: flex;
-  gap: clamp(1rem, 2vw, 2rem);
-  padding-left: max(1.25rem, calc((100vw - 1180px) / 2 + 1.25rem));
-  padding-right: 1.5rem;
-  width: max-content;
-  will-change: transform;
+.experience-item {
+  display: grid;
+  position: relative;
+}
+
+.experience-item__marker {
+  align-items: center;
+  display: grid;
+  height: 1.35rem;
+  left: -2.4rem;
+  place-items: center;
+  position: absolute;
+  top: 1.35rem;
+  width: 1.35rem;
+  z-index: 1;
+}
+
+.experience-item__marker span {
+  background: var(--bg);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  display: block;
+  height: 0.72rem;
+  transition:
+    background 280ms var(--ease-out),
+    border-color 280ms var(--ease-out),
+    box-shadow 280ms var(--ease-out),
+    transform 280ms var(--ease-out);
+  width: 0.72rem;
+}
+
+.experience-item.is-active .experience-item__marker span {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px rgba(225, 29, 46, 0.18);
+  transform: scale(1.15);
 }
 
 .experience-card {
@@ -908,12 +930,15 @@ video {
   border-radius: 16px;
   box-shadow: var(--shadow);
   display: grid;
-  flex: 0 0 min(760px, calc(100vw - 4rem));
-  height: auto;
-  min-height: 0;
   overflow: visible;
-  padding: clamp(0.85rem, 1.15vw, 1.1rem);
-  transition: border-color 220ms var(--ease-out);
+  padding: 1.25rem 1.35rem;
+  transition:
+    border-color 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.experience-item.is-active .experience-card {
+  border-color: rgba(225, 29, 46, 0.35);
 }
 
 .experience-card:hover {
@@ -924,6 +949,7 @@ video {
   align-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
+  color: var(--accent);
   display: flex;
   height: 2.25rem;
   justify-content: center;
@@ -2304,39 +2330,16 @@ video {
 }
 
 @media (max-width: 1023px) {
-  .experience-progress {
-    display: none;
+  .experience-timeline {
+    padding-left: 2rem;
   }
 
-  .experience-section {
-    height: auto;
-    min-height: auto;
-    overflow: hidden;
-    padding-block: 4.5rem;
+  .experience-timeline__rail {
+    left: 0.35rem;
   }
 
-  .experience-pin {
-    display: block;
-    min-height: auto;
-    padding-block: 0;
-    position: static;
-  }
-
-  .experience-track {
-    display: grid;
-    gap: 1rem;
-    padding-inline: 1.25rem;
-    transform: none !important;
-    width: auto;
-    will-change: auto;
-  }
-
-  .experience-card {
-    flex-basis: auto;
-    height: auto;
-    max-height: none;
-    min-height: auto;
-    overflow: visible;
+  .experience-item__marker {
+    left: -2rem;
   }
 
   .experience-card ul {
@@ -2601,37 +2604,13 @@ video {
     transition-duration: 0.01ms !important;
   }
 
-  .experience-section {
-    height: auto;
-    min-height: auto;
-    overflow: hidden;
-    padding-block: 6rem;
+  .experience-timeline__progress {
+    transform: none;
   }
 
-  .experience-pin {
-    display: block;
-    min-height: auto;
-    padding-block: 0;
-    position: static;
-  }
-
-  .experience-track {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-inline: auto;
-    max-width: 1180px;
-    padding-inline: 1.25rem;
-    transform: none !important;
-    width: 100%;
-    will-change: auto;
-  }
-
-  .experience-card {
-    flex-basis: auto;
-    height: auto;
-    max-height: none;
-    min-height: auto;
-    overflow: visible;
+  .experience-item.is-active .experience-item__marker span,
+  .experience-item .experience-item__marker span {
+    background: var(--accent);
+    border-color: var(--accent);
   }
 }
