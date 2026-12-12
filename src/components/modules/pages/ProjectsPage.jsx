@@ -5,7 +5,7 @@ import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
 import { projects, seo } from "../../../utils/constant.jsx";
 
 export function ProjectsPage() {
-  useDocumentTitle(seo.projects.title, seo.projects.description);
+  useDocumentTitle(seo.projects.title, seo.projects.description, seo.projects.path);
 
   return (
     <>

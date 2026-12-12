@@ -7,11 +7,12 @@ export const siteConfig = {
   location: "Karachi, Pakistan",
   email: "sghous081@gmail.com",
   phone: "+92 333 279 7982",
+  url: "https://syedghous.com",
   resumeUrl: "/resume/Syed-Ghous-Mohiuddin-Resume.docx",
   resumeLabel: "Download resume",
   availability: "",
   description:
-    "Frontend focused Software Engineer building production-grade React applications, Shopify Plus integrations, and complex state-driven interfaces.",
+    "I am a Software Engineer specializing in Shopify Plus development, React, TypeScript, custom e-commerce solutions, and scalable web applications.",
   footer: {
     eyebrow: "Available for thoughtful frontend work",
     ctaTitle: "Have a React or Shopify build that needs sharp execution?",
@@ -635,21 +636,25 @@ export const formConfig = {
 
 export const seo = {
   home: {
-    title: `${siteConfig.name} | ${siteConfig.title}`,
+    title: "Syed Ghous | Software Engineer & Shopify Plus Developer",
     description: siteConfig.description,
+    path: "/",
   },
   projects: {
-    title: `Projects | ${siteConfig.name}`,
+    title: `Projects | Syed Ghous`,
     description:
-      "Selected React, Shopify Plus, and developer tooling projects by Syed Ghous Mohiuddin.",
+      "Selected React, Shopify Plus, and developer tooling projects by Syed Ghous.",
+    path: "/projects",
   },
   caseStudy: {
-    title: `Case Study | Spiegelmax | ${siteConfig.name}`,
+    title: `Case Study | Spiegelmax | Syed Ghous`,
     description:
       "How I engineered the React frontend of a Shopify mirror configurator that grew from around 14 to 72 production templates across four major UI stages.",
+    path: "/case-study",
   },
   notFound: {
-    title: `Page not found | ${siteConfig.name}`,
+    title: `Page not found | Syed Ghous`,
     description: "The requested portfolio page could not be found.",
+    path: null,
   },
 };

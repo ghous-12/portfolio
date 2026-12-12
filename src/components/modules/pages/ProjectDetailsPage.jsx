@@ -5,7 +5,7 @@ import { ProjectMediaCarousel } from "../projects/ProjectMediaCarousel.jsx";
 import { ProjectVideos } from "../projects/ProjectVideos.jsx";
 import { NotFoundPage } from "./NotFoundPage.jsx";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
-import { projects, siteConfig } from "../../../utils/constant.jsx";
+import { projects } from "../../../utils/constant.jsx";
 
 export function ProjectDetailsPage() {
   const { projectId } = useParams();
@@ -14,9 +14,10 @@ export function ProjectDetailsPage() {
 
   useDocumentTitle(
     project
-      ? `${project.title} | ${siteConfig.name}`
-      : `Project not found | ${siteConfig.name}`,
+      ? `${project.title} | Syed Ghous`
+      : `Project not found | Syed Ghous`,
     project?.shortDescription || "Project details page.",
+    project ? `/projects/${project.id}` : null,
   );
 
   if (!project) {

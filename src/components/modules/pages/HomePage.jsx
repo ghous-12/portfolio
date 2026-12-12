@@ -10,7 +10,7 @@ import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
 import { seo } from "../../../utils/constant.jsx";
 
 export function HomePage() {
-  useDocumentTitle(seo.home.title, seo.home.description);
+  useDocumentTitle(seo.home.title, seo.home.description, seo.home.path);
 
   return (
     <>

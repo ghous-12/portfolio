@@ -18,7 +18,11 @@ export function CaseStudyPage() {
   const study = spiegelmaxCaseStudy;
   const [activeStage, setActiveStage] = useState(null);
 
-  useDocumentTitle(seo.caseStudy.title, seo.caseStudy.description);
+  useDocumentTitle(
+    seo.caseStudy.title,
+    seo.caseStudy.description,
+    seo.caseStudy.path,
+  );
 
   const closeLightbox = useCallback(() => setActiveStage(null), []);
 

@@ -4,7 +4,7 @@ import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
 import { seo } from "../../../utils/constant.jsx";
 
 export function NotFoundPage() {
-  useDocumentTitle(seo.notFound.title, seo.notFound.description);
+  useDocumentTitle(seo.notFound.title, seo.notFound.description, seo.notFound.path);
 
   return (
     <section className="section not-found">
