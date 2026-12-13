@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from "react";
-import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { FiCheck, FiChevronDown, FiMail, FiMapPin, FiPhone, FiX } from "react-icons/fi";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { SectionHeading } from "../../shared/SectionHeading.jsx";
@@ -12,15 +12,74 @@ const initialValues = {
   email: "",
   message: "",
   name: "",
-  service: formConfig.serviceOptions[0] || "",
+  services: [],
 };
+
+function buildSubmissionPayload(values) {
+  const { services, ...rest } = values;
+
+  return {
+    ...rest,
+    // Formspree-friendly string of every selected project type.
+    service: services.length ? services.join(", ") : "",
+    // Structured list for Formspree / webhook consumers.
+    services,
+  };
+}
 
 export function Contact() {
   const sectionRef = useRef(null);
+  const serviceMenuRef = useRef(null);
   const [errors, setErrors] = useState({});
+  const [serviceCategory, setServiceCategory] = useState("");
+  const [serviceMenuOpen, setServiceMenuOpen] = useState(false);
   const [status, setStatus] = useState({ message: "", type: "idle" });
   const [submitting, setSubmitting] = useState(false);
   const [values, setValues] = useState(initialValues);
+
+  const activeGroup = useMemo(
+    () =>
+      formConfig.serviceCategories.find(
+        (group) => group.category === serviceCategory,
+      ) || null,
+    [serviceCategory],
+  );
+
+  const selectedInCategory = useMemo(() => {
+    if (!activeGroup) {
+      return 0;
+    }
+
+    return activeGroup.options.filter((option) =>
+      values.services.includes(option),
+    ).length;
+  }, [activeGroup, values.services]);
+
+  useEffect(() => {
+    if (!serviceMenuOpen) {
+      return undefined;
+    }
+
+    const handlePointerDown = (event) => {
+      if (!serviceMenuRef.current?.contains(event.target)) {
+        setServiceMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setServiceMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [serviceMenuOpen]);
 
   useGsapContext(
     sectionRef,
@@ -66,6 +125,8 @@ export function Contact() {
     [],
   );
 
+  const selectedCount = values.services.length;
+
   const validate = () => {
     const nextErrors = {};
 
@@ -93,6 +154,31 @@ export function Contact() {
     setErrors((current) => ({ ...current, [name]: "" }));
   };
 
+  const handleCategoryChange = (event) => {
+    setServiceCategory(event.target.value);
+    setServiceMenuOpen(false);
+  };
+
+  const toggleService = (option) => {
+    setValues((current) => {
+      const alreadySelected = current.services.includes(option);
+
+      return {
+        ...current,
+        services: alreadySelected
+          ? current.services.filter((service) => service !== option)
+          : [...current.services, option],
+      };
+    });
+  };
+
+  const removeService = (option) => {
+    setValues((current) => ({
+      ...current,
+      services: current.services.filter((service) => service !== option),
+    }));
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     setStatus({ message: "", type: "idle" });
@@ -114,7 +200,7 @@ export function Contact() {
 
     try {
       const response = await fetch(formConfig.endpoint, {
-        body: JSON.stringify(values),
+        body: JSON.stringify(buildSubmissionPayload(values)),
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
@@ -127,6 +213,8 @@ export function Contact() {
       }
 
       setValues(initialValues);
+      setServiceCategory("");
+      setServiceMenuOpen(false);
       setStatus({
         message: "Thanks. Your message has been sent.",
         type: "success",
@@ -213,38 +301,143 @@ export function Contact() {
             />
           </div>
 
-          <div className="form-row form-row--split">
-            <div>
-              <label htmlFor="service">Service interested in</label>
-              <select
-                id="service"
-                name="service"
-                value={values.service}
-                onChange={handleChange}
-              >
-                {formConfig.serviceOptions.map((service) => (
-                  <option key={service} value={service}>
-                    {service}
-                  </option>
-                ))}
-              </select>
+          <div className="form-row service-picker">
+            <div className="service-picker__header">
+              <span className="service-picker__label" id="service-picker-label">
+                What type of project do you need help with?
+              </span>
+              <p className="service-picker__helper" id="service-picker-helper">
+                Select all that apply. Choose a category, then add services.
+              </p>
             </div>
 
-            <div>
-              <label htmlFor="budget">Budget range</label>
-              <select
-                id="budget"
-                name="budget"
-                value={values.budget}
-                onChange={handleChange}
-              >
-                {formConfig.budgetRanges.map((range) => (
-                  <option key={range} value={range}>
-                    {range}
-                  </option>
-                ))}
-              </select>
+            <div className="form-row--split service-picker__selects">
+              <div>
+                <label htmlFor="service-category">Category</label>
+                <select
+                  aria-describedby="service-picker-helper"
+                  id="service-category"
+                  name="service-category"
+                  value={serviceCategory}
+                  onChange={handleCategoryChange}
+                >
+                  <option value="">Choose a category</option>
+                  {formConfig.serviceCategories.map((group) => (
+                    <option key={group.category} value={group.category}>
+                      {group.category}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="service-picker__menu" ref={serviceMenuRef}>
+                <span className="service-picker__field-label" id="service-option-label">
+                  Service
+                </span>
+                <button
+                  aria-controls="service-option-list"
+                  aria-expanded={serviceMenuOpen}
+                  aria-haspopup="listbox"
+                  aria-labelledby="service-option-label"
+                  className="service-picker__trigger"
+                  disabled={!serviceCategory}
+                  id="service-option"
+                  type="button"
+                  onClick={() => setServiceMenuOpen((open) => !open)}
+                >
+                  <span>
+                    {!serviceCategory
+                      ? "Select a category first"
+                      : selectedInCategory > 0
+                        ? `${selectedInCategory} selected in this category`
+                        : "Select services"}
+                  </span>
+                  <FiChevronDown aria-hidden="true" />
+                </button>
+
+                {serviceMenuOpen && activeGroup ? (
+                  <div
+                    aria-labelledby="service-option-label"
+                    className="service-picker__dropdown"
+                    id="service-option-list"
+                    role="listbox"
+                    aria-multiselectable="true"
+                  >
+                    {activeGroup.options.map((option) => {
+                      const checked = values.services.includes(option);
+                      const optionId = `service-check-${option
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, "-")}`;
+
+                      return (
+                        <label
+                          className={`service-picker__check-option${checked ? " is-selected" : ""}`}
+                          htmlFor={optionId}
+                          key={option}
+                        >
+                          <input
+                            checked={checked}
+                            id={optionId}
+                            name="services"
+                            role="option"
+                            aria-selected={checked}
+                            type="checkbox"
+                            value={option}
+                            onChange={() => toggleService(option)}
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="service-picker__checkbox"
+                          >
+                            {checked ? <FiCheck /> : null}
+                          </span>
+                          <span>{option}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
             </div>
+
+            {selectedCount > 0 ? (
+              <div aria-live="polite" className="service-picker__selected">
+                <p className="service-picker__selected-label">
+                  Selected ({selectedCount})
+                </p>
+                <ul className="service-picker__selected-list">
+                  {values.services.map((service) => (
+                    <li key={service}>
+                      <button
+                        aria-label={`Remove ${service}`}
+                        className="service-picker__selected-chip"
+                        type="button"
+                        onClick={() => removeService(service)}
+                      >
+                        <span>{service}</span>
+                        <FiX aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="form-row">
+            <label htmlFor="budget">Budget range</label>
+            <select
+              id="budget"
+              name="budget"
+              value={values.budget}
+              onChange={handleChange}
+            >
+              {formConfig.budgetRanges.map((range) => (
+                <option key={range} value={range}>
+                  {range}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="form-row">

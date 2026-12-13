@@ -620,9 +620,83 @@ export const contactDetails = {
   cta: "Let's talk",
 };
 
+export const contactServiceCategories = [
+  {
+    category: "Shopify Development",
+    options: [
+      "Shopify Store Development",
+      "Shopify Theme Development",
+      "Public Shopify Theme Development",
+      "Shopify Theme Customization",
+      "Shopify Plus Development",
+      "Shopify Plus Integrations",
+      "React Integration in Shopify Themes",
+      "Custom Shopify Sections and Features",
+      "Shopify Product Page Customization",
+      "Shopify API Integrations",
+    ],
+  },
+  {
+    category: "Product Configurators",
+    options: [
+      "Custom Product Configurator Development",
+      "Shopify Product Configurators",
+      "Custom Product Builders",
+      "Dynamic Product Options and Pricing",
+      "Complex Product Configuration Interfaces",
+    ],
+  },
+  {
+    category: "React and Frontend Development",
+    options: [
+      "React Frontend Development",
+      "Frontend Bug Fixes and Improvements",
+      "Responsive Design and Mobile Optimization",
+      "Figma to React Development",
+      "Custom Website Development",
+      "Landing Page Development",
+      "Existing Website Improvements",
+      "React Integration and Feature Development",
+    ],
+  },
+  {
+    category: "Business Applications and Dashboards",
+    options: [
+      "Admin Dashboards",
+      "SaaS Dashboards",
+      "CRM Development (Frontend)",
+      "HRM Development (Frontend)",
+      "Internal Business Tools",
+      "Data Tables and Management Interfaces",
+      "Analytics Dashboards",
+      "API Integrations and Data-Driven Interfaces",
+    ],
+  },
+  {
+    category: "Forms and Application Architecture",
+    options: [
+      "Complex Form Development",
+      "Form and Validation Architecture",
+      "Multi-Step Forms",
+      "Dynamic Forms",
+      "React Hook Form and Zod Integration",
+    ],
+  },
+  {
+    category: "Other Projects",
+    options: [
+      "Custom Frontend Development",
+      "Ongoing Frontend Support",
+      "Website Maintenance",
+      "Long-Term Development Partnerships",
+      "Other Custom Development Work",
+    ],
+  },
+];
+
 export const formConfig = {
   endpoint: "https://formspree.io/f/mlgylkvq",
-  serviceOptions: services.map((service) => service.title),
+  serviceCategories: contactServiceCategories,
   budgetRanges: [
     "Not sure yet",
     "Under $500",
