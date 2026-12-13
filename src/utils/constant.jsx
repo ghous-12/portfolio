@@ -790,7 +790,7 @@ export const formConfig = {
 
 export const seo = {
   home: {
-    title: "Syed Ghous | Software Engineer & Shopify Plus Developer",
+    title: "Syed Ghous | Software Engineer | React & Shopify Plus",
     description: siteConfig.description,
     path: "/",
   },
