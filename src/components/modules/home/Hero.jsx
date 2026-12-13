@@ -172,7 +172,11 @@ export function Hero() {
             <img
               alt={siteConfig.name}
               className="hero-portrait__image"
+              decoding="async"
+              fetchPriority="high"
+              height={640}
               src="/profile/portrait.png"
+              width={640}
             />
           </div>
           <ul className="hero-tech" aria-label="Core technologies">

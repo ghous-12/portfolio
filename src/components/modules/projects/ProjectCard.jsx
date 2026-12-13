@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiExternalLink, FiGithub } from "react-icons/fi";
 
-export function ProjectArtwork({ project }) {
+export function ProjectArtwork({ project, priority = false }) {
   const coverSrc =
     project.coverImage ||
     project.images?.find((image) => image?.src)?.src ||
@@ -12,7 +12,9 @@ export function ProjectArtwork({ project }) {
       <img
         alt={project.coverAlt || project.title}
         className="project-card__image"
-        loading="lazy"
+        decoding="async"
+        fetchPriority={priority ? "high" : "auto"}
+        loading={priority ? "eager" : "lazy"}
         src={coverSrc}
       />
     );

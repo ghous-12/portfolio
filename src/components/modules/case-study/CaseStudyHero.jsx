@@ -52,7 +52,12 @@ export function CaseStudyHero({ study }) {
         </ul>
 
         <figure className="case-hero__figure">
-          <img alt={study.heroImage.alt} src={study.heroImage.src} />
+          <img
+            alt={study.heroImage.alt}
+            decoding="async"
+            fetchPriority="high"
+            src={study.heroImage.src}
+          />
           <figcaption className="case-hero__overlay">
             <span>{study.heroImage.overlayLabel}</span>
             <strong>{study.heroImage.overlayStatus}</strong>

@@ -82,7 +82,7 @@ export function ProjectHero({ project }) {
         </div>
 
         <div className="project-hero__visual">
-          <ProjectArtwork project={project} />
+          <ProjectArtwork priority project={project} />
         </div>
       </Container>
     </section>

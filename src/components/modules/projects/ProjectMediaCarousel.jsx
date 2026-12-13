@@ -353,7 +353,12 @@ export function ProjectMediaCarousel({ images: imageItems = [], title }) {
                       type="button"
                       onClick={() => setActiveImage(item)}
                     >
-                      <img alt={item.alt} loading="lazy" src={item.src} />
+                      <img
+                        alt={item.alt}
+                        decoding="async"
+                        loading={rowIndex === 0 ? "eager" : "lazy"}
+                        src={item.src}
+                      />
                       {item.caption ? (
                         <span className="project-gallery__caption">
                           {item.caption}

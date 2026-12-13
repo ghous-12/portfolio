@@ -27,6 +27,13 @@ if (!person || !website) {
 const required = {
   personId: person["@id"] === "https://www.syedghous.com/#person",
   websiteId: website["@id"] === "https://www.syedghous.com/#website",
+  personName: person.name === "Syed Ghous Mohiuddin",
+  alternateName: person.alternateName === "Syed Ghous",
+  personImage:
+    person.image === "https://www.syedghous.com/profile/portrait.png",
+  homeLocation:
+    person.homeLocation?.["@type"] === "Place" &&
+    person.homeLocation?.name === "Karachi, Pakistan",
   personUrl: person.url === "https://www.syedghous.com/",
   websiteUrl: website.url === "https://www.syedghous.com/",
   linkedIn: person.sameAs?.includes("https://www.linkedin.com/in/syed-ghous-dev/"),

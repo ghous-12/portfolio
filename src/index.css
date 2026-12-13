@@ -1648,6 +1648,10 @@ video {
   padding-top: 11rem;
 }
 
+.route-fallback {
+  min-height: 55svh;
+}
+
 .breadcrumbs {
   margin: 0 0 1.15rem;
 }
