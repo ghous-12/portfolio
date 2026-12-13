@@ -244,7 +244,8 @@ export const projects = [
     endDate: "",
     status: "Production",
     coverImage: "",
-    coverAlt: "",
+    coverAlt:
+      "Spiegelmax Münster mirror configurator with live preview, dimension labels, and configuration sidebar",
     liveUrl: "https://spiegelmax.de/",
     githubUrl:
       "https://github.com/SolCoders/shopify-product-configurator-spiegelmax-react",
@@ -325,13 +326,34 @@ export const projects = [
       "Established a repeatable Shopify deployment pipeline for hashed React assets",
     ],
     images: [
-      { src: "/spiegelmax/Spiegelmax-1.webp" },
-      { src: "/spiegelmax/Spiegelmax-2.webp" },
-      { src: "/spiegelmax/Spiegelmax-3.webp" },
-      { src: "/spiegelmax/Spiegelmax-4.webp" },
-      { src: "/spiegelmax/Spiegelmax-5.webp" },
-      { src: "/spiegelmax/Spiegelmax-7.webp" },
-      { src: "/spiegelmax/Spiegelmax-6.webp" },
+      {
+        src: "/spiegelmax/Spiegelmax-1.webp",
+        alt: "Spiegelmax Münster configurator showing a 400 by 400 mm LED mirror preview with category sidebar and total price",
+      },
+      {
+        src: "/spiegelmax/Spiegelmax-2.webp",
+        alt: "Spiegelmax light and control panel with LED color options and a 1000 by 800 mm mirror preview",
+      },
+      {
+        src: "/spiegelmax/Spiegelmax-3.webp",
+        alt: "Spiegelmax Münster preview with warm LED lighting, clock, sockets, makeup mirror, and 1192 by 800 mm dimensions",
+      },
+      {
+        src: "/spiegelmax/Spiegelmax-4.webp",
+        alt: "Mobile Spiegelmax Münster configurator preview with dimension labels and a configure button",
+      },
+      {
+        src: "/spiegelmax/Spiegelmax-5.webp",
+        alt: "Mobile Spiegelmax configuration summary listing dimensions, lighting, extras, and review configuration CTA",
+      },
+      {
+        src: "/spiegelmax/Spiegelmax-7.webp",
+        alt: "Mobile Spiegelmax Jack cabinet configurator with side-door angle sliders and live preview",
+      },
+      {
+        src: "/spiegelmax/Spiegelmax-6.webp",
+        alt: "Spiegelmax Jack cabinet extras panel for digital clock placement on a three-door mirror cabinet",
+      },
     ],
     videos: [
       {
@@ -367,7 +389,7 @@ export const projects = [
     endDate: "",
     status: "Published npm package",
     coverImage: "",
-    coverAlt: "",
+    coverAlt: "npm package page for import-pilot showing install command and README",
     liveUrl: "https://www.npmjs.com/package/import-pilot",
     githubUrl: "",
     technologies: [
@@ -415,8 +437,14 @@ export const projects = [
       "Demonstrates independent ownership of developer tooling beyond day-to-day feature work.",
     ],
     images: [
-      { src: "/import-pilot/import-pilot-1.webp" },
-      { src: "/import-pilot/import-pilot-2.webp" },
+      {
+        src: "/import-pilot/import-pilot-1.webp",
+        alt: "npm listing for import-pilot with description, CLI example, and weekly download chart",
+      },
+      {
+        src: "/import-pilot/import-pilot-2.webp",
+        alt: "import-pilot Quick Start docs showing dry-run and write commands for adding imports",
+      },
     ],
     videos: [
       {
@@ -440,7 +468,7 @@ export const projects = [
     endDate: "",
     status: "Published npm package",
     coverImage: "",
-    coverAlt: "",
+    coverAlt: "npm package page for mini-rte describing the React rich text editor",
     liveUrl: "https://www.npmjs.com/package/mini-rte",
     githubUrl: "https://github.com/ghous-12/mini-rte",
     technologies: [
@@ -503,10 +531,22 @@ export const projects = [
       "Lightweight alternative to TipTap/Slate/Quill for apps that only need basic formatting",
     ],
     images: [
-      { src: "/mini-rte/mini-rte-4.webp" },
-      { src: "/mini-rte/mini-rte-3.webp" },
-      { src: "/mini-rte/mini-rte-2.webp" },
-      { src: "/mini-rte/mini-rte-1.webp" },
+      {
+        src: "/mini-rte/mini-rte-4.webp",
+        alt: "npm listing for mini-rte with install instructions and basic React usage example",
+      },
+      {
+        src: "/mini-rte/mini-rte-3.webp",
+        alt: "mini-rte component props table covering value, onChange, format, and className options",
+      },
+      {
+        src: "/mini-rte/mini-rte-2.webp",
+        alt: "mini-rte documentation for markdown and HTML output formats and Tailwind content config",
+      },
+      {
+        src: "/mini-rte/mini-rte-1.webp",
+        alt: "mini-rte docs showing the controlled component API and development commands",
+      },
     ],
     videos: [
       {
