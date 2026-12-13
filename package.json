@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/generate-route-html.mjs",
+    "generate:favicons": "node scripts/generate-favicons.mjs",
+    "verify:route-html": "node scripts/verify-route-html.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
