@@ -12,12 +12,19 @@ export function CaseStudyCta({ cta }) {
           <p className="case-cta__smallprint">{cta.smallprint}</p>
         </div>
         <div className="case-cta__actions">
-          <Button icon="none" to="/#contact" variant="primary">
-            Discuss a project
+          <Button icon="none" to={cta.primary?.to || "/#contact"} variant="primary">
+            {cta.primary?.label || "Discuss a project"}
           </Button>
-          <Button href="#top" icon="none" variant="ghost">
-            Back to top
-          </Button>
+          {cta.secondary ? (
+            <Button icon="none" to={cta.secondary.to} variant="ghost">
+              {cta.secondary.label}
+            </Button>
+          ) : null}
+          {cta.tertiary ? (
+            <Button icon="none" to={cta.tertiary.to} variant="ghost">
+              {cta.tertiary.label}
+            </Button>
+          ) : null}
         </div>
       </Container>
     </section>

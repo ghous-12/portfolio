@@ -289,5 +289,14 @@ export const spiegelmaxCaseStudy = {
     text: "Product visualization, conditional business rules, responsive UX, and real commerce integrations — built and evolved in production.",
     smallprint:
       "Illustrative UI screenshots supplied by the developer · Business analytics not asserted",
+    primary: { to: "/#contact", label: "Discuss a project" },
+    secondary: {
+      to: "/services/shopify-product-configurators",
+      label: "Configurator services",
+    },
+    tertiary: {
+      to: "/projects/mirror-configurator",
+      label: "Full project page",
+    },
   },
 };

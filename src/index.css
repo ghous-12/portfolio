@@ -1041,6 +1041,14 @@ video {
   width: 0.28rem;
 }
 
+.project-info__block .project-related-links li {
+  padding-left: 0;
+}
+
+.project-info__block .project-related-links li::before {
+  content: none;
+}
+
 .education-list {
   display: grid;
   gap: 1rem;

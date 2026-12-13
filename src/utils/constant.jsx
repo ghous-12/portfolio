@@ -249,6 +249,17 @@ export const projects = [
     liveUrl: "https://spiegelmax.de/",
     githubUrl:
       "https://github.com/SolCoders/shopify-product-configurator-spiegelmax-react",
+    relatedLinks: [
+      {
+        href: "/services/shopify-product-configurators",
+        label: "Product configurator development",
+      },
+      {
+        href: "/services/shopify-development",
+        label: "Shopify development",
+      },
+      { href: "/case-study", label: "Spiegelmax case study" },
+    ],
     technologies: [
       "React 18",
       "Vite",
@@ -392,6 +403,12 @@ export const projects = [
     coverAlt: "npm package page for import-pilot showing install command and README",
     liveUrl: "https://www.npmjs.com/package/import-pilot",
     githubUrl: "",
+    relatedLinks: [
+      {
+        href: "/services/react-development",
+        label: "React frontend development",
+      },
+    ],
     technologies: [
       "JavaScript",
       "TypeScript",
@@ -471,6 +488,12 @@ export const projects = [
     coverAlt: "npm package page for mini-rte describing the React rich text editor",
     liveUrl: "https://www.npmjs.com/package/mini-rte",
     githubUrl: "https://github.com/ghous-12/mini-rte",
+    relatedLinks: [
+      {
+        href: "/services/react-development",
+        label: "React frontend development",
+      },
+    ],
     technologies: [
       "React 18/19",
       "TypeScript",
