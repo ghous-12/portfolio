@@ -119,8 +119,8 @@ export function Hero() {
 
           <div className="hero__actions">
             <Button to="/projects">View projects</Button>
-            <Button to="/#contact" variant="ghost">
-              Contact me
+            <Button to="/services" variant="ghost">
+              View services
             </Button>
           </div>
 

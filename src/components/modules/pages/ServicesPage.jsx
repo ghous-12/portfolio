@@ -17,9 +17,24 @@ export function ServicesPage() {
             <p className="eyebrow">Services</p>
             <h1>Focused React, Shopify, and product configurator services.</h1>
             <p>
-              Dedicated service pages for the work I specialize in — open any one
-              for details, process, and project context.
+              I take on frontend work in three directions. Choose the page that
+              matches the problem you are trying to solve — or start a conversation
+              if the project sits between them.
             </p>
+            <ul className="services-chooser">
+              <li>
+                <strong>Shopify storefront work</strong> — themes, Plus storefronts,
+                and custom store functionality.
+              </li>
+              <li>
+                <strong>Product configurators</strong> — options, dimensions, and
+                rules that standard Shopify variants cannot express cleanly.
+              </li>
+              <li>
+                <strong>React applications</strong> — SaaS UIs, dashboards, and
+                API-integrated web interfaces.
+              </li>
+            </ul>
           </Reveal>
         </Container>
       </section>
@@ -54,7 +69,17 @@ export function ServicesPage() {
           </div>
 
           <div className="services-page-cta">
-            <p>Not sure which service fits? Tell me about the project.</p>
+            <p>
+              Proof of the more complex work lives in the{" "}
+              <Link className="text-link" to="/projects/mirror-configurator">
+                Spiegelmax project
+              </Link>{" "}
+              and{" "}
+              <Link className="text-link" to="/case-study">
+                case study
+              </Link>
+              . Not sure which service fits? Tell me about the project.
+            </p>
             <Button to="/#contact">Start a conversation</Button>
           </div>
         </Container>

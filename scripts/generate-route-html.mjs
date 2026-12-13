@@ -291,6 +291,23 @@ function buildServicePageJsonLd(page, service) {
 }
 
 const SERVICE_PAGE_EXTRAS = {
+  "/services": {
+    service: {
+      name: "Frontend engineering services",
+      serviceType: [
+        "Shopify Development",
+        "Product Configurator Development",
+        "React Frontend Development",
+      ],
+    },
+    noscript: {
+      h1: "Focused React, Shopify, and product configurator services.",
+      body: "Shopify storefront work, custom product configurators, and React application frontends — choose the service page that matches the project.",
+      featured: "Proof of complex frontend work: Spiegelmax Mirror Configurator.",
+      ctaLabel: "Start a conversation",
+      ctaPath: "/#contact",
+    },
+  },
   "/services/shopify-development": {
     service: {
       name: "Shopify Development",
