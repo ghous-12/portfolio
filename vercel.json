@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "syedghous.com"
+        }
+      ],
+      "destination": "https://www.syedghous.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/shopify-development",
       "destination": "/services/shopify-development",
       "permanent": true
