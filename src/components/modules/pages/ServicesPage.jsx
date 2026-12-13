@@ -91,9 +91,7 @@ export function ServicesPage() {
                 <span className="service-card__number">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h2>
-                  <Link to={service.href}>{service.title}</Link>
-                </h2>
+                <h2>{service.title}</h2>
                 <p>{service.description}</p>
                 {service.highlights?.length ? (
                   <ul>
@@ -105,7 +103,11 @@ export function ServicesPage() {
                     ))}
                   </ul>
                 ) : null}
-                <Link className="text-link service-card__link" to={service.href}>
+                <Link
+                  aria-label={`View details for ${service.title}`}
+                  className="text-link service-card__link"
+                  to={service.href}
+                >
                   View details <FiArrowUpRight aria-hidden="true" />
                 </Link>
               </article>
