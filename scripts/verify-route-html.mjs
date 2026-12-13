@@ -20,6 +20,7 @@ const expectations = [
     file: "dist/case-study/index.html",
     canonical: "https://www.syedghous.com/case-study",
     titleIncludes: "Case Study | Spiegelmax",
+    ogImage: "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
   },
   {
     file: "dist/services/index.html",
@@ -35,6 +36,7 @@ const expectations = [
     file: "dist/services/shopify-product-configurators/index.html",
     canonical: "https://www.syedghous.com/services/shopify-product-configurators",
     titleIncludes: "Shopify Product Configurator Development",
+    ogImage: "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
   },
   {
     file: "dist/services/react-development/index.html",
@@ -45,6 +47,7 @@ const expectations = [
     file: "dist/projects/mirror-configurator/index.html",
     canonical: "https://www.syedghous.com/projects/mirror-configurator",
     titleIncludes: "Spiegelmax Mirror Configurator",
+    ogImage: "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
   },
   {
     file: "dist/projects/import-pilot/index.html",
@@ -124,7 +127,12 @@ for (const expectation of expectations) {
     ["description non-empty", Boolean(description)],
     ["og:description matches", ogDescription === description],
     ["twitter:description matches", twitterDescription === description],
-    ["og:image preserved", ogImage === "https://www.syedghous.com/profile/portrait.png"],
+    [
+      "og:image",
+      ogImage ===
+        (expectation.ogImage ||
+          "https://www.syedghous.com/profile/portrait.png"),
+    ],
     ["asset script present", assetScript],
     ["noindex absent", !/content=["']noindex/i.test(html)],
   ];

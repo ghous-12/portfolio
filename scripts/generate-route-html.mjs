@@ -364,6 +364,14 @@ const SERVICE_PAGE_EXTRAS = {
   },
 };
 
+const ROUTE_SHARE_IMAGES = {
+  "/projects/mirror-configurator":
+    "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
+  "/case-study": "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
+  "/services/shopify-product-configurators":
+    "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
+};
+
 function applyRouteMeta(html, page) {
   let next = applySharedMeta(html, page);
 
@@ -380,6 +388,22 @@ function applyRouteMeta(html, page) {
     page.canonical,
     "og:url",
   );
+
+  const shareImage = ROUTE_SHARE_IMAGES[page.path];
+  if (shareImage) {
+    next = replaceAttrValue(
+      next,
+      /(<meta\s[^>]*property=["']og:image["'][^>]*content=["'])([^"']*)(["'])/i,
+      shareImage,
+      "og:image",
+    );
+    next = replaceAttrValue(
+      next,
+      /(<meta\s[^>]*name=["']twitter:image["'][^>]*content=["'])([^"']*)(["'])/i,
+      shareImage,
+      "twitter:image",
+    );
+  }
 
   const extras = SERVICE_PAGE_EXTRAS[page.path];
   if (extras) {
