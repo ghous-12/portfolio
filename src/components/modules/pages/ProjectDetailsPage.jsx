@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { ProjectHero } from "../projects/ProjectHero.jsx";
 import { ProjectInformation } from "../projects/ProjectInformation.jsx";
@@ -5,20 +6,62 @@ import { ProjectMediaCarousel } from "../projects/ProjectMediaCarousel.jsx";
 import { ProjectVideos } from "../projects/ProjectVideos.jsx";
 import { NotFoundPage } from "./NotFoundPage.jsx";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
-import { projects } from "../../../utils/constant.jsx";
+import { useJsonLd } from "../../../hooks/useJsonLd.js";
+import { routeBreadcrumbs, toBreadcrumbList } from "../../../utils/breadcrumbs.js";
+import { projects, siteConfig } from "../../../utils/constant.jsx";
 
 export function ProjectDetailsPage() {
   const { projectId } = useParams();
   const projectIndex = projects.findIndex((item) => item.id === projectId);
   const project = projects[projectIndex];
+  const path = project ? `/projects/${project.id}` : null;
+  const title = project
+    ? project.seoTitle || `${project.title} | Syed Ghous`
+    : `Project not found | Syed Ghous`;
+  const description =
+    project?.seoDescription ||
+    project?.shortDescription ||
+    "Project details page.";
 
-  useDocumentTitle(
-    project
-      ? `${project.title} | Syed Ghous`
-      : `Project not found | Syed Ghous`,
-    project?.shortDescription || "Project details page.",
-    project ? `/projects/${project.id}` : null,
-  );
+  const jsonLd = useMemo(() => {
+    if (!project || !path) {
+      return null;
+    }
+
+    const canonical = `${siteConfig.url}${path}`;
+    const crumbs = routeBreadcrumbs[path];
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      name: title,
+      description,
+      url: canonical,
+      isPartOf: {
+        "@id": `${siteConfig.url}/#website`,
+      },
+      about: {
+        "@type": "SoftwareApplication",
+        name: project.title,
+        applicationCategory: "WebApplication",
+        operatingSystem: "Web",
+        url: canonical,
+        author: {
+          "@id": `${siteConfig.url}/#person`,
+        },
+      },
+      author: {
+        "@id": `${siteConfig.url}/#person`,
+      },
+      ...(crumbs
+        ? { breadcrumb: toBreadcrumbList(siteConfig.url, crumbs) }
+        : {}),
+    };
+  }, [description, path, project, title]);
+
+  useDocumentTitle(title, description, path);
+  useJsonLd(project ? `project-${project.id}-jsonld` : "project-missing-jsonld", jsonLd);
 
   if (!project) {
     return <NotFoundPage />;

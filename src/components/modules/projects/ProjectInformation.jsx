@@ -71,6 +71,21 @@ export function ProjectInformation({ nextProject, previousProject, project }) {
             </section>
           ) : null}
 
+          {project.relatedPages?.length ? (
+            <section className="project-info__block">
+              <h2>Related pages</h2>
+              <ul className="project-related-links">
+                {project.relatedPages.map((link) => (
+                  <li key={link.href}>
+                    <Link className="text-link" to={link.href}>
+                      {link.label} <FiArrowRight aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
           <nav aria-label="Project navigation" className="project-pagination">
             {previousProject ? (
               <Link to={`/projects/${previousProject.id}`}>

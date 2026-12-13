@@ -1,19 +1,63 @@
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
+import { Breadcrumbs } from "../../shared/Breadcrumbs.jsx";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { Reveal } from "../../shared/Reveal.jsx";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
-import { seo, serviceLandingPages } from "../../../utils/constant.jsx";
+import { useJsonLd } from "../../../hooks/useJsonLd.js";
+import { routeBreadcrumbs, toBreadcrumbList } from "../../../utils/breadcrumbs.js";
+import { seo, serviceLandingPages, siteConfig } from "../../../utils/constant.jsx";
 
 export function ServicesPage() {
   useDocumentTitle(seo.services.title, seo.services.description, seo.services.path);
+
+  const jsonLd = useMemo(() => {
+    const canonical = `${siteConfig.url}${seo.services.path}`;
+    const crumbs = routeBreadcrumbs[seo.services.path];
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      name: seo.services.title,
+      description: seo.services.description,
+      url: canonical,
+      isPartOf: {
+        "@id": `${siteConfig.url}/#website`,
+      },
+      about: {
+        "@type": "Service",
+        name: "Frontend engineering services",
+        serviceType: [
+          "Shopify Development",
+          "Product Configurator Development",
+          "React Frontend Development",
+        ],
+        provider: {
+          "@id": `${siteConfig.url}/#person`,
+        },
+        areaServed: "Worldwide",
+        url: canonical,
+      },
+      author: {
+        "@id": `${siteConfig.url}/#person`,
+      },
+      ...(crumbs
+        ? { breadcrumb: toBreadcrumbList(siteConfig.url, crumbs) }
+        : {}),
+    };
+  }, []);
+
+  useJsonLd("services-hub-jsonld", jsonLd);
 
   return (
     <>
       <section className="section page-hero services-page-hero">
         <Container>
           <Reveal stagger y={24}>
+            <Breadcrumbs items={routeBreadcrumbs[seo.services.path]} />
             <p className="eyebrow">Services</p>
             <h1>Focused React, Shopify, and product configurator services.</h1>
             <p>

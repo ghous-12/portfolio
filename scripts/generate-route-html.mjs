@@ -1,6 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  routeBreadcrumbs,
+  toBreadcrumbList,
+} from "../src/utils/breadcrumbs.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, "..");
@@ -95,7 +99,7 @@ function resolveSeoDescription(block, siteDescription) {
 function extractProject(source, projectId) {
   const match = source.match(
     new RegExp(
-      `id:\\s*"${projectId}"[\\s\\S]*?title:\\s*"((?:\\\\.|[^"\\\\])*)"[\\s\\S]*?shortDescription:\\s*"((?:\\\\.|[^"\\\\])*)"`,
+      `id:\\s*"${projectId}"[\\s\\S]*?title:\\s*"((?:\\\\.|[^"\\\\])*)"[\\s\\S]*?shortDescription:\\s*"((?:\\\\.|[^"\\\\])*)"[\\s\\S]*?seoTitle:\\s*"((?:\\\\.|[^"\\\\])*)"[\\s\\S]*?seoDescription:\\s*"((?:\\\\.|[^"\\\\])*)"`,
     ),
   );
 
@@ -107,6 +111,8 @@ function extractProject(source, projectId) {
     id: projectId,
     title: unescapeJsString(match[1]),
     shortDescription: unescapeJsString(match[2]),
+    seoTitle: unescapeJsString(match[3]),
+    seoDescription: unescapeJsString(match[4]),
   };
 }
 
@@ -185,8 +191,8 @@ function buildPages(constantSource) {
     const project = extractProject(constantSource, projectId);
     pages.push({
       path: `/projects/${project.id}`,
-      title: `${project.title} | Syed Ghous`,
-      description: project.shortDescription,
+      title: project.seoTitle,
+      description: project.seoDescription,
     });
   }
 
@@ -263,8 +269,8 @@ function applySharedMeta(html, { title, description }) {
   return next;
 }
 
-function buildServicePageJsonLd(page, service) {
-  return {
+function buildPageJsonLd(page, extras = {}) {
+  const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${page.canonical}#webpage`,
@@ -274,20 +280,32 @@ function buildServicePageJsonLd(page, service) {
     isPartOf: {
       "@id": `${page.siteUrl}/#website`,
     },
-    about: {
+    author: {
+      "@id": `${page.siteUrl}/#person`,
+    },
+  };
+
+  if (extras.service) {
+    jsonLd.about = {
       "@type": "Service",
-      name: service.name,
-      serviceType: service.serviceType,
+      name: extras.service.name,
+      serviceType: extras.service.serviceType,
       provider: {
         "@id": `${page.siteUrl}/#person`,
       },
       areaServed: "Worldwide",
       url: page.canonical,
-    },
-    author: {
-      "@id": `${page.siteUrl}/#person`,
-    },
-  };
+    };
+  } else if (extras.about) {
+    jsonLd.about = extras.about;
+  }
+
+  const crumbs = routeBreadcrumbs[page.path];
+  if (crumbs) {
+    jsonLd.breadcrumb = toBreadcrumbList(page.siteUrl, crumbs);
+  }
+
+  return jsonLd;
 }
 
 const SERVICE_PAGE_EXTRAS = {
@@ -362,6 +380,89 @@ const SERVICE_PAGE_EXTRAS = {
       ctaPath: "/?category=React%20and%20Frontend%20Development#contact",
     },
   },
+  "/projects": {
+    noscript: {
+      h1: "Selected systems I designed, shipped, and still own.",
+      body: "Work I shipped: the Spiegelmax Shopify Plus configurator, plus two open-source packages I published — import-pilot and mini-rte.",
+      featured: "The Spiegelmax case study is a separate page about how that configurator evolved.",
+      ctaLabel: "Spiegelmax project",
+      ctaPath: "/projects/mirror-configurator",
+    },
+  },
+  "/case-study": {
+    about: {
+      "@type": "CreativeWork",
+      name: "Spiegelmax configurator case study",
+      url: "https://www.syedghous.com/case-study",
+      author: {
+        "@id": "https://www.syedghous.com/#person",
+      },
+    },
+    noscript: {
+      h1: "From about 14 templates to 72 live in production.",
+      body: "How I evolved the Spiegelmax Shopify Plus configurator frontend through four UI stages. The project page lists what shipped; this case study is the engineering story.",
+      featured: "Frontend ownership only — I did not build the backend.",
+      ctaLabel: "What shipped",
+      ctaPath: "/projects/mirror-configurator",
+    },
+  },
+  "/projects/mirror-configurator": {
+    about: {
+      "@type": "SoftwareApplication",
+      name: "Spiegelmax Mirror Configurator",
+      applicationCategory: "WebApplication",
+      operatingSystem: "Web",
+      url: "https://www.syedghous.com/projects/mirror-configurator",
+      author: {
+        "@id": "https://www.syedghous.com/#person",
+      },
+    },
+    noscript: {
+      h1: "Spiegelmax Mirror Configurator",
+      body: "What I shipped on the Spiegelmax Shopify Plus configurator: 72 live product templates, React storefront embedding, live pricing, and cart payloads for fulfillment.",
+      featured: "Read the case study for how the UI grew from about 14 templates to 72.",
+      ctaLabel: "Read the case study",
+      ctaPath: "/case-study",
+    },
+  },
+  "/projects/import-pilot": {
+    about: {
+      "@type": "SoftwareApplication",
+      name: "import-pilot",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      url: "https://www.syedghous.com/projects/import-pilot",
+      author: {
+        "@id": "https://www.syedghous.com/#person",
+      },
+    },
+    noscript: {
+      h1: "import-pilot",
+      body: "I designed and published import-pilot, an AST-based npm CLI that safely bulk-adds and merges JavaScript and TypeScript imports.",
+      featured: "Independent developer tooling, not a client SaaS product.",
+      ctaLabel: "React frontend development",
+      ctaPath: "/services/react-development",
+    },
+  },
+  "/projects/mini-rte": {
+    about: {
+      "@type": "SoftwareApplication",
+      name: "mini-rte",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      url: "https://www.syedghous.com/projects/mini-rte",
+      author: {
+        "@id": "https://www.syedghous.com/#person",
+      },
+    },
+    noscript: {
+      h1: "mini-rte",
+      body: "I built and published mini-rte, a small React rich text editor with no runtime dependencies and constrained HTML or markdown output.",
+      featured: "Open-source package, not a client editor product.",
+      ctaLabel: "React frontend development",
+      ctaPath: "/services/react-development",
+    },
+  },
 };
 
 const ROUTE_SHARE_IMAGES = {
@@ -370,6 +471,9 @@ const ROUTE_SHARE_IMAGES = {
   "/case-study": "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
   "/services/shopify-product-configurators":
     "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
+  "/projects/import-pilot":
+    "https://www.syedghous.com/import-pilot/import-pilot-1.webp",
+  "/projects/mini-rte": "https://www.syedghous.com/mini-rte/mini-rte-4.webp",
 };
 
 function applyRouteMeta(html, page) {
@@ -406,13 +510,16 @@ function applyRouteMeta(html, page) {
   }
 
   const extras = SERVICE_PAGE_EXTRAS[page.path];
-  if (extras) {
-    const jsonLd = JSON.stringify(buildServicePageJsonLd(page, extras.service));
+  const crumbs = routeBreadcrumbs[page.path];
+  if (extras || crumbs) {
+    const jsonLd = JSON.stringify(buildPageJsonLd(page, extras || {}));
     next = next.replace(
       /<\/head>/i,
       `    <script type="application/ld+json">${jsonLd}</script>\n  </head>`,
     );
+  }
 
+  if (extras?.noscript) {
     // Provide crawlable fallback content for non-JS agents without affecting the SPA root.
     const noscript = `<noscript>
       <main>

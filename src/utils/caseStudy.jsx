@@ -3,7 +3,7 @@ export const spiegelmaxCaseStudy = {
   eyebrow: "Featured case study · Shopify Plus + React",
   titleBefore: "From ~14 templates to ",
   titleAccent: "72 live in production.",
-  lead: "How I independently engineered the React frontend of Spiegelmax's made-to-measure mirror and glass configurator — without a Figma handoff, through four UI generations, and across a continuously expanding product catalog.",
+  lead: "How I independently engineered the React frontend of Spiegelmax's made-to-measure mirror and glass configurator — without a Figma handoff, through four UI generations, and across a continuously expanding product catalog. The project page lists what shipped; this case study is the engineering story.",
   tags: [
     "Sole frontend engineer",
     "Complex product logic",
@@ -296,7 +296,11 @@ export const spiegelmaxCaseStudy = {
     },
     tertiary: {
       to: "/projects/mirror-configurator",
-      label: "Full project page",
+      label: "What shipped",
+    },
+    quaternary: {
+      to: "/services/shopify-development",
+      label: "Shopify development",
     },
   },
 };

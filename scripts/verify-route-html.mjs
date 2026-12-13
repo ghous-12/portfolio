@@ -14,50 +14,70 @@ const expectations = [
   {
     file: "dist/projects/index.html",
     canonical: "https://www.syedghous.com/projects",
-    titleIncludes: "Projects | Syed Ghous",
+    titleIncludes: "Projects | Shopify Configurator",
+    noscript: true,
+    breadcrumb: true,
   },
   {
     file: "dist/case-study/index.html",
     canonical: "https://www.syedghous.com/case-study",
-    titleIncludes: "Case Study | Spiegelmax",
+    titleIncludes: "Spiegelmax Case Study | From 14 to 72",
     ogImage: "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
+    noscript: true,
+    breadcrumb: true,
   },
   {
     file: "dist/services/index.html",
     canonical: "https://www.syedghous.com/services",
     titleIncludes: "Services | React, Shopify",
+    noscript: true,
+    breadcrumb: true,
   },
   {
     file: "dist/services/shopify-development/index.html",
     canonical: "https://www.syedghous.com/services/shopify-development",
     titleIncludes: "Shopify Developer | Shopify Plus",
+    noscript: true,
+    breadcrumb: true,
   },
   {
     file: "dist/services/shopify-product-configurators/index.html",
     canonical: "https://www.syedghous.com/services/shopify-product-configurators",
     titleIncludes: "Shopify Product Configurator Development",
     ogImage: "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
+    noscript: true,
+    breadcrumb: true,
   },
   {
     file: "dist/services/react-development/index.html",
     canonical: "https://www.syedghous.com/services/react-development",
     titleIncludes: "React Frontend Developer | Custom React Development",
+    noscript: true,
+    breadcrumb: true,
   },
   {
     file: "dist/projects/mirror-configurator/index.html",
     canonical: "https://www.syedghous.com/projects/mirror-configurator",
-    titleIncludes: "Spiegelmax Mirror Configurator",
+    titleIncludes: "Spiegelmax Mirror Configurator | Shopify Plus",
     ogImage: "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
+    noscript: true,
+    breadcrumb: true,
   },
   {
     file: "dist/projects/import-pilot/index.html",
     canonical: "https://www.syedghous.com/projects/import-pilot",
-    titleIncludes: "import-pilot | Syed Ghous",
+    titleIncludes: "import-pilot | AST Import CLI",
+    ogImage: "https://www.syedghous.com/import-pilot/import-pilot-1.webp",
+    noscript: true,
+    breadcrumb: true,
   },
   {
     file: "dist/projects/mini-rte/index.html",
     canonical: "https://www.syedghous.com/projects/mini-rte",
-    titleIncludes: "mini-rte | Syed Ghous",
+    titleIncludes: "mini-rte | Minimal React Rich Text Editor",
+    ogImage: "https://www.syedghous.com/mini-rte/mini-rte-4.webp",
+    noscript: true,
+    breadcrumb: true,
   },
 ];
 
@@ -135,6 +155,11 @@ for (const expectation of expectations) {
     ],
     ["asset script present", assetScript],
     ["noindex absent", !/content=["']noindex/i.test(html)],
+    ["noscript", !expectation.noscript || /<noscript>/i.test(html)],
+    [
+      "breadcrumb",
+      !expectation.breadcrumb || html.includes("BreadcrumbList"),
+    ],
   ];
 
   const failures = checks.filter(([, ok]) => !ok).map(([name]) => name);

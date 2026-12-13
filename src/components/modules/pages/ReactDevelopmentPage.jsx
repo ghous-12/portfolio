@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiCheckCircle, FiChevronDown } from "react-icons/fi";
+import { Breadcrumbs } from "../../shared/Breadcrumbs.jsx";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { Reveal } from "../../shared/Reveal.jsx";
@@ -8,6 +9,7 @@ import { SectionHeading } from "../../shared/SectionHeading.jsx";
 import { ProjectCard } from "../projects/ProjectCard.jsx";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
 import { useGsapContext } from "../../../hooks/useGsapContext.js";
+import { routeBreadcrumbs, toBreadcrumbList } from "../../../utils/breadcrumbs.js";
 import {
   projects,
   reactDevelopmentPage as page,
@@ -47,6 +49,10 @@ function useReactDevelopmentJsonLd() {
       author: {
         "@id": `${siteConfig.url}/#person`,
       },
+      breadcrumb: toBreadcrumbList(
+        siteConfig.url,
+        routeBreadcrumbs[seo.reactDevelopment.path],
+      ),
     };
 
     let script = document.getElementById(JSON_LD_ID);
@@ -125,6 +131,7 @@ export function ReactDevelopmentPage() {
       <section className="section page-hero shopify-hero">
         <Container>
           <Reveal stagger y={24}>
+            <Breadcrumbs items={routeBreadcrumbs[seo.reactDevelopment.path]} />
             <p className="eyebrow">{page.hero.eyebrow}</p>
             <h1>{page.hero.title}</h1>
             <p className="shopify-hero__lead">{page.hero.description}</p>

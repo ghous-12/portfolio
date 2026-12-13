@@ -1,6 +1,8 @@
 import { FiExternalLink, FiGithub } from "react-icons/fi";
+import { Breadcrumbs } from "../../shared/Breadcrumbs.jsx";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
+import { routeBreadcrumbs } from "../../../utils/breadcrumbs.js";
 import { ProjectArtwork } from "./ProjectCard.jsx";
 
 export function ProjectHero({ project }) {
@@ -18,6 +20,7 @@ export function ProjectHero({ project }) {
     <section className="section project-hero">
       <Container className="project-hero__grid">
         <div>
+          <Breadcrumbs items={routeBreadcrumbs[`/projects/${project.id}`]} />
           {project.association ? (
             <p className="eyebrow">{project.association}</p>
           ) : null}
@@ -52,6 +55,11 @@ export function ProjectHero({ project }) {
                   <FiExternalLink aria-hidden="true" />
                   Live website
                 </span>
+              </Button>
+            ) : null}
+            {project.caseStudyPath ? (
+              <Button to={project.caseStudyPath} variant="secondary">
+                Read the case study
               </Button>
             ) : null}
             {project.githubUrl ? (

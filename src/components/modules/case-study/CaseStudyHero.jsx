@@ -1,6 +1,9 @@
 import { useRef } from "react";
+import { Breadcrumbs } from "../../shared/Breadcrumbs.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { useGsapContext } from "../../../hooks/useGsapContext.js";
+import { routeBreadcrumbs } from "../../../utils/breadcrumbs.js";
+import { seo } from "../../../utils/constant.jsx";
 
 export function CaseStudyHero({ study }) {
   const sectionRef = useRef(null);
@@ -34,6 +37,7 @@ export function CaseStudyHero({ study }) {
   return (
     <section ref={sectionRef} className="section case-hero">
       <Container>
+        <Breadcrumbs items={routeBreadcrumbs[seo.caseStudy.path]} />
         <p className="eyebrow">{study.eyebrow}</p>
         <h1>
           {study.titleBefore}

@@ -101,7 +101,7 @@ export const experience = [
       "Develop and maintain React and TypeScript applications with a focus on maintainability, performance, and user experience.",
       "Build complex Shopify Plus experiences, including custom product configurators and dynamic storefront functionality.",
       "Integrate backend APIs and manage application state, validation, and data-driven UI behavior.",
-      "Develop Shopify themes following Shopify theme development standards and best practices, with themes currently awaiting Shopify approval.",
+      "Develop Shopify themes following Shopify theme development standards and best practices.",
     ],
   },
   {
@@ -235,9 +235,13 @@ export const projects = [
     featured: true,
     category: "E-commerce",
     shortDescription:
-      "Custom Shopify product configurator for Spiegelmax enabling made-to-measure mirrors and glass products with live preview, dynamic pricing, and cart checkout.",
+      "I built the Shopify Plus product configurator Spiegelmax uses for made-to-measure mirrors and glass — live preview, dynamic pricing, and cart checkout.",
+    seoTitle:
+      "Spiegelmax Mirror Configurator | Shopify Plus Product Builder | Syed Ghous",
+    seoDescription:
+      "What I shipped on the Spiegelmax Shopify Plus configurator: 72 live product templates, React storefront embedding, live pricing, and cart payloads for fulfillment.",
     description:
-      "A React-based product configurator embedded into the Spiegelmax Shopify storefront (spiegelmax.de). Customers configure bathroom mirrors, wall mirrors, folding mirrors, mirror cabinets, glass doors, shower walls, ESG/VSG glass panels, and related products with dimensions, lighting, extras, and finishes. The app loads inside the Shopify theme via a CDN-injected React bundle, fetches product option data from a backend API by product handle, renders the matching configurator template, calculates prices in real time, persists shareable configurations, and adds configured line items to the Shopify cart with full property payloads for fulfillment.",
+      "I independently built the React frontend of the Spiegelmax product configurator, embedded in the Shopify storefront at spiegelmax.de. Customers configure bathroom mirrors, wall mirrors, folding mirrors, mirror cabinets, glass doors, shower walls, ESG/VSG glass panels, and related products with dimensions, lighting, extras, and finishes. The app loads inside the Shopify theme via a CDN-injected React bundle, fetches product option data from a backend API by product handle, renders the matching configurator template, calculates prices in real time, persists shareable configurations, and adds configured line items to the Shopify cart with full property payloads for fulfillment. This page is the shipped product. The case study is how the UI grew from about 14 templates to 72.",
     role: "Frontend Developer",
     client: "Spiegelmax",
     startDate: "",
@@ -249,6 +253,7 @@ export const projects = [
     liveUrl: "https://spiegelmax.de/",
     githubUrl:
       "https://github.com/SolCoders/shopify-product-configurator-spiegelmax-react",
+    caseStudyPath: "/case-study",
     relatedLinks: [
       {
         href: "/services/shopify-product-configurators",
@@ -258,7 +263,9 @@ export const projects = [
         href: "/services/shopify-development",
         label: "Shopify development",
       },
-      { href: "/case-study", label: "Spiegelmax case study" },
+    ],
+    relatedPages: [
+      { href: "/case-study", label: "How the configurator evolved" },
     ],
     technologies: [
       "React 18",
@@ -391,9 +398,13 @@ export const projects = [
     featured: true,
     category: "Developer Tooling",
     shortDescription:
-      "An AST-based, Git-aware npm CLI that bulk-adds, merges, and deduplicates imports across JavaScript and TypeScript codebases.",
+      "I published an AST-based, Git-aware npm CLI that bulk-adds, merges, and deduplicates imports across JavaScript and TypeScript codebases.",
+    seoTitle:
+      "import-pilot | AST Import CLI for JavaScript & TypeScript | Syed Ghous",
+    seoDescription:
+      "I designed and published import-pilot, an AST-based npm CLI that safely bulk-adds and merges JavaScript and TypeScript imports with dry-run and Git-aware targeting.",
     description:
-      "Published an AST-based, Git-aware developer tool for JavaScript and TypeScript that safely bulk-adds imports across many files—merging named imports, avoiding duplicates, supporting dry-run by default, and optionally limiting updates to changed Git files.",
+      "I designed, built, and published import-pilot — an AST-based, Git-aware developer tool for JavaScript and TypeScript. It bulk-adds imports across many files, merges named imports, avoids duplicates, defaults to dry-run, and can limit updates to changed Git files. This is independent tooling, not a client SaaS product.",
     role: "Author",
     client: "",
     startDate: "",
@@ -476,9 +487,13 @@ export const projects = [
     featured: true,
     category: "React Package",
     shortDescription:
-      "A minimal, zero-runtime-dependency rich text editor for React with bold, italic, underline, links, and lists — outputting constrained HTML or small-scope markdown.",
+      "I published a minimal, zero-runtime-dependency React rich text editor for bold, italic, underline, links, and lists — outputting constrained HTML or small-scope markdown.",
+    seoTitle:
+      "mini-rte | Minimal React Rich Text Editor | Syed Ghous",
+    seoDescription:
+      "I built and published mini-rte, a small React rich text editor with no runtime dependencies, constrained HTML or markdown output, and a controlled component API.",
     description:
-      "mini-rte is a lightweight React rich text editor built on contentEditable, Selection, and Range APIs. It targets the small formatting set most apps actually need, ships with no runtime dependencies, and exposes a controlled component that serializes to either sanitized HTML or limited markdown. Styling is Tailwind-based with no bundled CSS, so consumers stay in control of look and feel.",
+      "I built mini-rte as a lightweight React rich text editor on contentEditable, Selection, and Range APIs. It covers the small formatting set most apps actually need, ships with no runtime dependencies, and exposes a controlled component that serializes to sanitized HTML or limited markdown. Styling is Tailwind-based with no bundled CSS, so consumers stay in control of look and feel. This is an open-source package, not a client editor product.",
     role: "Author",
     client: "",
     startDate: "",
@@ -818,15 +833,15 @@ export const seo = {
     path: "/",
   },
   projects: {
-    title: `Projects | Syed Ghous`,
+    title: "Projects | Shopify Configurator, React Tools & npm Packages | Syed Ghous",
     description:
-      "Selected React, Shopify Plus, and developer tooling projects by Syed Ghous.",
+      "Work I shipped: the Spiegelmax Shopify Plus configurator, plus two open-source packages I published — import-pilot and mini-rte.",
     path: "/projects",
   },
   caseStudy: {
-    title: `Case Study | Spiegelmax | Syed Ghous`,
+    title: "Spiegelmax Case Study | From 14 to 72 Templates | Syed Ghous",
     description:
-      "How I engineered the React frontend of a Shopify mirror configurator that grew from around 14 to 72 production templates across four major UI stages.",
+      "How I evolved the Spiegelmax Shopify Plus configurator frontend through four UI stages — ownership, architecture, and growth from about 14 templates to 72 live in production.",
     path: "/case-study",
   },
   services: {

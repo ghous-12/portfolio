@@ -25,6 +25,11 @@ export function CaseStudyCta({ cta }) {
               {cta.tertiary.label}
             </Button>
           ) : null}
+          {cta.quaternary ? (
+            <Button icon="none" to={cta.quaternary.to} variant="ghost">
+              {cta.quaternary.label}
+            </Button>
+          ) : null}
         </div>
       </Container>
     </section>

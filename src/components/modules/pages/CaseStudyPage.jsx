@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Container } from "../../shared/Container.jsx";
 import { CaseStudyArchitecture } from "../case-study/CaseStudyArchitecture.jsx";
 import { CaseStudyAside } from "../case-study/CaseStudyAside.jsx";
@@ -11,8 +11,10 @@ import { CaseStudyLightbox } from "../case-study/CaseStudyLightbox.jsx";
 import { CaseStudyOutcomes } from "../case-study/CaseStudyOutcomes.jsx";
 import { CaseStudyStats } from "../case-study/CaseStudyStats.jsx";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
+import { useJsonLd } from "../../../hooks/useJsonLd.js";
 import { spiegelmaxCaseStudy } from "../../../utils/caseStudy.jsx";
-import { seo } from "../../../utils/constant.jsx";
+import { routeBreadcrumbs, toBreadcrumbList } from "../../../utils/breadcrumbs.js";
+import { seo, siteConfig } from "../../../utils/constant.jsx";
 
 export function CaseStudyPage() {
   const study = spiegelmaxCaseStudy;
@@ -23,6 +25,39 @@ export function CaseStudyPage() {
     seo.caseStudy.description,
     seo.caseStudy.path,
   );
+
+  const jsonLd = useMemo(() => {
+    const canonical = `${siteConfig.url}${seo.caseStudy.path}`;
+    const crumbs = routeBreadcrumbs[seo.caseStudy.path];
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      name: seo.caseStudy.title,
+      description: seo.caseStudy.description,
+      url: canonical,
+      isPartOf: {
+        "@id": `${siteConfig.url}/#website`,
+      },
+      about: {
+        "@type": "CreativeWork",
+        name: "Spiegelmax configurator case study",
+        url: canonical,
+        author: {
+          "@id": `${siteConfig.url}/#person`,
+        },
+      },
+      author: {
+        "@id": `${siteConfig.url}/#person`,
+      },
+      ...(crumbs
+        ? { breadcrumb: toBreadcrumbList(siteConfig.url, crumbs) }
+        : {}),
+    };
+  }, []);
+
+  useJsonLd("case-study-jsonld", jsonLd);
 
   const closeLightbox = useCallback(() => setActiveStage(null), []);
 
