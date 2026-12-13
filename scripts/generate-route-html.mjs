@@ -21,6 +21,13 @@ function escapeAttr(value) {
     .replace(/>/g, "&gt;");
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function unescapeJsString(value) {
   return value
     .replace(/\\n/g, "\n")
@@ -116,6 +123,19 @@ function buildPages(constantSource) {
   const homeBlock = extractNamedChildBlock(seoBlock, "home");
   const projectsBlock = extractNamedChildBlock(seoBlock, "projects");
   const caseStudyBlock = extractNamedChildBlock(seoBlock, "caseStudy");
+  const servicesBlock = extractNamedChildBlock(seoBlock, "services");
+  const shopifyDevelopmentBlock = extractNamedChildBlock(
+    seoBlock,
+    "shopifyDevelopment",
+  );
+  const productConfiguratorsBlock = extractNamedChildBlock(
+    seoBlock,
+    "productConfigurators",
+  );
+  const reactDevelopmentBlock = extractNamedChildBlock(
+    seoBlock,
+    "reactDevelopment",
+  );
 
   const pages = [
     {
@@ -132,6 +152,32 @@ function buildPages(constantSource) {
       path: extractStringProp(caseStudyBlock, "path"),
       title: extractStringProp(caseStudyBlock, "title"),
       description: resolveSeoDescription(caseStudyBlock, siteDescription),
+    },
+    {
+      path: extractStringProp(servicesBlock, "path"),
+      title: extractStringProp(servicesBlock, "title"),
+      description: resolveSeoDescription(servicesBlock, siteDescription),
+    },
+    {
+      path: extractStringProp(shopifyDevelopmentBlock, "path"),
+      title: extractStringProp(shopifyDevelopmentBlock, "title"),
+      description: resolveSeoDescription(
+        shopifyDevelopmentBlock,
+        siteDescription,
+      ),
+    },
+    {
+      path: extractStringProp(productConfiguratorsBlock, "path"),
+      title: extractStringProp(productConfiguratorsBlock, "title"),
+      description: resolveSeoDescription(
+        productConfiguratorsBlock,
+        siteDescription,
+      ),
+    },
+    {
+      path: extractStringProp(reactDevelopmentBlock, "path"),
+      title: extractStringProp(reactDevelopmentBlock, "title"),
+      description: resolveSeoDescription(reactDevelopmentBlock, siteDescription),
     },
   ];
 
@@ -217,6 +263,90 @@ function applySharedMeta(html, { title, description }) {
   return next;
 }
 
+function buildServicePageJsonLd(page, service) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${page.canonical}#webpage`,
+    name: page.title,
+    description: page.description,
+    url: page.canonical,
+    isPartOf: {
+      "@id": `${page.siteUrl}/#website`,
+    },
+    about: {
+      "@type": "Service",
+      name: service.name,
+      serviceType: service.serviceType,
+      provider: {
+        "@id": `${page.siteUrl}/#person`,
+      },
+      areaServed: "Worldwide",
+      url: page.canonical,
+    },
+    author: {
+      "@id": `${page.siteUrl}/#person`,
+    },
+  };
+}
+
+const SERVICE_PAGE_EXTRAS = {
+  "/services/shopify-development": {
+    service: {
+      name: "Shopify Development",
+      serviceType: [
+        "Shopify Developer",
+        "Shopify Plus Developer",
+        "Shopify Theme Development",
+        "Custom Shopify Development",
+      ],
+    },
+    noscript: {
+      h1: "Shopify Developer for Custom Storefronts and Shopify Plus Solutions",
+      body: "Shopify development services including Shopify Plus development, Shopify theme development, React integration in Shopify themes, custom Shopify store development, and Shopify API integrations.",
+      featured: "Featured project: Spiegelmax Mirror Configurator on Shopify Plus.",
+      ctaLabel: "Discuss Your Shopify Project",
+      ctaPath: "/?category=Shopify%20Development#contact",
+    },
+  },
+  "/services/shopify-product-configurators": {
+    service: {
+      name: "Shopify Product Configurator Development",
+      serviceType: [
+        "Shopify Product Configurator",
+        "Custom Product Configurator",
+        "Product Configurator Development",
+        "Custom Product Builder",
+      ],
+    },
+    noscript: {
+      h1: "Custom Shopify Product Configurator Development",
+      body: "Custom Shopify product configurators with dynamic product options, conditional configuration logic, custom dimensions, dynamic pricing, and React-powered interfaces for complex e-commerce products.",
+      featured: "Featured project: Spiegelmax Mirror Configurator on Shopify Plus.",
+      ctaLabel: "Discuss Your Project",
+      ctaPath: "/?category=Product%20Configurators#contact",
+    },
+  },
+  "/services/react-development": {
+    service: {
+      name: "React Frontend Development",
+      serviceType: [
+        "React Frontend Developer",
+        "React Developer",
+        "Custom React Development",
+        "SaaS Frontend Developer",
+      ],
+    },
+    noscript: {
+      h1: "React Frontend Development for Modern Web Applications",
+      body: "I build responsive React applications, SaaS interfaces, business dashboards, and API-integrated web experiences.",
+      featured: "Selected work includes the Spiegelmax Mirror Configurator frontend, import-pilot, and mini-rte.",
+      ctaLabel: "Let's Discuss Your Project",
+      ctaPath: "/?category=React%20and%20Frontend%20Development#contact",
+    },
+  },
+};
+
 function applyRouteMeta(html, page) {
   let next = applySharedMeta(html, page);
 
@@ -233,6 +363,31 @@ function applyRouteMeta(html, page) {
     page.canonical,
     "og:url",
   );
+
+  const extras = SERVICE_PAGE_EXTRAS[page.path];
+  if (extras) {
+    const jsonLd = JSON.stringify(buildServicePageJsonLd(page, extras.service));
+    next = next.replace(
+      /<\/head>/i,
+      `    <script type="application/ld+json">${jsonLd}</script>\n  </head>`,
+    );
+
+    // Provide crawlable fallback content for non-JS agents without affecting the SPA root.
+    const noscript = `<noscript>
+      <main>
+        <h1>${escapeHtml(extras.noscript.h1)}</h1>
+        <p>${escapeHtml(page.description)}</p>
+        <p>${escapeHtml(extras.noscript.body)}</p>
+        <p>${escapeHtml(extras.noscript.featured)}</p>
+        <p><a href="${escapeAttr(`${page.siteUrl}${extras.noscript.ctaPath}`)}">${escapeHtml(extras.noscript.ctaLabel)}</a></p>
+      </main>
+    </noscript>`;
+
+    next = next.replace(
+      /(<div id=["']root["']><\/div>)/i,
+      `$1\n    ${noscript}`,
+    );
+  }
 
   const canonicalCount = (next.match(/rel=["']canonical["']/gi) || []).length;
   if (canonicalCount !== 1) {

@@ -1,5 +1,6 @@
 import { useRef } from "react";
-import { FiCheckCircle } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { SectionHeading } from "../../shared/SectionHeading.jsx";
@@ -56,8 +57,8 @@ export function Services() {
             intro="Offerings shaped by actual React, Shopify, validation, and tooling experience."
             title="Focused frontend services for product teams and commerce builds."
           />
-          <Button to="/#contact" variant="secondary">
-            Start a conversation
+          <Button to="/services" variant="secondary">
+            View services
           </Button>
         </div>
 
@@ -85,6 +86,30 @@ export function Services() {
                     <span key={technology}>{technology}</span>
                   ))}
                 </div>
+              ) : null}
+              {service.title === "Shopify Plus Integrations" ? (
+                <Link
+                  className="text-link service-card__link"
+                  to="/services/shopify-development"
+                >
+                  Explore Shopify development <FiArrowUpRight aria-hidden="true" />
+                </Link>
+              ) : null}
+              {service.title === "Custom Product Configurators" ? (
+                <Link
+                  className="text-link service-card__link"
+                  to="/services/shopify-product-configurators"
+                >
+                  Explore product configurators <FiArrowUpRight aria-hidden="true" />
+                </Link>
+              ) : null}
+              {service.title === "React Frontend Development" ? (
+                <Link
+                  className="text-link service-card__link"
+                  to="/services/react-development"
+                >
+                  Explore React development <FiArrowUpRight aria-hidden="true" />
+                </Link>
               ) : null}
             </article>
           ))}

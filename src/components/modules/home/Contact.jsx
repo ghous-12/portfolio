@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { FiCheck, FiChevronDown, FiMail, FiMapPin, FiPhone, FiX } from "react-icons/fi";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
@@ -28,6 +29,7 @@ function buildSubmissionPayload(values) {
 }
 
 export function Contact() {
+  const location = useLocation();
   const sectionRef = useRef(null);
   const serviceMenuRef = useRef(null);
   const [errors, setErrors] = useState({});
@@ -36,6 +38,23 @@ export function Contact() {
   const [status, setStatus] = useState({ message: "", type: "idle" });
   const [submitting, setSubmitting] = useState(false);
   const [values, setValues] = useState(initialValues);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const categoryParam = params.get("category");
+
+    if (!categoryParam) {
+      return;
+    }
+
+    const matchedCategory = formConfig.serviceCategories.find(
+      (group) => group.category.toLowerCase() === categoryParam.toLowerCase(),
+    );
+
+    if (matchedCategory) {
+      setServiceCategory(matchedCategory.category);
+    }
+  }, [location.search]);
 
   const activeGroup = useMemo(
     () =>

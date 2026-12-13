@@ -1,1 +1,14 @@
-{}
+{
+  "redirects": [
+    {
+      "source": "/shopify-development",
+      "destination": "/services/shopify-development",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-product-configurators",
+      "destination": "/services/shopify-product-configurators",
+      "permanent": true
+    }
+  ]
+}

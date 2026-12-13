@@ -22,6 +22,26 @@ const expectations = [
     titleIncludes: "Case Study | Spiegelmax",
   },
   {
+    file: "dist/services/index.html",
+    canonical: "https://www.syedghous.com/services",
+    titleIncludes: "Services | React, Shopify",
+  },
+  {
+    file: "dist/services/shopify-development/index.html",
+    canonical: "https://www.syedghous.com/services/shopify-development",
+    titleIncludes: "Shopify Developer | Shopify Plus",
+  },
+  {
+    file: "dist/services/shopify-product-configurators/index.html",
+    canonical: "https://www.syedghous.com/services/shopify-product-configurators",
+    titleIncludes: "Shopify Product Configurator Development",
+  },
+  {
+    file: "dist/services/react-development/index.html",
+    canonical: "https://www.syedghous.com/services/react-development",
+    titleIncludes: "React Frontend Developer | Custom React Development",
+  },
+  {
     file: "dist/projects/mirror-configurator/index.html",
     canonical: "https://www.syedghous.com/projects/mirror-configurator",
     titleIncludes: "Spiegelmax Mirror Configurator",
