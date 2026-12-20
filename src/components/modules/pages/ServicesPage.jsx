@@ -121,7 +121,7 @@ export function ServicesPage() {
                 Spiegelmax project
               </Link>{" "}
               and{" "}
-              <Link className="text-link" to="/case-study">
+              <Link className="text-link" to="/case-study/spiegelmax">
                 case study
               </Link>
               . Not sure which service fits? Tell me about the project.

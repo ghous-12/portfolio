@@ -220,7 +220,7 @@ export function ShopifyDevelopmentPage() {
                 <Button to={`/projects/${page.featuredProject.projectId}`}>
                   {page.featuredProject.ctaLabel}
                 </Button>
-                <Button to="/case-study" variant="ghost">
+                <Button to="/case-study/spiegelmax" variant="ghost">
                   {page.featuredProject.caseStudyLabel}
                 </Button>
               </div>

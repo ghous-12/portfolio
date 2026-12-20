@@ -24,7 +24,7 @@ export const navigationLinks = [
   { label: "Home", href: "/#home", sectionId: "home" },
   { label: "About", href: "/#about", sectionId: "about" },
   { label: "Projects", href: "/projects", route: "/projects" },
-  { label: "Case Study", href: "/case-study", route: "/case-study" },
+  { label: "Case Studies", href: "/case-study", route: "/case-study" },
   { label: "Services", href: "/services", route: "/services" },
   { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
@@ -67,6 +67,35 @@ export const serviceLandingPages = [
       "Custom React applications",
       "REST API integration",
       "Forms, validation, and state architecture",
+    ],
+  },
+];
+
+export const caseStudyLandingPages = [
+  {
+    id: "spiegelmax",
+    title: "Spiegelmax Configurator",
+    description:
+      "How I evolved the Spiegelmax Shopify Plus configurator frontend through four UI stages — ownership, architecture, and growth from about 14 templates to 72 live in production.",
+    href: "/case-study/spiegelmax",
+    highlights: [
+      "Sole frontend ownership",
+      "Four major UI stages",
+      "~14 → 72 product templates",
+      "Shopify Plus + React embedding",
+    ],
+  },
+  {
+    id: "curricula",
+    title: "Curricula Resume Builder",
+    description:
+      "How I built a local-first React resume SPA where Europass and Harvard live previews stay aligned with Word (.docx) export — without a backend.",
+    href: "/case-study/curricula",
+    highlights: [
+      "Dual-template domain model",
+      "Live preview ↔ DOCX parity",
+      "Nested drag-and-drop editing",
+      "Client-only persistence",
     ],
   },
 ];
@@ -253,7 +282,7 @@ export const projects = [
     liveUrl: "https://spiegelmax.de/",
     githubUrl:
       "https://github.com/SolCoders/shopify-product-configurator-spiegelmax-react",
-    caseStudyPath: "/case-study",
+    caseStudyPath: "/case-study/spiegelmax",
     relatedLinks: [
       {
         href: "/services/shopify-product-configurators",
@@ -265,7 +294,7 @@ export const projects = [
       },
     ],
     relatedPages: [
-      { href: "/case-study", label: "How the configurator evolved" },
+      { href: "/case-study/spiegelmax", label: "How the configurator evolved" },
     ],
     technologies: [
       "React 18",
@@ -392,10 +421,307 @@ export const projects = [
     ],
   },
   {
+    id: "curricula",
+    title: "Curricula — Europass & Harvard Resume Builder",
+    association: "Personal",
+    featured: true,
+    category: "Productivity",
+    shortDescription:
+      "I built Curricula as a Vite + React SPA for drafting resumes in Europass or Harvard style — live preview, drag-and-drop sections, localStorage drafts, and Word (.docx) export.",
+    seoTitle: "Curricula Resume Builder (React, Redux, DOCX) | Syed Ghous",
+    seoDescription:
+      "I built Curricula, a React SPA for Europass and Harvard resumes with live preview, drag-and-drop sections, local persistence, and Word (.docx) export.",
+    description:
+      "Curricula is a browser-based CV/resume editor for Europass-style and Harvard-style documents. I built the full client-side product: template onboarding, Redux document state with localStorage persistence, section/entry editors with @dnd-kit reordering, print-safe live preview layouts, lightweight **bold** markup, and Word (.docx) download via the docx library. There is no backend — the app runs as a static Vite SPA. Europass support means layout conventions inspired by common EU CV structure, not an official EU-certified generator. The case study covers preview ↔ DOCX parity and the Word-only export decision.",
+    role: "Sole frontend engineer / Author",
+    client: "",
+    startDate: "2026-09",
+    endDate: "",
+    status: "Production",
+    coverImage: "/curricula/cover.png",
+    coverAlt:
+      "Curricula Harvard resume builder with editor sidebar and live A4 preview",
+    liveUrl: "https://curricula-khaki.vercel.app/",
+    githubUrl: "",
+    caseStudyPath: "/case-study/curricula",
+    relatedLinks: [
+      {
+        href: "/services/react-development",
+        label: "React frontend development",
+      },
+    ],
+    relatedPages: [
+      { href: "/case-study/curricula", label: "How Curricula was engineered" },
+    ],
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite 6",
+      "Tailwind CSS 4",
+      "Redux Toolkit",
+      "React Redux",
+      "@dnd-kit",
+      "docx",
+      "file-saver",
+    ],
+    objectives: [
+      "Support Europass-style and Harvard-style resume conventions in one SPA",
+      "Provide structured editing of personal info, sections, and entries",
+      "Keep live preview synchronized with editor state",
+      "Export a Word document aligned with the selected template",
+      "Persist drafts in the browser without a backend",
+    ],
+    responsibilities: [
+      "Owned Vite/React/TypeScript/Tailwind application scaffold",
+      "Modeled resume domain and Redux Toolkit slice APIs",
+      "Implemented localStorage preload and subscribe persistence",
+      "Built onboarding, editor, preview, and export UI",
+      "Implemented DOCX generation for Europass and Harvard layouts",
+      "Integrated nested drag-and-drop section/entry reordering",
+    ],
+    features: [
+      "Europass and Harvard template selection",
+      "Live A4-style preview (desktop split / mobile modal)",
+      "Dynamic sections and subsection entries",
+      "Drag-and-drop reorder via @dnd-kit",
+      "Optional Europass photo and nationality fields",
+      "**bold** markup with Ctrl/Cmd+B",
+      "Word (.docx) download",
+      "localStorage draft persistence",
+      "Print stylesheet for preview document",
+    ],
+    challenges: [
+      "Keeping React preview and programmatic DOCX layouts aligned across two templates",
+      "Embedding optional photos from data URLs into Word output",
+      "Nested sortable DnD without breaking form interactions",
+      "Client-only persistence including quota/private-mode failures",
+      "Narrowing export scope after removing PDF/jsPDF",
+    ],
+    solutions: [
+      "Single ResumeState Redux model with template-specific defaults and presenters",
+      "Shared bold/bullet parsers for preview and DOCX TextRuns",
+      "docx tables/paragraphs with shared SIZE constants per template",
+      "store.subscribe persistence to curricula-resume-v1 with defensive merges",
+      "Word-only ExportBar after deleting buildPdf.ts",
+    ],
+    outcomes: [
+      "Client-side SPA with 2 templates and DOCX export live on Vercel",
+      "PDF export removed in favor of Word-only path",
+      "0 automated tests in repo — no performance or conversion metrics claimed",
+    ],
+    images: [
+      {
+        src: "/curricula/curricula-1-onboarding.png",
+        alt: "Curricula onboarding with Europass and Harvard template cards",
+      },
+      {
+        src: "/curricula/curricula-2-harvard-builder.png",
+        alt: "Curricula Harvard builder with live resume preview",
+      },
+      {
+        src: "/curricula/curricula-3-europass-builder.png",
+        alt: "Curricula Europass builder with live CV preview and photo slot",
+      },
+    ],
+    videos: [],
+  },
+  {
+    id: "brief-forge",
+    title: "Brief Forge",
+    association: "Personal",
+    featured: true,
+    category: "Developer Tooling",
+    shortDescription:
+      "I built Brief Forge as a React + Vite tool that turns five client intake answers into a structured developer brief via Google Gemini, then exports a PDF with jsPDF — entirely client-side.",
+    seoTitle: "Brief Forge — React + Gemini Project Brief Generator | Syed Ghous",
+    seoDescription:
+      "I built Brief Forge, a React + Vite SPA that collects five client answers, generates a structured developer brief with Google Gemini, and exports a PDF with jsPDF.",
+    description:
+      "Brief Forge is a single-page React app for turning short client discovery answers into a developer-ready project brief. Users complete a five-step intake (business, audience, features, budget, timeline). I call Google Gemini (gemini-flash-latest) from the browser with a fixed six-section prompt, normalize the model output for preview, and generate a multi-page letter PDF with jsPDF. There is no application backend; setup uses VITE_GEMINI_API_KEY. That key is a Vite client env var — fine for a personal demo architecture, not a multi-user secret model.",
+    role: "Sole frontend engineer / Author",
+    client: "",
+    startDate: "2026-09",
+    endDate: "",
+    status: "Production",
+    coverImage: "/brief-forge/cover.png",
+    coverAlt:
+      "Brief Forge wizard asking what the business does and what the project is for",
+    liveUrl: "https://brief-forge-five.vercel.app/",
+    githubUrl: "",
+    relatedLinks: [
+      {
+        href: "/services/react-development",
+        label: "React frontend development",
+      },
+    ],
+    technologies: [
+      "React 19",
+      "Vite 8",
+      "Tailwind CSS 4",
+      "Google Gemini API (gemini-flash-latest)",
+      "jsPDF",
+      "Google Fonts (Syne, Literata, IBM Plex Mono)",
+    ],
+    objectives: [
+      "Turn five short client answers into a structured developer project brief",
+      "Guide intake with a sequential step UI",
+      "Export the brief as a downloadable PDF",
+      "Run without a first-party application backend",
+      "Normalize messy LLM Markdown into readable HTML and PDF sections",
+    ],
+    responsibilities: [
+      "Implemented the React SPA wizard, phase machine, and error/retry UX",
+      "Defined the five-question intake schema and client-side validation gates",
+      "Integrated Gemini generateContent with a six-section plain-text prompt",
+      "Built briefFormat parsing/stripping shared by preview and PDF",
+      "Implemented jsPDF multi-page export with dynamic import",
+      "Designed the dark/brass visual system and motion (with reduced-motion support)",
+    ],
+    features: [
+      "Five-step intake with progress bar",
+      "Textarea + choice question types",
+      "Gemini brief generation",
+      "Loading and error phases with retry/edit",
+      "Structured on-screen brief preview",
+      "Download as project-brief.pdf",
+      "Start over reset flow",
+    ],
+    challenges: [
+      "LLM output often includes Markdown despite plain-text instructions",
+      "Preview and PDF must share one structure",
+      "No backend for secrets or persistence",
+      "Long briefs need PDF page breaks",
+      "jsPDF should not weigh down initial load",
+    ],
+    solutions: [
+      "Prompt contract for six fixed section headings in gemini.js",
+      "stripMarkdown + parseSections + bodyBlocks in briefFormat.js",
+      "Shared parsers used by BriefOutput and pdf.js",
+      "Env key guard and mapped API/empty-response errors in UI",
+      "ensureSpace pagination and dynamic import('jspdf')",
+    ],
+    outcomes: [
+      "Shipped a Vite React SPA live on Vercel (brief-forge-five.vercel.app)",
+      "Fixed 5-question intake and 6-section brief contract",
+      "Client-side Gemini + jsPDF architecture — no analytics claims from this repo",
+    ],
+    images: [
+      {
+        src: "/brief-forge/brief-forge-1-wizard.png",
+        alt: "Brief Forge step 1 wizard asking about the business and project",
+      },
+      {
+        src: "/brief-forge/brief-forge-2-features.png",
+        alt: "Brief Forge step asking for must-have features",
+      },
+      {
+        src: "/brief-forge/brief-forge-3-budget.png",
+        alt: "Brief Forge budget range selection step",
+      },
+      {
+        src: "/brief-forge/brief-forge-4-loading.png",
+        alt: "Brief Forge loading state while Gemini forges the brief",
+      },
+    ],
+    videos: [],
+  },
+  {
+    id: "page-pulse",
+    title: "Page Pulse",
+    association: "Personal",
+    featured: false,
+    category: "Developer Tooling",
+    shortDescription:
+      "I built Page Pulse, a React and Vite SPA that checks a URL with Google PageSpeed Insights (mobile) and shows the performance score, core lab metrics, and ranked fixes.",
+    seoTitle: "Page Pulse — React PageSpeed Insights Checker | Syed Ghous",
+    seoDescription:
+      "I built Page Pulse, a React and Vite SPA that analyzes a URL with Google PageSpeed Insights (mobile), then shows the performance score, FCP/LCP/TBT/CLS/SI, and ranked fix opportunities.",
+    description:
+      "Page Pulse is a personal website speed checker powered by the Google PageSpeed Insights API. I implemented the full frontend: URL normalization and validation, a mobile performance API call, score and lab-metric rendering (FCP, LCP, TBT, CLS, SI), and a ranked what-to-fix-first list derived from Lighthouse opportunity and diagnostic audits. The app is a static Vite + React 19 + Tailwind CSS v4 SPA that calls PSI directly from the browser, with optional VITE_PAGESPEED_API_KEY support documented for personal quota. This is developer tooling — not a client SaaS dashboard.",
+    role: "Sole frontend engineer / Author",
+    client: "",
+    startDate: "2026-09",
+    endDate: "2026-09",
+    status: "Production",
+    coverImage: "/page-pulse/cover.png",
+    coverAlt:
+      "Page Pulse mobile score 100 with lab metrics for example.com",
+    liveUrl: "https://page-pulse-six-eta.vercel.app/",
+    githubUrl: "",
+    relatedLinks: [
+      {
+        href: "/services/react-development",
+        label: "React frontend development",
+      },
+    ],
+    technologies: [
+      "React 19",
+      "Vite 6",
+      "Tailwind CSS v4",
+      "PageSpeed Insights API v5",
+      "Google Fonts (Unbounded, Manrope, IBM Plex Mono)",
+    ],
+    objectives: [
+      "Check a website's mobile performance score from a simple URL form",
+      "Surface core lab metrics that drive the Lighthouse performance score",
+      "Rank actionable opportunities by estimated impact",
+      "Handle PSI quota limits with clear guidance toward a personal API key",
+    ],
+    responsibilities: [
+      "Built the React SPA UI and interaction states",
+      "Implemented PSI client, URL normalization, metric parsing, and issue ranking",
+      "Configured Vite, Tailwind v4 theme tokens, and project README/API key docs",
+    ],
+    features: [
+      "Mobile PageSpeed Insights analysis from a pasted URL",
+      "Performance score with Slow/Okay/Fast tone mapping",
+      "Lab metrics strip: FCP, LCP, TBT, CLS, Speed Index",
+      "Top 5 ranked opportunities / insights",
+      "Quota-aware error messaging and optional API key via .env",
+      "Loading pulse animation and reduced-motion support",
+    ],
+    challenges: [
+      "Compress noisy Lighthouse audit payloads into a scannable UI",
+      "Browser-side PSI quota limits without a backend proxy",
+      "Normalize and validate bare user-entered domains",
+      "Rank fixes by estimated savings rather than raw audit noise",
+    ],
+    solutions: [
+      "Dedicated pagespeed.js module for normalizeUrl, analyzeUrl, parseMetrics, topIssues",
+      "Request only strategy=mobile and category=performance",
+      "Opportunity-first ranking with savingsMs/bytes, capped at five items",
+      "formatApiError branching for missing vs present API keys on 429/quota",
+    ],
+    outcomes: [
+      "Shipped a complete personal PSI checker SPA live on Vercel",
+      "Displays 5 lab metrics and up to 5 ranked issues per successful run",
+      "No conversion/revenue claims — no analytics data in the tool repo",
+    ],
+    images: [
+      {
+        src: "/page-pulse/page-pulse-1-idle.png",
+        alt: "Page Pulse idle screen with URL field and Check pulse button",
+      },
+      {
+        src: "/page-pulse/page-pulse-2-loading.png",
+        alt: "Page Pulse analyzing state checking mobile load time",
+      },
+      {
+        src: "/page-pulse/page-pulse-3-result.png",
+        alt: "Page Pulse result showing mobile score 100 and lab metrics",
+      },
+      {
+        src: "/page-pulse/page-pulse-4-issues.png",
+        alt: "Page Pulse ranked what to fix first opportunity list",
+      },
+    ],
+    videos: [],
+  },
+  {
     id: "import-pilot",
     title: "import-pilot",
     association: "Personal",
-    featured: true,
+    featured: false,
     category: "Developer Tooling",
     shortDescription:
       "I published an AST-based, Git-aware npm CLI that bulk-adds, merges, and deduplicates imports across JavaScript and TypeScript codebases.",
@@ -484,7 +810,7 @@ export const projects = [
     id: "mini-rte",
     title: "mini-rte",
     association: "Personal",
-    featured: true,
+    featured: false,
     category: "React Package",
     shortDescription:
       "I published a minimal, zero-runtime-dependency React rich text editor for bold, italic, underline, links, and lists — outputting constrained HTML or small-scope markdown.",
@@ -833,16 +1159,28 @@ export const seo = {
     path: "/",
   },
   projects: {
-    title: "Projects | Shopify Configurator, React Tools & npm Packages | Syed Ghous",
+    title: "Projects | Shopify Configurator, React Tools & Personal SPAs | Syed Ghous",
     description:
-      "Work I shipped: the Spiegelmax Shopify Plus configurator, plus two open-source packages I published — import-pilot and mini-rte.",
+      "Work I shipped: the Spiegelmax Shopify Plus configurator, Curricula, Brief Forge, Page Pulse, and open-source packages import-pilot and mini-rte.",
     path: "/projects",
   },
-  caseStudy: {
+  caseStudies: {
+    title: "Case Studies | Spiegelmax & Curricula | Syed Ghous",
+    description:
+      "Engineering case studies: the Spiegelmax Shopify Plus configurator and Curricula, a Word-first React resume SPA — ownership, architecture, and how each system evolved.",
+    path: "/case-study",
+  },
+  spiegelmaxCaseStudy: {
     title: "Spiegelmax Case Study | From 14 to 72 Templates | Syed Ghous",
     description:
       "How I evolved the Spiegelmax Shopify Plus configurator frontend through four UI stages — ownership, architecture, and growth from about 14 templates to 72 live in production.",
-    path: "/case-study",
+    path: "/case-study/spiegelmax",
+  },
+  curriculaCaseStudy: {
+    title: "Curricula Case Study | Word-First Resume SPA | Syed Ghous",
+    description:
+      "How I built Curricula — a local-first React resume builder with Europass and Harvard live preview parity and Word (.docx) export.",
+    path: "/case-study/curricula",
   },
   services: {
     title: "Services | React, Shopify & Product Configurators | Syed Ghous",
@@ -1616,7 +1954,7 @@ export const reactDevelopmentPage = {
     intro:
       "These are the React-related projects already documented in this portfolio. I have not included unverified work here.",
     primaryId: "mirror-configurator",
-    supportingIds: ["import-pilot", "mini-rte"],
+    supportingIds: ["curricula", "brief-forge"],
     primarySummary:
       "I independently developed the complete frontend of the Spiegelmax Mirror Configurator and integrated existing backend APIs into a Shopify Plus storefront. The interface covers made-to-measure configuration, conditional options, live pricing display, and roughly 72 production product templates.",
     primaryNote:

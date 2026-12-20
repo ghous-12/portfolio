@@ -43,9 +43,34 @@ export const routeBreadcrumbs = {
     { name: "Projects", path: "/projects" },
     { name: "mini-rte", path: "/projects/mini-rte" },
   ],
+  "/projects/curricula": [
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects" },
+    { name: "Curricula", path: "/projects/curricula" },
+  ],
+  "/projects/brief-forge": [
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects" },
+    { name: "Brief Forge", path: "/projects/brief-forge" },
+  ],
+  "/projects/page-pulse": [
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects" },
+    { name: "Page Pulse", path: "/projects/page-pulse" },
+  ],
   "/case-study": [
     { name: "Home", path: "/" },
-    { name: "Case Study", path: "/case-study" },
+    { name: "Case Studies", path: "/case-study" },
+  ],
+  "/case-study/spiegelmax": [
+    { name: "Home", path: "/" },
+    { name: "Case Studies", path: "/case-study" },
+    { name: "Spiegelmax", path: "/case-study/spiegelmax" },
+  ],
+  "/case-study/curricula": [
+    { name: "Home", path: "/" },
+    { name: "Case Studies", path: "/case-study" },
+    { name: "Curricula", path: "/case-study/curricula" },
   ],
 };
 

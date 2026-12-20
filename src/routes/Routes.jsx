@@ -16,10 +16,24 @@ const ProjectDetailsPage = lazy(() =>
     }),
   ),
 );
-const CaseStudyPage = lazy(() =>
-  import("../components/modules/pages/CaseStudyPage.jsx").then((module) => ({
-    default: module.CaseStudyPage,
+const CaseStudiesPage = lazy(() =>
+  import("../components/modules/pages/CaseStudiesPage.jsx").then((module) => ({
+    default: module.CaseStudiesPage,
   })),
+);
+const SpiegelmaxCaseStudyPage = lazy(() =>
+  import("../components/modules/pages/SpiegelmaxCaseStudyPage.jsx").then(
+    (module) => ({
+      default: module.SpiegelmaxCaseStudyPage,
+    }),
+  ),
+);
+const CurriculaCaseStudyPage = lazy(() =>
+  import("../components/modules/pages/CurriculaCaseStudyPage.jsx").then(
+    (module) => ({
+      default: module.CurriculaCaseStudyPage,
+    }),
+  ),
 );
 const ServicesPage = lazy(() =>
   import("../components/modules/pages/ServicesPage.jsx").then((module) => ({
@@ -78,14 +92,32 @@ export function AppRoutes() {
               </LazyRoute>
             }
           />
-          <Route
-            path="case-study"
-            element={
-              <LazyRoute>
-                <CaseStudyPage />
-              </LazyRoute>
-            }
-          />
+          <Route path="case-study">
+            <Route
+              index
+              element={
+                <LazyRoute>
+                  <CaseStudiesPage />
+                </LazyRoute>
+              }
+            />
+            <Route
+              path="spiegelmax"
+              element={
+                <LazyRoute>
+                  <SpiegelmaxCaseStudyPage />
+                </LazyRoute>
+              }
+            />
+            <Route
+              path="curricula"
+              element={
+                <LazyRoute>
+                  <CurriculaCaseStudyPage />
+                </LazyRoute>
+              }
+            />
+          </Route>
           <Route path="services">
             <Route
               index

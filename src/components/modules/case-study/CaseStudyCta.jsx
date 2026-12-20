@@ -26,7 +26,13 @@ export function CaseStudyCta({ cta }) {
             </Button>
           ) : null}
           {cta.quaternary ? (
-            <Button icon="none" to={cta.quaternary.to} variant="ghost">
+            <Button
+              external={Boolean(cta.quaternary.external || cta.quaternary.href)}
+              href={cta.quaternary.href}
+              icon="none"
+              to={cta.quaternary.to}
+              variant="ghost"
+            >
               {cta.quaternary.label}
             </Button>
           ) : null}

@@ -5,7 +5,10 @@ import { useGsapContext } from "../../../hooks/useGsapContext.js";
 import { routeBreadcrumbs } from "../../../utils/breadcrumbs.js";
 import { seo } from "../../../utils/constant.jsx";
 
-export function CaseStudyHero({ study }) {
+export function CaseStudyHero({
+  study,
+  breadcrumbPath = seo.spiegelmaxCaseStudy.path,
+}) {
   const sectionRef = useRef(null);
 
   useGsapContext(
@@ -37,7 +40,7 @@ export function CaseStudyHero({ study }) {
   return (
     <section ref={sectionRef} className="section case-hero">
       <Container>
-        <Breadcrumbs items={routeBreadcrumbs[seo.caseStudy.path]} />
+        <Breadcrumbs items={routeBreadcrumbs[breadcrumbPath]} />
         <p className="eyebrow">{study.eyebrow}</p>
         <h1>
           {study.titleBefore}

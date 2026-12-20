@@ -1,5 +1,6 @@
 export const spiegelmaxCaseStudy = {
   id: "spiegelmax",
+  path: "/case-study/spiegelmax",
   eyebrow: "Featured case study · Shopify Plus + React",
   titleBefore: "From ~14 templates to ",
   titleAccent: "72 live in production.",

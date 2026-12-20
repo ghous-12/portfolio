@@ -46,10 +46,10 @@ export function ProjectsPage() {
             <p className="eyebrow">Projects</p>
             <h1>Selected systems I designed, shipped, and still own.</h1>
             <p>
-              Three public pieces of work: a production Shopify Plus configurator,
-              and two npm packages I published independently. The Spiegelmax case
-              study is a separate page about how that configurator evolved — not a
-              second copy of the project page.
+              Selected work: the Spiegelmax Shopify Plus configurator, personal
+              React SPAs (Curricula, Brief Forge, Page Pulse), and two npm
+              packages I published independently. Case studies cover engineering
+              depth — they are not second copies of the project pages.
             </p>
             <p>
               {projects.length} project entries.{" "}
@@ -58,7 +58,15 @@ export function ProjectsPage() {
               </Link>
               {" · "}
               <Link className="text-link" to="/case-study">
-                Spiegelmax case study
+                Case studies
+              </Link>
+              {" · "}
+              <Link className="text-link" to="/case-study/spiegelmax">
+                Spiegelmax
+              </Link>
+              {" · "}
+              <Link className="text-link" to="/case-study/curricula">
+                Curricula
               </Link>
             </p>
           </Reveal>

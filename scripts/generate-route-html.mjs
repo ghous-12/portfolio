@@ -13,6 +13,9 @@ const constantPath = join(rootDir, "src", "utils", "constant.jsx");
 
 const PROJECT_IDS = [
   "mirror-configurator",
+  "curricula",
+  "brief-forge",
+  "page-pulse",
   "import-pilot",
   "mini-rte",
 ];
@@ -73,7 +76,7 @@ function extractObjectBlock(source, exportName) {
 
 function extractNamedChildBlock(parentBlock, key) {
   const match = parentBlock.match(
-    new RegExp(`${key}:\\s*\\{([\\s\\S]*?)\\n\\s*\\},?`),
+    new RegExp(`${key}(?![\\w$]):\\s*\\{([\\s\\S]*?)\\n\\s*\\},?`),
   );
 
   if (!match) {
@@ -96,8 +99,19 @@ function resolveSeoDescription(block, siteDescription) {
   return description;
 }
 
+function extractProjectsArrayBlock(source) {
+  const match = source.match(/export const projects = \[([\s\S]*?)\n\];/);
+
+  if (!match) {
+    throw new Error("Could not find export const projects");
+  }
+
+  return match[1];
+}
+
 function extractProject(source, projectId) {
-  const match = source.match(
+  const projectsBlock = extractProjectsArrayBlock(source);
+  const match = projectsBlock.match(
     new RegExp(
       `id:\\s*"${projectId}"[\\s\\S]*?title:\\s*"((?:\\\\.|[^"\\\\])*)"[\\s\\S]*?shortDescription:\\s*"((?:\\\\.|[^"\\\\])*)"[\\s\\S]*?seoTitle:\\s*"((?:\\\\.|[^"\\\\])*)"[\\s\\S]*?seoDescription:\\s*"((?:\\\\.|[^"\\\\])*)"`,
     ),
@@ -128,7 +142,15 @@ function buildPages(constantSource) {
   const seoBlock = extractObjectBlock(constantSource, "seo");
   const homeBlock = extractNamedChildBlock(seoBlock, "home");
   const projectsBlock = extractNamedChildBlock(seoBlock, "projects");
-  const caseStudyBlock = extractNamedChildBlock(seoBlock, "caseStudy");
+  const caseStudiesBlock = extractNamedChildBlock(seoBlock, "caseStudies");
+  const spiegelmaxCaseStudyBlock = extractNamedChildBlock(
+    seoBlock,
+    "spiegelmaxCaseStudy",
+  );
+  const curriculaCaseStudyBlock = extractNamedChildBlock(
+    seoBlock,
+    "curriculaCaseStudy",
+  );
   const servicesBlock = extractNamedChildBlock(seoBlock, "services");
   const shopifyDevelopmentBlock = extractNamedChildBlock(
     seoBlock,
@@ -155,9 +177,25 @@ function buildPages(constantSource) {
       description: resolveSeoDescription(projectsBlock, siteDescription),
     },
     {
-      path: extractStringProp(caseStudyBlock, "path"),
-      title: extractStringProp(caseStudyBlock, "title"),
-      description: resolveSeoDescription(caseStudyBlock, siteDescription),
+      path: extractStringProp(caseStudiesBlock, "path"),
+      title: extractStringProp(caseStudiesBlock, "title"),
+      description: resolveSeoDescription(caseStudiesBlock, siteDescription),
+    },
+    {
+      path: extractStringProp(spiegelmaxCaseStudyBlock, "path"),
+      title: extractStringProp(spiegelmaxCaseStudyBlock, "title"),
+      description: resolveSeoDescription(
+        spiegelmaxCaseStudyBlock,
+        siteDescription,
+      ),
+    },
+    {
+      path: extractStringProp(curriculaCaseStudyBlock, "path"),
+      title: extractStringProp(curriculaCaseStudyBlock, "title"),
+      description: resolveSeoDescription(
+        curriculaCaseStudyBlock,
+        siteDescription,
+      ),
     },
     {
       path: extractStringProp(servicesBlock, "path"),
@@ -383,17 +421,26 @@ const SERVICE_PAGE_EXTRAS = {
   "/projects": {
     noscript: {
       h1: "Selected systems I designed, shipped, and still own.",
-      body: "Work I shipped: the Spiegelmax Shopify Plus configurator, plus two open-source packages I published — import-pilot and mini-rte.",
-      featured: "The Spiegelmax case study is a separate page about how that configurator evolved.",
+      body: "Work I shipped: the Spiegelmax Shopify Plus configurator, Curricula, Brief Forge, Page Pulse, and open-source packages import-pilot and mini-rte.",
+      featured: "Case studies cover engineering depth — they are not second copies of the project pages.",
       ctaLabel: "Spiegelmax project",
       ctaPath: "/projects/mirror-configurator",
     },
   },
   "/case-study": {
+    noscript: {
+      h1: "Engineering stories behind the work I shipped.",
+      body: "Case studies for the Spiegelmax Shopify Plus configurator and Curricula, a Word-first React resume SPA — ownership, architecture, and how each system evolved.",
+      featured: "Project pages list what shipped; case studies cover the engineering depth.",
+      ctaLabel: "Spiegelmax case study",
+      ctaPath: "/case-study/spiegelmax",
+    },
+  },
+  "/case-study/spiegelmax": {
     about: {
       "@type": "CreativeWork",
       name: "Spiegelmax configurator case study",
-      url: "https://www.syedghous.com/case-study",
+      url: "https://www.syedghous.com/case-study/spiegelmax",
       author: {
         "@id": "https://www.syedghous.com/#person",
       },
@@ -404,6 +451,23 @@ const SERVICE_PAGE_EXTRAS = {
       featured: "Frontend ownership only — I did not build the backend.",
       ctaLabel: "What shipped",
       ctaPath: "/projects/mirror-configurator",
+    },
+  },
+  "/case-study/curricula": {
+    about: {
+      "@type": "CreativeWork",
+      name: "Curricula resume builder case study",
+      url: "https://www.syedghous.com/case-study/curricula",
+      author: {
+        "@id": "https://www.syedghous.com/#person",
+      },
+    },
+    noscript: {
+      h1: "Two resume conventions. One Word-first SPA.",
+      body: "How I built Curricula — a local-first React resume builder where Europass and Harvard live previews stay aligned with Word (.docx) export.",
+      featured: "Europass-inspired conventions only — not an official EU-certified generator. No backend.",
+      ctaLabel: "What shipped",
+      ctaPath: "/projects/curricula",
     },
   },
   "/projects/mirror-configurator": {
@@ -422,7 +486,64 @@ const SERVICE_PAGE_EXTRAS = {
       body: "What I shipped on the Spiegelmax Shopify Plus configurator: 72 live product templates, React storefront embedding, live pricing, and cart payloads for fulfillment.",
       featured: "Read the case study for how the UI grew from about 14 templates to 72.",
       ctaLabel: "Read the case study",
-      ctaPath: "/case-study",
+      ctaPath: "/case-study/spiegelmax",
+    },
+  },
+  "/projects/curricula": {
+    about: {
+      "@type": "SoftwareApplication",
+      name: "Curricula — Europass & Harvard Resume Builder",
+      applicationCategory: "WebApplication",
+      operatingSystem: "Web",
+      url: "https://www.syedghous.com/projects/curricula",
+      author: {
+        "@id": "https://www.syedghous.com/#person",
+      },
+    },
+    noscript: {
+      h1: "Curricula — Europass & Harvard Resume Builder",
+      body: "I built Curricula as a Vite + React SPA for drafting resumes in Europass or Harvard style with live preview, drag-and-drop sections, and Word (.docx) export.",
+      featured: "Personal SPA — Europass-inspired conventions, not official EU certification.",
+      ctaLabel: "Read the case study",
+      ctaPath: "/case-study/curricula",
+    },
+  },
+  "/projects/brief-forge": {
+    about: {
+      "@type": "SoftwareApplication",
+      name: "Brief Forge",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      url: "https://www.syedghous.com/projects/brief-forge",
+      author: {
+        "@id": "https://www.syedghous.com/#person",
+      },
+    },
+    noscript: {
+      h1: "Brief Forge",
+      body: "I built Brief Forge, a React + Vite SPA that collects five client answers, generates a structured developer brief with Google Gemini, and exports a PDF with jsPDF.",
+      featured: "Personal tooling — browser-side Gemini calls, not a multi-user SaaS.",
+      ctaLabel: "React frontend development",
+      ctaPath: "/services/react-development",
+    },
+  },
+  "/projects/page-pulse": {
+    about: {
+      "@type": "SoftwareApplication",
+      name: "Page Pulse",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      url: "https://www.syedghous.com/projects/page-pulse",
+      author: {
+        "@id": "https://www.syedghous.com/#person",
+      },
+    },
+    noscript: {
+      h1: "Page Pulse",
+      body: "I built Page Pulse, a React and Vite SPA that analyzes a URL with Google PageSpeed Insights (mobile) and shows the performance score, lab metrics, and ranked fixes.",
+      featured: "Personal developer tooling — not a client SaaS dashboard.",
+      ctaLabel: "React frontend development",
+      ctaPath: "/services/react-development",
     },
   },
   "/projects/import-pilot": {
@@ -468,9 +589,15 @@ const SERVICE_PAGE_EXTRAS = {
 const ROUTE_SHARE_IMAGES = {
   "/projects/mirror-configurator":
     "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
-  "/case-study": "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
+  "/case-study/spiegelmax":
+    "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
+  "/case-study/curricula":
+    "https://www.syedghous.com/curricula/cover.png",
   "/services/shopify-product-configurators":
     "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
+  "/projects/curricula": "https://www.syedghous.com/curricula/cover.png",
+  "/projects/brief-forge": "https://www.syedghous.com/brief-forge/cover.png",
+  "/projects/page-pulse": "https://www.syedghous.com/page-pulse/cover.png",
   "/projects/import-pilot":
     "https://www.syedghous.com/import-pilot/import-pilot-1.webp",
   "/projects/mini-rte": "https://www.syedghous.com/mini-rte/mini-rte-4.webp",

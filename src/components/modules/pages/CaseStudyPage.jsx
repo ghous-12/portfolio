@@ -16,33 +16,33 @@ import { spiegelmaxCaseStudy } from "../../../utils/caseStudy.jsx";
 import { routeBreadcrumbs, toBreadcrumbList } from "../../../utils/breadcrumbs.js";
 import { seo, siteConfig } from "../../../utils/constant.jsx";
 
-export function CaseStudyPage() {
-  const study = spiegelmaxCaseStudy;
+export function CaseStudyPage({
+  study = spiegelmaxCaseStudy,
+  pageSeo = seo.spiegelmaxCaseStudy,
+  aboutName = "Spiegelmax configurator case study",
+  jsonLdId = "case-study-jsonld",
+}) {
   const [activeStage, setActiveStage] = useState(null);
 
-  useDocumentTitle(
-    seo.caseStudy.title,
-    seo.caseStudy.description,
-    seo.caseStudy.path,
-  );
+  useDocumentTitle(pageSeo.title, pageSeo.description, pageSeo.path);
 
   const jsonLd = useMemo(() => {
-    const canonical = `${siteConfig.url}${seo.caseStudy.path}`;
-    const crumbs = routeBreadcrumbs[seo.caseStudy.path];
+    const canonical = `${siteConfig.url}${pageSeo.path}`;
+    const crumbs = routeBreadcrumbs[pageSeo.path];
 
     return {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "@id": `${canonical}#webpage`,
-      name: seo.caseStudy.title,
-      description: seo.caseStudy.description,
+      name: pageSeo.title,
+      description: pageSeo.description,
       url: canonical,
       isPartOf: {
         "@id": `${siteConfig.url}/#website`,
       },
       about: {
         "@type": "CreativeWork",
-        name: "Spiegelmax configurator case study",
+        name: aboutName,
         url: canonical,
         author: {
           "@id": `${siteConfig.url}/#person`,
@@ -55,16 +55,16 @@ export function CaseStudyPage() {
         ? { breadcrumb: toBreadcrumbList(siteConfig.url, crumbs) }
         : {}),
     };
-  }, []);
+  }, [aboutName, pageSeo.description, pageSeo.path, pageSeo.title]);
 
-  useJsonLd("case-study-jsonld", jsonLd);
+  useJsonLd(jsonLdId, jsonLd);
 
   const closeLightbox = useCallback(() => setActiveStage(null), []);
 
   return (
     <>
       <div id="top">
-        <CaseStudyHero study={study} />
+        <CaseStudyHero breadcrumbPath={pageSeo.path} study={study} />
         <CaseStudyStats stats={study.stats} />
 
         <section className="section case-article-section">

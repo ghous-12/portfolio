@@ -244,7 +244,7 @@ export function ReactDevelopmentPage() {
                   <Button to={`/projects/${featuredProject.id}`}>
                     View the project
                   </Button>
-                  <Button to="/case-study" variant="ghost">
+                  <Button to="/case-study/spiegelmax" variant="ghost">
                     Read the case study
                   </Button>
                 </div>
