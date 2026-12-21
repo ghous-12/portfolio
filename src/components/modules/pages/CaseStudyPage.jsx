@@ -69,6 +69,12 @@ export function CaseStudyPage({
 
         <section className="section case-article-section">
           <Container className="case-layout">
+            <CaseStudyAside
+              factNote={study.factNote}
+              facts={study.facts}
+              toc={study.toc}
+            />
+
             <article className="case-article">
               <CaseStudyChallenge challenge={study.challenge} />
               <CaseStudyEvolution
@@ -79,12 +85,6 @@ export function CaseStudyPage({
               <CaseStudyArchitecture architecture={study.architecture} />
               <CaseStudyOutcomes outcomes={study.outcomes} />
             </article>
-
-            <CaseStudyAside
-              factNote={study.factNote}
-              facts={study.facts}
-              toc={study.toc}
-            />
           </Container>
         </section>
 

@@ -9,11 +9,11 @@ export function CaseStudyEvolution({ evolution, onOpenStage }) {
     ({ gsap }) => {
       gsap.fromTo(
         ".case-stage",
-        { autoAlpha: 0, y: 36 },
+        { opacity: 0.2, y: 28 },
         {
-          autoAlpha: 1,
           duration: 0.8,
           ease: "power3.out",
+          opacity: 1,
           scrollTrigger: {
             start: "top 78%",
             trigger: ".case-evolution__grid",

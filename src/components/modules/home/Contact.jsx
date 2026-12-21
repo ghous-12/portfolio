@@ -28,7 +28,7 @@ function buildSubmissionPayload(values) {
   };
 }
 
-export function Contact() {
+export function Contact({ defaultCategory = "" } = {}) {
   const location = useLocation();
   const sectionRef = useRef(null);
   const serviceMenuRef = useRef(null);
@@ -41,7 +41,7 @@ export function Contact() {
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    const categoryParam = params.get("category");
+    const categoryParam = params.get("category") || defaultCategory;
 
     if (!categoryParam) {
       return;
@@ -54,7 +54,7 @@ export function Contact() {
     if (matchedCategory) {
       setServiceCategory(matchedCategory.category);
     }
-  }, [location.search]);
+  }, [defaultCategory, location.search]);
 
   const activeGroup = useMemo(
     () =>
@@ -240,7 +240,7 @@ export function Contact() {
       });
     } catch {
       setStatus({
-        message: "Something went wrong while sending. Please email directly.",
+        message: "Something went wrong while sending.",
         type: "error",
       });
     } finally {
@@ -475,7 +475,16 @@ export function Contact() {
 
           {status.message ? (
             <p className={`form-status form-status--${status.type}`}>
-              {status.message}
+              {status.type === "error" && contactDetails.email ? (
+                <>
+                  {status.message}{" "}
+                  <a className="text-link" href={`mailto:${contactDetails.email}`}>
+                    Email {contactDetails.email}
+                  </a>
+                </>
+              ) : (
+                status.message
+              )}
             </p>
           ) : null}
 

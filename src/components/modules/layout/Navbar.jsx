@@ -40,21 +40,43 @@ export function Navbar() {
       setActiveSection(location.hash.replace(/^#/, ""));
     }
 
-    const sectionIds = navigationLinks
-      .map((link) => link.sectionId)
-      .filter(Boolean);
+    const sectionIds = [
+      "home",
+      "featured-projects",
+      "experience",
+      "services",
+      "about",
+      "skills",
+      "education",
+      "contact",
+      ...navigationLinks.map((link) => link.sectionId).filter(Boolean),
+    ];
+    const uniqueSectionIds = [...new Set(sectionIds)];
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visibleEntry = entries.find((entry) => entry.isIntersecting);
+        const visibleEntry = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visibleEntry) {
-          setActiveSection(visibleEntry.target.id);
+          const id = visibleEntry.target.id;
+          // Map mid-page sections without nav items onto the closest nav cue.
+          if (id === "featured-projects" || id === "experience") {
+            setActiveSection("home");
+          } else if (id === "skills") {
+            // No nav item for Skills — avoid falsely lighting About.
+            setActiveSection("skills");
+          } else if (id === "education") {
+            setActiveSection("about");
+          } else {
+            setActiveSection(id);
+          }
         }
       },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.2, 0.45] },
     );
 
-    sectionIds.forEach((id) => {
+    uniqueSectionIds.forEach((id) => {
       const section = document.getElementById(id);
       if (section) {
         observer.observe(section);

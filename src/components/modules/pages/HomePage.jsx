@@ -15,12 +15,12 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <About />
-      <Experience />
-      <Education />
-      <SkillsTabs />
       <FeaturedProjects />
+      <Experience />
       <Services />
+      <About />
+      <SkillsTabs />
+      <Education />
       <Contact />
     </>
   );

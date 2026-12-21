@@ -14,6 +14,8 @@ dist-ssr
 
 # Editor directories and files
 .vscode/*
+.cursor/
+.impeccable/
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -22,3 +24,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local detector / live-tool scratch (do not push)
+detect-*.json
+detect-*.err
+detect-*.txt
+detect_*.txt
+live-*.txt

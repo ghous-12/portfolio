@@ -24,9 +24,8 @@ export const navigationLinks = [
   { label: "Home", href: "/#home", sectionId: "home" },
   { label: "About", href: "/#about", sectionId: "about" },
   { label: "Projects", href: "/projects", route: "/projects" },
-  { label: "Case Studies", href: "/case-study", route: "/case-study" },
+  { label: "Studies", href: "/case-study", route: "/case-study" },
   { label: "Services", href: "/services", route: "/services" },
-  { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
 export const serviceLandingPages = [
@@ -36,11 +35,13 @@ export const serviceLandingPages = [
     description:
       "Custom Shopify storefronts, theme development, Shopify Plus integrations, React-in-theme features, and advanced product experiences.",
     href: "/services/shopify-development",
+    proofProjectId: "mirror-configurator",
+    proofImageSrc: "/spiegelmax/Spiegelmax-4.webp",
+    problem:
+      "Theme and Plus work where React features have to ship inside a live storefront.",
     highlights: [
-      "Shopify Plus development",
-      "Theme development and customization",
-      "React integration in Shopify themes",
-      "Shopify API integrations",
+      "Shopify Plus storefronts and theme customization",
+      "React features embedded in Shopify themes",
     ],
   },
   {
@@ -49,11 +50,13 @@ export const serviceLandingPages = [
     description:
       "Custom Shopify product configurators with dynamic options, conditional logic, dimensions, pricing interfaces, and React-powered builders.",
     href: "/services/shopify-product-configurators",
+    proofProjectId: "mirror-configurator",
+    proofImageSrc: "/spiegelmax/Spiegelmax-1.webp",
+    problem:
+      "Made-to-measure options that need live preview, pricing, and a clean cart handoff.",
     highlights: [
-      "Custom product builders",
-      "Dynamic options and conditional logic",
-      "Dimension-based configuration",
-      "Shopify storefront integration",
+      "Dynamic options with conditional logic and dimensions",
+      "Live pricing wired into Shopify cart payloads",
     ],
   },
   {
@@ -62,11 +65,13 @@ export const serviceLandingPages = [
     description:
       "React interfaces for SaaS products, dashboards, business applications, and custom web experiences — including API-integrated frontend work.",
     href: "/services/react-development",
+    proofProjectId: "curricula",
+    proofImageSrc: "/curricula/cover.png",
+    problem:
+      "Product UIs where state, validation, and preview have to stay trustworthy.",
     highlights: [
-      "SaaS and dashboard frontends",
-      "Custom React applications",
-      "REST API integration",
-      "Forms, validation, and state architecture",
+      "SaaS, dashboard, and custom React applications",
+      "API-integrated forms, validation, and state architecture",
     ],
   },
 ];
@@ -110,11 +115,9 @@ export const profile = {
     "Production React architecture",
     "Shopify Plus theme integrations",
     "Complex state-driven UI systems",
-    "Schema-led validation and form flows",
-    "Open-source npm tooling",
   ],
   focus: "React, Shopify Plus, tooling",
-  heroTechnologies: ["React", "Shopify Plus", "Zod", "Redux Toolkit", "npm"],
+  heroTechnologies: ["React", "Shopify Plus", "Complex UI systems"],
 };
 
 export const experience = [
@@ -142,13 +145,13 @@ export const experience = [
     summary:
       "Contributed to production React applications, internal business platforms, and Shopify Plus development projects.",
     achievements: [
-      "Built and maintained frontend features for HRM and CRM applications using React and TypeScript.",
-      "Developed reusable forms and validation workflows using Zod and React Hook Form.",
-      "Implemented state management solutions using Redux Toolkit and Context API.",
-      "Developed React-based Shopify integrations and custom storefront functionality.",
       "Independently built the frontend of the Spiegelmax Mirror Configurator, integrating existing backend APIs and delivering complex product configuration workflows.",
       "Expanded the configurator to support 72 production templates and reusable configuration features.",
       "Implemented dynamic product options, dimension-based configuration, conditional validation, and admin-facing functionality.",
+      "Developed React-based Shopify integrations and custom storefront functionality.",
+      "Built and maintained frontend features for HRM and CRM applications using React and TypeScript.",
+      "Developed reusable forms and validation workflows using Zod and React Hook Form.",
+      "Implemented state management solutions using Redux Toolkit and Context API.",
       "Collaborated on UI decisions, client requirements, testing, and production releases.",
     ],
   },
@@ -262,6 +265,7 @@ export const projects = [
     title: "Spiegelmax Mirror Configurator (Shopify Plus)",
     association: "SolCoders",
     featured: true,
+    projectClass: "flagship",
     category: "E-commerce",
     shortDescription:
       "I built the Shopify Plus product configurator Spiegelmax uses for made-to-measure mirrors and glass — live preview, dynamic pricing, and cart checkout.",
@@ -425,6 +429,7 @@ export const projects = [
     title: "Curricula — Europass & Harvard Resume Builder",
     association: "Personal",
     featured: true,
+    projectClass: "study",
     category: "Productivity",
     shortDescription:
       "I built Curricula as a Vite + React SPA for drafting resumes in Europass or Harvard style — live preview, drag-and-drop sections, localStorage drafts, and Word (.docx) export.",
@@ -529,7 +534,8 @@ export const projects = [
     id: "brief-forge",
     title: "Brief Forge",
     association: "Personal",
-    featured: true,
+    featured: false,
+    projectClass: "personal",
     category: "Developer Tooling",
     shortDescription:
       "I built Brief Forge as a React + Vite tool that turns five client intake answers into a structured developer brief via Google Gemini, then exports a PDF with jsPDF — entirely client-side.",
@@ -630,6 +636,7 @@ export const projects = [
     title: "Page Pulse",
     association: "Personal",
     featured: false,
+    projectClass: "personal",
     category: "Developer Tooling",
     shortDescription:
       "I built Page Pulse, a React and Vite SPA that checks a URL with Google PageSpeed Insights (mobile) and shows the performance score, core lab metrics, and ranked fixes.",
@@ -722,6 +729,7 @@ export const projects = [
     title: "import-pilot",
     association: "Personal",
     featured: false,
+    projectClass: "personal",
     category: "Developer Tooling",
     shortDescription:
       "I published an AST-based, Git-aware npm CLI that bulk-adds, merges, and deduplicates imports across JavaScript and TypeScript codebases.",
@@ -811,6 +819,7 @@ export const projects = [
     title: "mini-rte",
     association: "Personal",
     featured: false,
+    projectClass: "personal",
     category: "React Package",
     shortDescription:
       "I published a minimal, zero-runtime-dependency React rich text editor for bold, italic, underline, links, and lists — outputting constrained HTML or small-scope markdown.",
@@ -1063,23 +1072,18 @@ export const contactDetails = {
   email: "sghous081@gmail.com",
   phone: "+92 333 279 7982",
   location: "Karachi, Pakistan",
-  cta: "Let's talk",
+  cta: "Book a project",
 };
 
 export const contactServiceCategories = [
   {
     category: "Shopify Development",
     options: [
-      "Shopify Store Development",
-      "Shopify Theme Development",
-      "Public Shopify Theme Development",
-      "Shopify Theme Customization",
       "Shopify Plus Development",
-      "Shopify Plus Integrations",
-      "React Integration in Shopify Themes",
-      "Custom Shopify Sections and Features",
-      "Shopify Product Page Customization",
+      "Theme Development & Customization",
+      "React-in-Shopify Integration",
       "Shopify API Integrations",
+      "Custom Sections & Product Pages",
     ],
   },
   {
@@ -1219,10 +1223,10 @@ export const shopifyDevelopmentPage = {
       "I build custom Shopify experiences, develop and customize themes, integrate advanced functionality, and create frontend solutions for e-commerce businesses that need more than standard Shopify features.",
     primaryCta: {
       label: "Discuss Your Shopify Project",
-      to: "/?category=Shopify Development#contact",
+      href: "#contact",
     },
     secondaryCta: {
-      label: "View Shopify Projects",
+      label: "View Spiegelmax project",
       to: "/projects/mirror-configurator",
     },
   },
@@ -1230,254 +1234,161 @@ export const shopifyDevelopmentPage = {
     eyebrow: "Services",
     title: "Shopify development services I offer",
     intro:
-      "Focused Shopify frontend work for merchants, agencies, and teams that need custom storefront functionality beyond standard theme settings.",
+      "Four flagship Shopify frontend engagements — theme craft, Plus storefronts, React-in-theme features, and API-backed product flows.",
   },
   services: [
     {
-      title: "Shopify Store Development",
+      title: "Shopify Plus storefronts",
       description:
-        "Building and customizing Shopify storefront experiences based on business requirements.",
+        "Advanced storefront experiences and custom frontend functionality for Shopify Plus merchants.",
     },
     {
-      title: "Shopify Theme Development",
+      title: "Theme development & customization",
       description:
-        "Developing custom Shopify themes and implementing storefront functionality using Shopify Liquid and modern frontend technologies.",
+        "Custom Liquid themes, section systems, and targeted upgrades to existing storefronts.",
     },
     {
-      title: "Public Shopify Theme Development",
+      title: "React in Shopify themes",
       description:
-        "Developing reusable Shopify themes intended for public distribution, following Shopify theme development standards.",
+        "Embedded React interfaces for product flows that Liquid alone cannot express cleanly.",
     },
     {
-      title: "Shopify Theme Customization",
+      title: "Shopify API integrations",
       description:
-        "Customizing existing Shopify themes, layouts, sections, templates, and storefront functionality.",
-    },
-    {
-      title: "Shopify Plus Development",
-      description:
-        "Building advanced storefront experiences and custom frontend functionality for Shopify Plus merchants.",
-    },
-    {
-      title: "Shopify Plus Integrations",
-      description:
-        "Integrating custom frontend experiences and existing backend services with Shopify Plus storefronts.",
-    },
-    {
-      title: "React Integration in Shopify Themes",
-      description:
-        "Integrating React-powered interfaces and interactive features into Shopify storefronts and existing themes.",
-    },
-    {
-      title: "Custom Shopify Sections and Features",
-      description:
-        "Building reusable sections, custom components, interactive features, and tailored storefront functionality.",
-    },
-    {
-      title: "Shopify Product Page Customization",
-      description:
-        "Creating advanced product pages with custom options, dynamic interfaces, and tailored shopping experiences.",
-    },
-    {
-      title: "Shopify API Integrations",
-      description:
-        "Connecting Shopify storefront functionality with existing backend APIs and external services.",
+        "Storefront features connected to Shopify APIs and existing backend services.",
     },
   ],
   beyondThemes: {
     eyebrow: "Custom experiences",
     title: "Beyond standard Shopify themes",
     intro:
-      "Not every e-commerce requirement can be handled through standard Shopify theme settings or default product options. When the storefront needs richer interaction, I combine Shopify Liquid, JavaScript, React, and API integration to build more flexible experiences.",
+      "When theme settings are not enough, I combine Liquid, React, and API integration for richer storefront interaction — and hand configurator-depth work to the dedicated configurator service.",
     points: [
       {
         title: "Advanced product interfaces",
         description:
-          "Interactive product UIs that go beyond basic variant selectors and static option lists.",
+          "Interactive product UIs beyond basic variant selectors and static option lists.",
       },
       {
-        title: "Custom product options",
-        description:
-          "Option flows shaped around real product rules, add-ons, and configuration constraints.",
-      },
-      {
-        title: "Conditional UI behavior",
+        title: "Conditional storefront behavior",
         description:
           "Interfaces that show, hide, or recalculate based on what the customer selects.",
       },
       {
-        title: "Dynamic product information",
+        title: "API-driven storefront features",
         description:
-          "Pricing, availability, and detail surfaces driven by configuration state and API data.",
-      },
-      {
-        title: "Custom frontend integrations",
-        description:
-          "Storefront features that connect Shopify themes to existing services and workflows.",
-      },
-      {
-        title: "React-powered Shopify experiences",
-        description:
-          "Embedded React interfaces for complex storefront flows that Liquid alone cannot cover cleanly.",
-      },
-      {
-        title: "API-driven storefront functionality",
-        description:
-          "Frontend integrations that load product data, persist configurations, and sync with backend APIs.",
+          "Frontend integrations that load product data and sync with existing services.",
       },
     ],
   },
   featuredProject: {
-    eyebrow: "Featured project",
-    title: "Spiegelmax Mirror Configurator",
+    eyebrow: "Shopify Plus proof",
+    title: "Spiegelmax on Shopify Plus",
     summary:
-      "I independently developed the entire frontend of the Spiegelmax Mirror Configurator and integrated existing backend APIs into a Shopify Plus storefront. The backend was already in place — my work focused on the React experience, configuration logic, and Shopify cart integration.",
+      "Shopify-side proof: I embedded a production React configurator into the Spiegelmax Shopify Plus theme, wired cart payloads, and shipped storefront behavior that standard variants could not cover — with the backend APIs already in place.",
     facts: [
       { label: "Client", value: "Spiegelmax" },
       { label: "Platform", value: "Shopify Plus" },
-      { label: "Frontend", value: "React and Tailwind CSS" },
-      { label: "State", value: "Context API and Redux Toolkit" },
-      { label: "Validation", value: "Zod" },
-      { label: "Integration", value: "Existing backend APIs" },
-      { label: "Scale", value: "~72 production product templates" },
+      { label: "Embed", value: "React in theme via CDN" },
+      { label: "Cart", value: "Configured line-item properties" },
+      { label: "Scale", value: "~72 live product templates" },
     ],
     highlights: [
-      "Custom mirror configuration interfaces",
-      "Dynamic product options and pricing data",
-      "Custom dimensions and conditional configuration behavior",
-      "Admin functionality and saved configurations",
+      "Theme-embedded React storefront experience",
+      "Shopify cart integration with fulfillment properties",
+      "API-backed product option data by handle",
+      "Production Plus merchant deployment",
     ],
     projectId: "mirror-configurator",
-    ctaLabel: "View the complete project",
+    ctaLabel: "View the Spiegelmax project",
     caseStudyLabel: "Read the case study",
+    midCtaLabel: "Discuss a Shopify project",
+    midCtaHref: "#contact",
   },
   technologies: {
     eyebrow: "Stack",
     title: "Technologies I use for Shopify work",
     intro:
-      "Tools and platforms I use when building Shopify themes, React storefront features, and Shopify Plus integrations.",
+      "Core tools for Shopify themes, React storefront features, and Plus integrations.",
     items: [
       "Shopify Plus",
       "Shopify Liquid",
       "React",
-      "JavaScript",
       "TypeScript",
       "Tailwind CSS",
       "Shopify APIs",
-      "REST APIs",
       "Redux Toolkit",
-      "Context API",
       "Zod",
     ],
   },
   projectTypes: {
     eyebrow: "Engagements",
-    title: "Types of Shopify projects I can help with",
+    title: "Shopify projects I can help with",
     intro:
-      "If your project fits one of these directions — or sits somewhere between them — we can talk through scope and approach.",
+      "If your project fits one of these directions — or sits between them — we can talk through scope.",
     items: [
-      "New Shopify storefront development",
-      "Shopify theme development",
-      "Existing theme customization",
       "Shopify Plus frontend development",
-      "Custom product pages",
-      "Advanced product configurators",
+      "Theme development or customization",
       "React-powered Shopify features",
-      "Shopify API integrations",
-      "Custom storefront functionality",
-      "Ongoing Shopify frontend improvements",
+      "Shopify API storefront integrations",
     ],
   },
   process: {
     eyebrow: "Process",
     title: "A straightforward development process",
     intro:
-      "Every project is different, so this is a practical baseline rather than a fixed waterfall. I adjust the sequence to match the scope and constraints of the work.",
+      "A practical baseline I adjust to the theme, APIs, and scope of the work.",
     steps: [
       {
-        title: "Project requirements and scope",
+        title: "Scope the storefront problem",
         description:
-          "Clarify goals, storefront constraints, and what success looks like for the merchant or team.",
+          "Clarify merchant goals, theme constraints, and what success looks like.",
       },
       {
-        title: "Technical assessment and planning",
+        title: "Build and integrate",
         description:
-          "Review the theme, existing APIs, and frontend approach before implementation begins.",
+          "Implement Liquid, React, and API-connected storefront features against the live stack.",
       },
       {
-        title: "Frontend implementation",
+        title: "Ship and refine",
         description:
-          "Build the theme work, React interfaces, sections, or product experiences required for the project.",
-      },
-      {
-        title: "API and Shopify integration",
-        description:
-          "Connect storefront functionality to Shopify APIs and any existing backend services involved.",
-      },
-      {
-        title: "Testing and responsive refinement",
-        description:
-          "Validate flows across key breakpoints and refine interaction details before handoff.",
-      },
-      {
-        title: "Delivery and ongoing improvements",
-        description:
-          "Ship the work and, when useful, continue with focused frontend improvements over time.",
+          "Validate key flows across breakpoints, hand off, and iterate when useful.",
       },
     ],
   },
   faqs: {
     eyebrow: "FAQ",
-    title: "Frequently asked questions",
+    title: "Questions before you book",
     items: [
       {
-        question: "Do you work with Shopify Plus?",
+        question: "Do you only do themes, or also Shopify Plus React work?",
         answer:
-          "Yes. I specialize in Shopify Plus frontend development, including custom storefront experiences, React integrations, and advanced product interfaces for Plus merchants.",
+          "Both. Theme development and customization are core, and I also embed React interfaces into Plus storefronts when Liquid alone is not enough — as on Spiegelmax.",
       },
       {
-        question: "Can you customize an existing Shopify theme?",
+        question: "Will you build the backend too?",
         answer:
-          "Yes. I customize existing Shopify themes — including layouts, sections, templates, product pages, and storefront functionality — while working within the theme's structure and merchant requirements.",
+          "No. I focus on the storefront and frontend integration layer. I connect to existing APIs; I do not deliver backend systems as a standalone service.",
       },
       {
-        question: "Can you build custom Shopify themes?",
+        question: "What if I need a full product configurator?",
         answer:
-          "Yes. I develop custom Shopify themes with Shopify Liquid and modern frontend practices, including themes intended for public distribution when that is part of the brief.",
+          "That is a dedicated engagement. Use the product configurator service page for made-to-measure builders; this page covers storefront, theme, and React-in-theme work around commerce.",
       },
       {
-        question: "Can you integrate React into an existing Shopify theme?",
+        question: "Can agencies hire you for a defined Shopify slice?",
         answer:
-          "Yes. I integrate React-powered interfaces into Shopify themes when the experience needs richer interaction than Liquid templates alone can support cleanly.",
-      },
-      {
-        question: "Can you build custom Shopify product configurators?",
-        answer:
-          "Yes. I build advanced product configurators with dynamic options, conditional UI, pricing interfaces, and Shopify cart integration — similar to the Spiegelmax Mirror Configurator frontend I developed.",
-      },
-      {
-        question: "Can you integrate Shopify with existing backend APIs?",
-        answer:
-          "Yes. I connect Shopify storefront functionality to existing backend APIs on the frontend. I do not deliver backend development as a standalone service; my focus is the storefront integration layer.",
-      },
-      {
-        question: "Can you improve an existing Shopify storefront?",
-        answer:
-          "Yes. I help with targeted Shopify frontend improvements such as theme refinements, custom sections, product page upgrades, React features, and API-driven storefront enhancements.",
-      },
-      {
-        question: "Do you work with agencies on Shopify development projects?",
-        answer:
-          "Yes. I work with agencies as an independent software engineer when they need Shopify frontend support — theme work, Shopify Plus integrations, React features, or custom product experiences.",
+          "Yes. I work as an independent engineer on theme work, Plus integrations, React features, or targeted storefront improvements.",
       },
     ],
   },
+  contactCategory: "Shopify Development",
   finalCta: {
     eyebrow: "Next step",
     title: "Have a Shopify Project in Mind?",
-    text: "Whether you need a custom Shopify storefront, advanced theme functionality, Shopify Plus integration, or a more complex product experience, let's discuss what you want to build.",
+    text: "Whether you need a custom Shopify storefront, theme work, Shopify Plus integration, or a React-in-theme feature, tell me what you want to build — the form stays on this page.",
     ctaLabel: "Discuss Your Shopify Project",
-    to: "/?category=Shopify Development#contact",
+    href: "#contact",
   },
 };
 
@@ -1486,13 +1397,13 @@ export const productConfiguratorPage = {
     eyebrow: "Product Configurator Development",
     title: "Custom Shopify Product Configurator Development",
     description:
-      "I build custom Shopify product configurators for businesses selling products that need more than standard variants — dynamic product options, custom dimensions, conditional configuration logic, dynamic pricing, and React-powered interfaces integrated into Shopify storefronts.",
+      "I build custom Shopify product configurators for businesses selling products that need more than standard variants — dynamic options, custom dimensions, conditional logic, live pricing, and React interfaces embedded in the storefront.",
     primaryCta: {
       label: "Discuss Your Project",
-      to: "/?category=Product Configurators#contact",
+      href: "#contact",
     },
     secondaryCta: {
-      label: "View Featured Project",
+      label: "View Spiegelmax project",
       to: "/projects/mirror-configurator",
     },
   },
@@ -1500,192 +1411,90 @@ export const productConfiguratorPage = {
     eyebrow: "The gap",
     title: "Why standard Shopify product pages aren't enough",
     intro:
-      "Shopify product pages work well for many catalogs. When a product needs deep customization, ordinary variants and option lists start to break down — and a dedicated product configuration interface becomes the clearer path.",
+      "When a product needs deep customization, ordinary variants break down — and a dedicated configuration interface becomes the clearer path.",
     points: [
-      {
-        title: "Too many customization options",
-        description:
-          "Products with large option sets become hard to present clearly through standard variant selectors alone.",
-      },
       {
         title: "Dimensions and measurements",
         description:
-          "Made-to-measure products need input flows, constraints, and feedback that static option lists cannot express well.",
+          "Made-to-measure products need input flows and constraints that static option lists cannot express.",
       },
       {
         title: "Dependent selections",
         description:
-          "Some options only make sense after earlier choices — the interface needs to respond as the customer configures.",
+          "Some options only make sense after earlier choices — the UI must respond as customers configure.",
       },
       {
-        title: "Product-specific validation",
+        title: "Live pricing and validation",
         description:
-          "Complex products often require rules that prevent incomplete or incompatible configurations before checkout.",
+          "Prices and rules change with the configuration; fixed variant prices hide that complexity.",
       },
       {
-        title: "Complex pricing rules",
+        title: "Fulfillment-ready line items",
         description:
-          "Pricing that changes with options, dimensions, or add-ons needs a clearer frontend than a fixed variant price.",
-      },
-      {
-        title: "Configuration previews",
-        description:
-          "Customers benefit from seeing how selections affect the product before they add it to the cart.",
-      },
-      {
-        title: "Custom product data requirements",
-        description:
-          "Configured line items often need structured properties for fulfillment, not just a selected variant ID.",
+          "Configured products need structured cart properties, not only a selected variant ID.",
       },
     ],
   },
   servicesIntro: {
     eyebrow: "Services",
-    title: "Product configurator development services",
+    title: "What I build into a configurator",
     intro:
-      "Focused frontend work for Shopify merchants and teams that need custom product builders, dynamic options, and configuration interfaces beyond standard product pages.",
+      "Four capabilities that define a production Shopify product builder — not a catalog of every adjacent SEO phrase.",
   },
   services: [
     {
-      title: "Custom Product Builders",
+      title: "Guided product builders",
       description:
-        "Building guided product configuration experiences tailored to how a product is actually sold and fulfilled.",
+        "Configuration experiences shaped around how the product is sold and fulfilled.",
     },
     {
-      title: "Dynamic Product Options",
+      title: "Conditional options & validation",
       description:
-        "Developing option interfaces that adapt as customers make selections across complex product catalogs.",
+        "Rules that show, hide, or constrain choices and catch invalid combinations early.",
     },
     {
-      title: "Conditional Configuration Logic",
+      title: "Dimensions & live pricing UI",
       description:
-        "Implementing frontend rules that show, hide, or constrain options based on earlier configuration choices.",
+        "Measurement flows and option-driven pricing surfaces backed by existing product data.",
     },
     {
-      title: "Custom Dimensions and Measurements",
+      title: "Shopify storefront embedding",
       description:
-        "Creating measurement-driven flows with clear inputs, constraints, and customer-facing feedback.",
-    },
-    {
-      title: "Dynamic Product Pricing",
-      description:
-        "Building interfaces that present base prices and option-driven pricing changes as the configuration updates.",
-    },
-    {
-      title: "Product Configuration Validation",
-      description:
-        "Validating customer input and configuration state so incomplete or incompatible selections are caught early.",
-    },
-    {
-      title: "React-Powered Configuration Interfaces",
-      description:
-        "Developing React configurators for interaction patterns that are difficult to maintain in Liquid alone.",
-    },
-    {
-      title: "Shopify Storefront Integration",
-      description:
-        "Embedding configurators into Shopify themes and connecting configured products to cart and checkout flows.",
+        "React configurators mounted in the theme and wired to cart and checkout.",
     },
   ],
-  conditionalLogic: {
-    eyebrow: "Interaction design",
-    title: "Conditional logic and validation",
-    intro:
-      "A strong product configuration interface responds to what the customer selects. On the frontend, that means clear interaction rules — while deeper business rules may still live in existing backend services.",
-    points: [
-      {
-        title: "Options based on previous selections",
-        description:
-          "I show relevant choices only when earlier configuration decisions make them available.",
-      },
-      {
-        title: "Incompatible combinations",
-        description:
-          "I disable or prevent option sets that should not be chosen together.",
-      },
-      {
-        title: "Measurement constraints",
-        description:
-          "I apply minimum and maximum rules so dimension inputs stay within product limits.",
-      },
-      {
-        title: "Customer input validation",
-        description:
-          "I validate values as customers configure so errors are visible before add-to-cart.",
-      },
-      {
-        title: "Relevant configuration steps",
-        description:
-          "I structure multi-step flows so customers only move through the steps that apply to their product.",
-      },
-    ],
-  },
-  dynamicPricing: {
-    eyebrow: "Data and pricing",
-    title: "Dynamic pricing and product information",
-    intro:
-      "I develop frontend interfaces that work with product data and existing APIs — transforming responses, presenting prices, and validating configuration state. I do not deliver backend services as a standalone offering.",
-    points: [
-      {
-        title: "Dynamic product information",
-        description:
-          "Interfaces that load and display product metadata as the configuration changes.",
-      },
-      {
-        title: "Base pricing and option pricing",
-        description:
-          "Clear presentation of base prices plus surcharges tied to selected options or dimensions.",
-      },
-      {
-        title: "Configuration-dependent values",
-        description:
-          "Frontend state that recalculates displayed values when interdependent options change.",
-      },
-      {
-        title: "API integration",
-        description:
-          "Connecting the configurator UI to existing backend APIs for options, pricing data, and saved configurations.",
-      },
-      {
-        title: "Frontend data transformation",
-        description:
-          "Shaping API responses into usable configuration state, labels, and cart payloads.",
-      },
-    ],
-  },
   featuredProject: {
-    eyebrow: "Featured project",
+    eyebrow: "Configurator proof",
     title: "Spiegelmax Mirror Configurator",
     summary:
-      "I independently developed the complete frontend of the Spiegelmax Mirror Configurator and integrated existing backend APIs into a Shopify Plus storefront. The engineering challenge was supporting made-to-measure mirror and glass products with interdependent options, dimensions, pricing, and production-scale template variety — without forcing customers through a rigid variant matrix.",
+      "I independently built the complete React frontend for Spiegelmax’s made-to-measure mirror and glass configurator on Shopify Plus — interdependent options, dimensions, live pricing, and ~72 production templates — without forcing a rigid variant matrix.",
     challenge:
-      "Standard product pages could not cleanly express custom dimensions, conditional extras, live pricing, and configuration persistence across dozens of product families. The interface needed to resolve the right template, guide customers through valid combinations, and hand structured line-item data to Shopify checkout.",
+      "Standard product pages could not express custom dimensions, conditional extras, live pricing, and configuration persistence across dozens of product families.",
     facts: [
       { label: "Client", value: "Spiegelmax" },
       { label: "Platform", value: "Shopify Plus" },
-      { label: "Frontend", value: "React and Tailwind CSS" },
       { label: "Scope", value: "Complete configurator frontend" },
-      { label: "Integration", value: "Existing backend APIs" },
-      { label: "Scale", value: "~72 production product templates" },
+      { label: "Scale", value: "~72 production templates" },
     ],
     highlights: [
-      "Custom mirror dimensions and conditional product options",
+      "Custom dimensions and conditional product options",
       "Dynamic product information and pricing",
-      "Frontend flows for saved configurations",
-      "Administrative workflows on the frontend",
+      "Saved configurations and admin-facing flows",
+      "Structured Shopify cart payloads for fulfillment",
     ],
     projectId: "mirror-configurator",
     ctaLabel: "View the complete project",
     caseStudyLabel: "Read the case study",
+    midCtaLabel: "Discuss a configurator",
+    midCtaHref: "#contact",
   },
   technologies: {
     eyebrow: "Stack",
     title: "Technologies and implementation",
     intro:
-      "Tools I use when building Shopify product configurators and embedding them into storefront experiences.",
+      "Tools I use when building Shopify product configurators and embedding them into storefronts.",
     items: [
       "React",
-      "JavaScript",
       "Shopify Plus",
       "Shopify Liquid",
       "Tailwind CSS",
@@ -1695,129 +1504,87 @@ export const productConfiguratorPage = {
   },
   projectTypes: {
     eyebrow: "Fit",
-    title: "Types of configurator projects I can help with",
+    title: "Configurator projects I can help with",
     intro:
-      "These are the kinds of product experiences I can work on — not a list of fabricated past clients.",
+      "Evidenced fit from shipped work and adjacent made-to-measure commerce — not speculative verticals.",
     items: [
-      "Custom furniture configurators",
-      "Made-to-measure mirrors",
-      "Custom glass products",
-      "Dimension-based products",
-      "Personalized e-commerce products",
+      "Made-to-measure mirrors and glass",
+      "Dimension-based Shopify products",
       "Products with dependent options",
-      "Products requiring custom pricing interfaces",
+      "Custom pricing configuration interfaces",
     ],
   },
   process: {
     eyebrow: "Process",
     title: "A practical development process",
     intro:
-      "Every configurator is shaped by the product. This is a realistic baseline I adapt to the scope, theme, and API constraints of the project.",
+      "A baseline I adapt to the product rules, theme, and APIs already in place.",
     steps: [
       {
-        title: "Understand product requirements",
+        title: "Map the product rules",
         description:
-          "Clarify what customers configure, what must be validated, and what fulfillment needs from each order.",
+          "Clarify what customers configure, what must be validated, and what fulfillment needs.",
       },
       {
-        title: "Map configuration options and dependencies",
+        title: "Build the configurator UI",
         description:
-          "Document options, constraints, and relationships before building the interaction model.",
+          "Implement options, dimensions, validation, pricing display, and Shopify embedding.",
       },
       {
-        title: "Design the interaction flow",
+        title: "Integrate, test, ship",
         description:
-          "Define steps, previews, and feedback so customers can configure without getting stuck.",
-      },
-      {
-        title: "Develop the configurator frontend",
-        description:
-          "Build the React or theme-integrated interface for options, dimensions, validation, and state.",
-      },
-      {
-        title: "Integrate existing Shopify and backend APIs",
-        description:
-          "Connect the UI to product data, pricing sources, and cart flows already available in the stack.",
-      },
-      {
-        title: "Test configuration rules and responsive behavior",
-        description:
-          "Verify option logic, validation, pricing display, and layouts across key devices.",
-      },
-      {
-        title: "Deploy and refine with feedback",
-        description:
-          "Ship the configurator and iterate on clarity, edge cases, and storefront fit as needed.",
+          "Connect existing APIs and cart flows, verify edge cases, and refine after release.",
       },
     ],
   },
   faqs: {
     eyebrow: "FAQ",
-    title: "Frequently asked questions",
+    title: "Questions before you book",
     items: [
       {
-        question: "What is a Shopify product configurator?",
+        question: "Do I need a configurator, or will theme variants do?",
         answer:
-          "A Shopify product configurator is a custom interface that helps customers build a product with options, dimensions, or rules that go beyond standard variants — then adds the configured product to the Shopify cart with the details needed for fulfillment.",
+          "If options are few and independent, variants may be enough. When dimensions, dependent extras, or live pricing appear, a dedicated configurator is usually clearer — that is the gap Spiegelmax hit.",
       },
       {
-        question: "Can Shopify support custom product configurators?",
+        question: "Will you build the pricing or options API?",
         answer:
-          "Yes. Shopify can host custom product configurators through theme integration, embedded frontend apps, and cart APIs. The right approach depends on the product complexity and how the storefront is structured.",
+          "I build the frontend and integrate existing APIs. I do not deliver backend services as a standalone offering.",
       },
       {
-        question: "Can you build a custom product builder for Shopify?",
+        question: "Can this live inside my current Shopify theme?",
         answer:
-          "Yes. I build custom product builders and configuration interfaces for Shopify and Shopify Plus storefronts, including React-powered experiences when the interaction model needs it.",
+          "Yes. I embed React configurators into existing Shopify or Shopify Plus themes and connect them to cart flows — the approach used on Spiegelmax.",
       },
       {
-        question: "Can a configurator calculate prices dynamically?",
+        question: "How do we start?",
         answer:
-          "Yes. I develop frontend interfaces that present dynamic pricing as options change, working with product data and existing APIs that supply base prices and option-related values.",
-      },
-      {
-        question: "Can customers select custom dimensions?",
-        answer:
-          "Yes. I build dimension and measurement flows with constraints, validation, and clear feedback so customers can configure made-to-measure products confidently.",
-      },
-      {
-        question: "Can you integrate a React configurator into Shopify?",
-        answer:
-          "Yes. I integrate React configurators into Shopify themes and connect them to storefront cart flows, which is the approach I used for the Spiegelmax Mirror Configurator frontend.",
-      },
-      {
-        question: "Can you work with an existing Shopify store?",
-        answer:
-          "Yes. I can work within an existing Shopify or Shopify Plus storefront — extending the theme, embedding a configurator, and integrating with the APIs and product data already in place.",
-      },
-      {
-        question: "How do I get started with a custom product configurator?",
-        answer:
-          "Share the product type, the options customers need, and any existing Shopify or API constraints. From there I can help define scope and whether a dedicated configurator is the right approach.",
+          "Share the product type, the options customers need, and any existing Shopify or API constraints. Use the form on this page and we can scope from there.",
       },
     ],
   },
+  contactCategory: "Product Configurators",
   finalCta: {
     eyebrow: "Next step",
     title: "Have a Product That Needs More Than Standard Variants?",
-    text: "If your catalog needs dynamic options, conditional logic, custom dimensions, or a React-powered product configuration interface, let's discuss what you want to build.",
+    text: "If your catalog needs dynamic options, conditional logic, custom dimensions, or a React-powered configuration interface, tell me what you want to build — without leaving this page.",
     ctaLabel: "Discuss Your Project",
-    to: "/?category=Product Configurators#contact",
+    href: "#contact",
   },
 };
 
 export const reactDevelopmentPage = {
   hero: {
     eyebrow: "React Frontend Development",
-    title: "React Frontend Development for Modern Web Applications",
+    title: "React frontends for SaaS, dashboards, and custom apps",
     description:
-      "I build responsive React interfaces for SaaS platforms, business applications, dashboards, and custom web experiences. From complex UI workflows to API-integrated applications, I focus on frontend solutions that are maintainable, practical, and built around real user requirements.",
+      "I build responsive React interfaces for SaaS platforms, business applications, dashboards, and custom web experiences — maintainable, API-integrated, and shaped around real user workflows.",
     primaryCta: {
       label: "Discuss Your Project",
-      to: "/?category=React and Frontend Development#contact",
+      href: "#contact",
     },
     secondaryCta: {
-      label: "View My Work",
+      label: "Browse React projects",
       to: "/projects",
     },
   },
@@ -1825,110 +1592,55 @@ export const reactDevelopmentPage = {
     eyebrow: "What I can build",
     title: "React frontend work I take on",
     intro:
-      "Frontend implementation for teams that need React applications, dashboards, and business interfaces — not a backend-as-a-service offering.",
+      "Four flagship frontend engagements — not a laundry list of every React keyword.",
   },
   services: [
     {
-      title: "React Frontend Development",
+      title: "SaaS & product UI",
       description:
-        "Production React interfaces with component architecture, routing, and interaction patterns that hold up as the product grows.",
+        "Authenticated layouts, nested navigation, and feature surfaces wired to existing APIs.",
     },
     {
-      title: "Custom React Web Applications",
+      title: "Dashboards & admin tools",
       description:
-        "Application UIs shaped around specific workflows, data, and user roles rather than a generic template.",
+        "Tables, filters, forms, and status-driven views for day-to-day operations.",
     },
     {
-      title: "SaaS Frontend Development",
+      title: "Complex forms & validation",
       description:
-        "SaaS product surfaces: authenticated layouts, nested navigation, and feature UI that integrates with existing APIs.",
+        "Multi-step and schema-backed flows with React Hook Form, Zod, and clear states.",
     },
     {
-      title: "Admin Dashboard Development",
+      title: "API-integrated React apps",
       description:
-        "Admin and operations dashboards with tables, filters, forms, and status-driven views for day-to-day work.",
-    },
-    {
-      title: "CRM and HRM Frontend Interfaces",
-      description:
-        "Business-facing React UIs for CRM and HRM flows — records, permissions-aware screens, and form-heavy modules.",
-    },
-    {
-      title: "Figma to React Implementation",
-      description:
-        "Turning design files into responsive React components while keeping layout, spacing, and interaction intent intact.",
-    },
-    {
-      title: "Responsive Web Application Development",
-      description:
-        "Layouts and interactions that stay usable across desktop, tablet, and mobile viewports.",
-    },
-    {
-      title: "REST API Integration",
-      description:
-        "Connecting React frontends to existing REST APIs: loading, mapping, error handling, and user-facing feedback.",
-    },
-    {
-      title: "Complex Forms and Validation",
-      description:
-        "Multi-step and schema-backed forms with React Hook Form, Zod, and clear validation states.",
-    },
-    {
-      title: "Frontend Improvements and Bug Fixes",
-      description:
-        "Targeted work on existing React apps — layout issues, interaction bugs, and maintainability improvements.",
+        "Loading, mapping, and error handling against existing REST services — frontend only.",
     },
   ],
   beyondBasics: {
     eyebrow: "Engineering",
     title: "Beyond basic React interfaces",
     intro:
-      "Shipping a React UI is more than rendering components. I plan for how the interface is structured, how data moves through it, and how it behaves when things go right or wrong.",
+      "Shipping a React UI means planning structure, data flow, and failure states — not only happy-path screens.",
     points: [
       {
         title: "Component architecture",
         description:
-          "Reusable pieces with clear boundaries so screens stay readable as features accumulate.",
+          "Reusable pieces with clear boundaries so screens stay readable as features grow.",
       },
       {
-        title: "State management",
+        title: "State where it earns its keep",
         description:
-          "Context API or Redux Toolkit where the problem actually needs shared or complex state.",
+          "Context API or Redux Toolkit when shared or complex state is actually required.",
       },
       {
-        title: "Reusable UI patterns",
+        title: "Full request lifecycle UI",
         description:
-          "Consistent tables, dialogs, forms, and navigation so new screens do not reinvent the same UI.",
+          "Loading, empty, error, and success states instead of only the successful render.",
       },
       {
-        title: "API data handling",
+        title: "Accessible interaction",
         description:
-          "Fetching, mapping, and presenting existing API data without hiding loading or failure from the user.",
-      },
-      {
-        title: "Form validation",
-        description:
-          "Schema-led validation and guarded progression instead of ad-hoc field checks.",
-      },
-      {
-        title: "Loading, empty, error, and success states",
-        description:
-          "Interfaces that account for the full request lifecycle, not only the happy path.",
-      },
-      {
-        title: "Responsive behavior",
-        description:
-          "Layouts and controls that remain usable when the viewport and input method change.",
-      },
-      {
-        title: "Maintainability",
-        description:
-          "Code organized so later changes stay localized instead of spreading through one-off screens.",
-      },
-      {
-        title: "Interaction and accessibility",
-        description:
-          "Focus, labels, and keyboard-usable controls as part of the interface, not an afterthought.",
+          "Focus, labels, and keyboard-usable controls as part of the interface.",
       },
     ],
   },
@@ -1936,137 +1648,101 @@ export const reactDevelopmentPage = {
     eyebrow: "Interfaces",
     title: "Applications and interfaces I work on",
     intro:
-      "My work is frontend implementation and integration with existing APIs and services. I do not independently deliver every backend system behind a product.",
+      "Frontend implementation against existing APIs — I do not independently deliver full backend platforms.",
     items: [
       "SaaS application interfaces",
-      "Business dashboards",
-      "Admin panels",
-      "E-commerce frontend experiences",
-      "Product configuration interfaces",
-      "Customer-facing web applications",
+      "Business dashboards and admin panels",
       "Internal business tools",
-      "Landing pages and business websites",
+      "Custom customer-facing web apps",
     ],
   },
   featuredProjects: {
-    eyebrow: "Selected work",
+    eyebrow: "React proof",
     title: "Projects that show how I build in React",
     intro:
-      "These are the React-related projects already documented in this portfolio. I have not included unverified work here.",
-    primaryId: "mirror-configurator",
-    supportingIds: ["curricula", "brief-forge"],
+      "Curricula leads this page as the clearest pure React product. Supporting tools are also React SPAs documented in the portfolio.",
+    primaryId: "curricula",
+    supportingIds: ["brief-forge", "page-pulse"],
     primarySummary:
-      "I independently developed the complete frontend of the Spiegelmax Mirror Configurator and integrated existing backend APIs into a Shopify Plus storefront. The interface covers made-to-measure configuration, conditional options, live pricing display, and roughly 72 production product templates.",
+      "Curricula is a local-first React resume SPA I built end-to-end — dual Europass/Harvard templates, live preview, nested editing, and Word export without a backend.",
     primaryNote:
-      "This is a React frontend embedded in Shopify — not a claim that I built the backend services.",
+      "Shopify Plus React work lives on the Shopify and configurator pages. This page leads with Curricula.",
+    caseStudyTo: "/case-study/curricula",
+    caseStudyLabel: "Read the Curricula case study",
+    midCtaLabel: "Discuss a React project",
+    midCtaHref: "#contact",
   },
   technologies: {
     eyebrow: "Stack",
     title: "Technologies I use in React work",
     intro:
-      "Tools I use depending on the project. Not every application uses every item on this list.",
+      "Tools I use depending on the project — not every application uses every item.",
     items: [
       "React.js",
-      "JavaScript",
       "TypeScript",
       "Tailwind CSS",
       "Redux Toolkit",
       "Context API",
       "React Hook Form",
       "Zod",
-      "REST API Integration",
-      "Shopify integrations",
+      "REST APIs",
     ],
   },
   process: {
     eyebrow: "Process",
     title: "A practical frontend development process",
     intro:
-      "This is a working baseline. The sequence shifts when I am joining an existing codebase versus starting a new interface.",
+      "A working baseline that shifts when joining an existing codebase versus starting fresh.",
     steps: [
       {
-        title: "Understanding requirements",
+        title: "Scope screens and APIs",
         description:
-          "Clarify users, screens, constraints, and what the existing APIs already provide.",
+          "Clarify users, flows, constraints, and what existing APIs already provide.",
       },
       {
-        title: "Planning UI architecture",
+        title: "Build the React interface",
         description:
-          "Map routes, component boundaries, state, and the main interaction flows before building.",
+          "Implement architecture, screens, state, and API-integrated interaction.",
       },
       {
-        title: "Building the interface",
+        title: "Harden and hand off",
         description:
-          "Implement screens, reusable components, and the interaction model in React.",
-      },
-      {
-        title: "API integration",
-        description:
-          "Connect the UI to existing REST APIs and handle loading, empty, and error states.",
-      },
-      {
-        title: "Responsive implementation",
-        description:
-          "Refine layouts and controls across the viewports that matter for the product.",
-      },
-      {
-        title: "Testing and refinement",
-        description:
-          "Walk through real flows, fix edge cases, and tighten the interface before handoff.",
+          "Cover edge cases, responsive behavior, and refine before release.",
       },
     ],
   },
   faqs: {
     eyebrow: "FAQ",
-    title: "Frequently asked questions",
+    title: "Questions before you book",
     items: [
       {
-        question: "What types of React applications do you develop?",
+        question: "Do you build the whole SaaS stack?",
         answer:
-          "I develop React frontends for SaaS products, dashboards, admin panels, business tools, custom web applications, and complex product interfaces. The work is frontend implementation, usually against existing APIs.",
+          "I build the React frontend — product UI, dashboards, and API-integrated workflows. I do not independently deliver databases, hosting, or backend infrastructure.",
       },
       {
-        question: "Do you develop custom React dashboards?",
+        question: "Can you join an existing React codebase?",
         answer:
-          "Yes. I build admin and business dashboards with tables, filters, forms, and data-driven views in React.",
+          "Yes. I fix bugs, improve layout and responsiveness, and extend frontend features in codebases that already exist.",
       },
       {
-        question: "Can you convert Figma designs into React?",
+        question: "Figma to React — how faithful?",
         answer:
-          "Yes. I implement Figma designs as responsive React interfaces, matching layout and interaction intent rather than treating the file as decoration.",
+          "I implement design intent as responsive React: layout, spacing, and interaction — not a decorative recreation.",
       },
       {
-        question: "Can you integrate existing REST APIs into React applications?",
+        question: "Where is the Shopify React work?",
         answer:
-          "Yes. A large part of my work is connecting React UIs to existing REST APIs and presenting that data clearly, including error and loading states.",
-      },
-      {
-        question: "Do you work with TypeScript and Tailwind CSS?",
-        answer:
-          "Yes. I use TypeScript, JavaScript, and Tailwind CSS depending on the project. Not every codebase uses all three.",
-      },
-      {
-        question: "Can you improve or fix an existing React application?",
-        answer:
-          "Yes. I can join an existing React codebase to fix bugs, improve layout and responsiveness, or extend frontend features.",
-      },
-      {
-        question: "Do you build complete SaaS platforms?",
-        answer:
-          "I build the SaaS frontend — the product UI, dashboards, and API-integrated workflows. I do not independently deliver backend infrastructure, databases, or hosting as a standalone service.",
-      },
-      {
-        question: "Can you develop responsive React applications?",
-        answer:
-          "Yes. Responsive layouts and usable mobile/tablet behavior are part of how I implement React interfaces.",
+          "On the Shopify development and product configurator pages. This page focuses on SaaS, dashboards, and standalone React apps like Curricula.",
       },
     ],
   },
+  contactCategory: "React and Frontend Development",
   finalCta: {
     eyebrow: "Next step",
     title: "Have a React Project in Mind?",
-    text: "If you need a React frontend for a SaaS product, dashboard, business application, or custom web experience, let's talk through the requirements.",
+    text: "If you need a React frontend for a SaaS product, dashboard, business application, or custom web experience, use the form on this page.",
     ctaLabel: "Let's Discuss Your Project",
-    to: "/?category=React and Frontend Development#contact",
+    href: "#contact",
   },
 };

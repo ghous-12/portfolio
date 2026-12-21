@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
-import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+import { FiMapPin } from "react-icons/fi";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { gsap } from "../../../lib/gsap.js";
@@ -28,8 +28,20 @@ export function Hero() {
     const ctx = gsap.context(() => {
       const titleLines = gsap.utils.toArray(".hero__title span > em");
 
-      gsap.set(titleLines, { yPercent: 110 });
-      gsap.set(
+      // Keep name, copy, and hire CTA visible on first paint; enhance with motion only.
+      gsap.fromTo(
+        titleLines,
+        { yPercent: 28, opacity: 0.35 },
+        {
+          duration: 0.9,
+          ease: "power3.out",
+          opacity: 1,
+          stagger: 0.08,
+          yPercent: 0,
+        },
+      );
+
+      gsap.fromTo(
         [
           ".hero__kicker",
           ".hero__copy",
@@ -40,34 +52,15 @@ export function Hero() {
           ".hero-tech",
           ".scroll-cue",
         ],
-        { autoAlpha: 0 },
+        { opacity: 0.2, y: 18 },
+        {
+          duration: 0.75,
+          ease: "power3.out",
+          opacity: 1,
+          stagger: 0.06,
+          y: 0,
+        },
       );
-
-      gsap
-        .timeline({ defaults: { ease: "power3.out" } })
-        .to(".hero__kicker", { autoAlpha: 1, duration: 0.55, y: 0 }, 0.05)
-        .fromTo(".hero__kicker", { y: 16 }, { duration: 0.55, y: 0 }, 0.05)
-        .to(titleLines, { duration: 1, stagger: 0.1, yPercent: 0 }, 0.12)
-        .to(
-          [".hero__copy", ".hero__actions", ".hero__contacts", ".hero__socials"],
-          { autoAlpha: 1, duration: 0.8, stagger: 0.1, y: 0 },
-          "-=0.55",
-        )
-        .fromTo(
-          [".hero__copy", ".hero__actions", ".hero__contacts", ".hero__socials"],
-          { y: 24 },
-          { duration: 0.8, stagger: 0.1, y: 0 },
-          "<",
-        )
-        .to(".hero-portrait", { autoAlpha: 1, duration: 1, scale: 1 }, "-=0.7")
-        .fromTo(
-          ".hero-portrait",
-          { scale: 0.94 },
-          { duration: 1, scale: 1 },
-          "<",
-        )
-        .to(".hero-tech", { autoAlpha: 1, duration: 0.6 }, "-=0.4")
-        .to(".scroll-cue", { autoAlpha: 1, duration: 0.5 }, "-=0.25");
 
       gsap.to(".hero__visual", {
         ease: "none",
@@ -118,31 +111,22 @@ export function Hero() {
           <p className="hero__copy">{profile.intro}</p>
 
           <div className="hero__actions">
-            <Button to="/projects">View projects</Button>
-            <Button to="/services" variant="ghost">
-              View services
+            <Button href="#contact">Book a project</Button>
+            <Button to="/projects" variant="ghost">
+              View projects
             </Button>
           </div>
 
-          <div className="hero__contacts" aria-label="Contact details">
+          <div className="hero__contacts" aria-label="Location and contact">
             {contactDetails.location ? (
               <span>
                 <FiMapPin aria-hidden="true" />
                 {contactDetails.location}
               </span>
             ) : null}
-            {contactDetails.email ? (
-              <a href={`mailto:${contactDetails.email}`}>
-                <FiMail aria-hidden="true" />
-                {contactDetails.email}
-              </a>
-            ) : null}
-            {contactDetails.phone ? (
-              <a href={`tel:${contactDetails.phone.replaceAll(" ", "")}`}>
-                <FiPhone aria-hidden="true" />
-                {contactDetails.phone}
-              </a>
-            ) : null}
+            <a className="hero__contact-link" href="#contact">
+              Contact details
+            </a>
           </div>
 
           {socialLinks.length ? (
@@ -186,7 +170,11 @@ export function Hero() {
           </ul>
         </div>
       </Container>
-      <a className="scroll-cue" href="#about" aria-label="Scroll to about">
+      <a
+        className="scroll-cue"
+        href="#featured-projects"
+        aria-label="Scroll to featured work"
+      >
         <span />
       </a>
     </section>

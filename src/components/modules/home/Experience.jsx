@@ -163,7 +163,7 @@ export function Experience() {
                 {item.summary ? <p>{item.summary}</p> : null}
                 {item.achievements?.length ? (
                   <ul>
-                    {item.achievements.map((achievement) => (
+                    {item.achievements.slice(0, 2).map((achievement) => (
                       <li key={achievement}>{achievement}</li>
                     ))}
                   </ul>

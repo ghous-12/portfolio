@@ -18,19 +18,37 @@ function DetailList({ items, title }) {
   );
 }
 
+function getProjectClass(project) {
+  return project.projectClass || (project.featured ? "study" : "personal");
+}
+
 export function ProjectInformation({ nextProject, previousProject, project }) {
+  const projectClass = getProjectClass(project);
+  const isElevated = projectClass === "flagship" || projectClass === "study";
   const facts = [
     ["Role", project.role],
     ["Client", project.client],
     ["Status", project.status],
-    ["Start", project.startDate],
-    ["End", project.endDate],
+    [
+      "Timeline",
+      project.startDate && project.endDate && project.startDate === project.endDate
+        ? project.startDate
+        : [project.startDate, project.endDate].filter(Boolean).join(" – "),
+    ],
   ].filter(([, value]) => Boolean(value));
 
+  const deferredSections = [
+    ["Objectives", project.objectives],
+    ["Responsibilities", project.responsibilities],
+    ["Features", project.features],
+    ["Challenges", project.challenges],
+    ["Solutions", project.solutions],
+  ].filter(([, items]) => items?.length);
+
   return (
-    <section className="section project-info-section">
+    <section className={`section project-info-section project-info-section--${projectClass}`}>
       <div className="container project-info">
-        {facts.length ? (
+        {facts.length && isElevated ? (
           <aside className="project-info__facts">
             {facts.map(([label, value]) => (
               <div key={label}>
@@ -49,12 +67,18 @@ export function ProjectInformation({ nextProject, previousProject, project }) {
             </section>
           ) : null}
 
-          <DetailList items={project.objectives} title="Objectives" />
-          <DetailList items={project.responsibilities} title="Responsibilities" />
-          <DetailList items={project.features} title="Features" />
-          <DetailList items={project.challenges} title="Challenges" />
-          <DetailList items={project.solutions} title="Solutions" />
           <DetailList items={project.outcomes} title="Outcomes" />
+
+          {deferredSections.length ? (
+            <details className="project-info__more" open={isElevated && projectClass === "flagship"}>
+              <summary>
+                {isElevated ? "Engineering detail" : "Build notes"}
+              </summary>
+              {deferredSections.map(([title, items]) => (
+                <DetailList items={items} key={title} title={title} />
+              ))}
+            </details>
+          ) : null}
 
           {project.relatedLinks?.length ? (
             <section className="project-info__block">
@@ -90,12 +114,18 @@ export function ProjectInformation({ nextProject, previousProject, project }) {
             {previousProject ? (
               <Link to={`/projects/${previousProject.id}`}>
                 <FiArrowLeft aria-hidden="true" />
-                <span>{previousProject.title}</span>
+                <span>
+                  <small>Previous</small>
+                  {previousProject.title}
+                </span>
               </Link>
             ) : null}
             {nextProject ? (
               <Link to={`/projects/${nextProject.id}`}>
-                <span>{nextProject.title}</span>
+                <span>
+                  <small>Next</small>
+                  {nextProject.title}
+                </span>
                 <FiArrowRight aria-hidden="true" />
               </Link>
             ) : null}

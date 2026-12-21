@@ -6,6 +6,7 @@ import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { Reveal } from "../../shared/Reveal.jsx";
 import { SectionHeading } from "../../shared/SectionHeading.jsx";
+import { Contact } from "../home/Contact.jsx";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
 import { useGsapContext } from "../../../hooks/useGsapContext.js";
 import { routeBreadcrumbs, toBreadcrumbList } from "../../../utils/breadcrumbs.js";
@@ -88,36 +89,26 @@ export function ShopifyDevelopmentPage() {
   useGsapContext(
     pageRef,
     ({ gsap }) => {
-      gsap.fromTo(
-        ".shopify-service-card",
-        { autoAlpha: 0, y: 36 },
-        {
-          autoAlpha: 1,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: {
-            start: "top 78%",
-            trigger: ".shopify-services-grid",
-          },
-          stagger: 0.06,
-          y: 0,
+      gsap.from(".shopify-service-card", {
+        duration: 0.75,
+        ease: "power3.out",
+        scrollTrigger: {
+          start: "top 78%",
+          trigger: ".shopify-services-grid",
         },
-      );
+        stagger: 0.06,
+        y: 28,
+      });
 
-      gsap.fromTo(
-        ".shopify-featured",
-        { autoAlpha: 0, y: 40 },
-        {
-          autoAlpha: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            start: "top 80%",
-            trigger: ".shopify-featured",
-          },
-          y: 0,
+      gsap.from(".shopify-featured", {
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          start: "top 80%",
+          trigger: ".shopify-featured",
         },
-      );
+        y: 32,
+      });
     },
     [],
   );
@@ -132,7 +123,7 @@ export function ShopifyDevelopmentPage() {
             <h1>{page.hero.title}</h1>
             <p className="shopify-hero__lead">{page.hero.description}</p>
             <div className="shopify-hero__actions">
-              <Button to={page.hero.primaryCta.to}>
+              <Button href={page.hero.primaryCta.href}>
                 {page.hero.primaryCta.label}
               </Button>
               <Button to={page.hero.secondaryCta.to} variant="ghost">
@@ -140,6 +131,56 @@ export function ShopifyDevelopmentPage() {
               </Button>
             </div>
           </Reveal>
+        </Container>
+      </section>
+
+      <section className="section shopify-featured-section" id="featured-project">
+        <Container>
+          <SectionHeading
+            eyebrow={page.featuredProject.eyebrow}
+            title={page.featuredProject.title}
+          />
+          <div className="shopify-featured">
+            <div className="shopify-featured__visual">
+              {featuredImage ? (
+                <img
+                  alt={`${page.featuredProject.title} storefront preview`}
+                  decoding="async"
+                  src={featuredImage}
+                />
+              ) : null}
+            </div>
+            <div className="shopify-featured__body">
+              <p>{page.featuredProject.summary}</p>
+              <dl className="shopify-featured__facts">
+                {page.featuredProject.facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="shopify-featured__highlights">
+                {page.featuredProject.highlights.map((highlight) => (
+                  <li key={highlight}>
+                    <FiCheckCircle aria-hidden="true" />
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+              <div className="shopify-featured__actions">
+                <Button to={`/projects/${page.featuredProject.projectId}`}>
+                  {page.featuredProject.ctaLabel}
+                </Button>
+                <Button to="/case-study/spiegelmax" variant="ghost">
+                  {page.featuredProject.caseStudyLabel}
+                </Button>
+                <Button href={page.featuredProject.midCtaHref} variant="secondary">
+                  {page.featuredProject.midCtaLabel}
+                </Button>
+              </div>
+            </div>
+          </div>
         </Container>
       </section>
 
@@ -179,53 +220,13 @@ export function ShopifyDevelopmentPage() {
               </article>
             ))}
           </div>
-        </Container>
-      </section>
-
-      <section className="section shopify-featured-section" id="featured-project">
-        <Container>
-          <SectionHeading
-            eyebrow={page.featuredProject.eyebrow}
-            title={page.featuredProject.title}
-          />
-          <div className="shopify-featured">
-            <div className="shopify-featured__visual">
-              {featuredImage ? (
-                <img
-                  alt={`${page.featuredProject.title} storefront preview`}
-                  loading="lazy"
-                  src={featuredImage}
-                />
-              ) : null}
-            </div>
-            <div className="shopify-featured__body">
-              <p>{page.featuredProject.summary}</p>
-              <dl className="shopify-featured__facts">
-                {page.featuredProject.facts.map((fact) => (
-                  <div key={fact.label}>
-                    <dt>{fact.label}</dt>
-                    <dd>{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <ul className="shopify-featured__highlights">
-                {page.featuredProject.highlights.map((highlight) => (
-                  <li key={highlight}>
-                    <FiCheckCircle aria-hidden="true" />
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-              <div className="shopify-featured__actions">
-                <Button to={`/projects/${page.featuredProject.projectId}`}>
-                  {page.featuredProject.ctaLabel}
-                </Button>
-                <Button to="/case-study/spiegelmax" variant="ghost">
-                  {page.featuredProject.caseStudyLabel}
-                </Button>
-              </div>
-            </div>
-          </div>
+          <p className="shopify-cross-sell">
+            Need a made-to-measure product builder? See{" "}
+            <Link className="text-link" to="/services/shopify-product-configurators">
+              product configurator development
+            </Link>
+            .
+          </p>
         </Container>
       </section>
 
@@ -269,8 +270,8 @@ export function ShopifyDevelopmentPage() {
               React development <FiArrowUpRight aria-hidden="true" />
             </Link>
             {" · "}
-            <Link className="text-link" to="/projects">
-              Browse all projects <FiArrowUpRight aria-hidden="true" />
+            <Link className="text-link" to="/projects/mirror-configurator">
+              Spiegelmax project <FiArrowUpRight aria-hidden="true" />
             </Link>
           </p>
         </Container>
@@ -301,10 +302,7 @@ export function ShopifyDevelopmentPage() {
 
       <section className="section shopify-faq-section" id="faq">
         <Container>
-          <SectionHeading
-            eyebrow={page.faqs.eyebrow}
-            title={page.faqs.title}
-          />
+          <SectionHeading eyebrow={page.faqs.eyebrow} title={page.faqs.title} />
           <div className="shopify-faq-list">
             {page.faqs.items.map((item) => (
               <details className="shopify-faq-item" key={item.question}>
@@ -327,12 +325,14 @@ export function ShopifyDevelopmentPage() {
             <p>{page.finalCta.text}</p>
           </div>
           <div className="case-cta__actions">
-            <Button icon="none" to={page.finalCta.to} variant="primary">
+            <Button href={page.finalCta.href} icon="none" variant="primary">
               {page.finalCta.ctaLabel}
             </Button>
           </div>
         </Container>
       </section>
+
+      <Contact defaultCategory={page.contactCategory} />
     </div>
   );
 }

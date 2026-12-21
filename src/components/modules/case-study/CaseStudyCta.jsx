@@ -2,6 +2,8 @@ import { Container } from "../../shared/Container.jsx";
 import { Button } from "../../shared/Button.jsx";
 
 export function CaseStudyCta({ cta }) {
+  const secondary = cta.secondary || cta.tertiary || cta.quaternary;
+
   return (
     <section className="section case-cta">
       <Container className="case-cta__inner">
@@ -9,31 +11,27 @@ export function CaseStudyCta({ cta }) {
           <p className="eyebrow">{cta.kicker}</p>
           <h2>{cta.title}</h2>
           <p>{cta.text}</p>
-          <p className="case-cta__smallprint">{cta.smallprint}</p>
+          {cta.smallprint ? (
+            <p className="case-cta__smallprint">{cta.smallprint}</p>
+          ) : null}
         </div>
         <div className="case-cta__actions">
-          <Button icon="none" to={cta.primary?.to || "/#contact"} variant="primary">
-            {cta.primary?.label || "Discuss a project"}
+          <Button
+            icon="none"
+            to={cta.primary?.to || "/#contact"}
+            variant="primary"
+          >
+            {cta.primary?.label || "Book a project"}
           </Button>
-          {cta.secondary ? (
-            <Button icon="none" to={cta.secondary.to} variant="ghost">
-              {cta.secondary.label}
-            </Button>
-          ) : null}
-          {cta.tertiary ? (
-            <Button icon="none" to={cta.tertiary.to} variant="ghost">
-              {cta.tertiary.label}
-            </Button>
-          ) : null}
-          {cta.quaternary ? (
+          {secondary ? (
             <Button
-              external={Boolean(cta.quaternary.external || cta.quaternary.href)}
-              href={cta.quaternary.href}
+              external={Boolean(secondary.external || secondary.href)}
+              href={secondary.href}
               icon="none"
-              to={cta.quaternary.to}
+              to={secondary.to}
               variant="ghost"
             >
-              {cta.quaternary.label}
+              {secondary.label}
             </Button>
           ) : null}
         </div>

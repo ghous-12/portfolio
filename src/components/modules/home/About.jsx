@@ -3,7 +3,7 @@ import { Container } from "../../shared/Container.jsx";
 import { RevealText } from "../../shared/RevealText.jsx";
 import { SectionHeading } from "../../shared/SectionHeading.jsx";
 import { useGsapContext } from "../../../hooks/useGsapContext.js";
-import { profile, siteConfig } from "../../../utils/constant.jsx";
+import { profile } from "../../../utils/constant.jsx";
 import { ResumeSection } from "./ResumeSection.jsx";
 
 export function About() {
@@ -67,7 +67,7 @@ export function About() {
       <Container>
         <SectionHeading
           eyebrow="About"
-          intro="A resume-shaped section with the details that matter most."
+          intro="Ownership of complex frontend systems — React, Shopify Plus, and tooling you can hire for."
           title="Frontend engineering with a builder's bias."
         />
 
@@ -78,15 +78,13 @@ export function About() {
 
           <div className="about-facts" aria-label="Profile facts">
             <div>
-              <span>Role</span>
-              <strong>{siteConfig.title}</strong>
+              <span>Flagship</span>
+              <strong>Spiegelmax · 72 live templates</strong>
             </div>
-            {siteConfig.location ? (
-              <div>
-                <span>Location</span>
-                <strong>{siteConfig.location}</strong>
-              </div>
-            ) : null}
+            <div>
+              <span>Open source</span>
+              <strong>2 npm packages published</strong>
+            </div>
             <div>
               <span>Focus</span>
               <strong>{profile.focus}</strong>

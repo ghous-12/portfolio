@@ -6,6 +6,7 @@ import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { Reveal } from "../../shared/Reveal.jsx";
 import { SectionHeading } from "../../shared/SectionHeading.jsx";
+import { Contact } from "../home/Contact.jsx";
 import { ProjectCard } from "../projects/ProjectCard.jsx";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
 import { useGsapContext } from "../../../hooks/useGsapContext.js";
@@ -77,7 +78,9 @@ export function ReactDevelopmentPage() {
     (project) => project.id === page.featuredProjects.primaryId,
   );
   const featuredImage =
-    featuredProject?.images?.find((image) => image?.src)?.src || "";
+    featuredProject?.coverImage ||
+    featuredProject?.images?.find((image) => image?.src)?.src ||
+    "";
   const supportingProjects = page.featuredProjects.supportingIds
     .map((id) => projects.find((project) => project.id === id))
     .filter(Boolean);
@@ -92,36 +95,26 @@ export function ReactDevelopmentPage() {
   useGsapContext(
     pageRef,
     ({ gsap }) => {
-      gsap.fromTo(
-        ".shopify-service-card",
-        { autoAlpha: 0, y: 36 },
-        {
-          autoAlpha: 1,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: {
-            start: "top 78%",
-            trigger: ".shopify-services-grid",
-          },
-          stagger: 0.06,
-          y: 0,
+      gsap.from(".shopify-service-card", {
+        duration: 0.75,
+        ease: "power3.out",
+        scrollTrigger: {
+          start: "top 78%",
+          trigger: ".shopify-services-grid",
         },
-      );
+        stagger: 0.06,
+        y: 28,
+      });
 
-      gsap.fromTo(
-        ".shopify-featured",
-        { autoAlpha: 0, y: 40 },
-        {
-          autoAlpha: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            start: "top 80%",
-            trigger: ".shopify-featured",
-          },
-          y: 0,
+      gsap.from(".shopify-featured", {
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          start: "top 80%",
+          trigger: ".shopify-featured",
         },
-      );
+        y: 32,
+      });
     },
     [],
   );
@@ -136,7 +129,7 @@ export function ReactDevelopmentPage() {
             <h1>{page.hero.title}</h1>
             <p className="shopify-hero__lead">{page.hero.description}</p>
             <div className="shopify-hero__actions">
-              <Button to={page.hero.primaryCta.to}>
+              <Button href={page.hero.primaryCta.href}>
                 {page.hero.primaryCta.label}
               </Button>
               <Button to={page.hero.secondaryCta.to} variant="ghost">
@@ -144,6 +137,56 @@ export function ReactDevelopmentPage() {
               </Button>
             </div>
           </Reveal>
+        </Container>
+      </section>
+
+      <section className="section shopify-featured-section" id="featured-projects">
+        <Container>
+          <SectionHeading
+            eyebrow={page.featuredProjects.eyebrow}
+            intro={page.featuredProjects.intro}
+            title={page.featuredProjects.title}
+          />
+          {featuredProject ? (
+            <div className="shopify-featured">
+              <div className="shopify-featured__visual">
+                {featuredImage ? (
+                  <img
+                    alt={`${featuredProject.title} interface preview`}
+                    decoding="async"
+                    src={featuredImage}
+                  />
+                ) : null}
+              </div>
+              <div className="shopify-featured__body">
+                <h3>{featuredProject.title}</h3>
+                <p>{page.featuredProjects.primarySummary}</p>
+                <p>{page.featuredProjects.primaryNote}</p>
+                <div className="shopify-featured__actions">
+                  <Button to={`/projects/${featuredProject.id}`}>
+                    View the project
+                  </Button>
+                  <Button to={page.featuredProjects.caseStudyTo} variant="ghost">
+                    {page.featuredProjects.caseStudyLabel}
+                  </Button>
+                  <Button
+                    href={page.featuredProjects.midCtaHref}
+                    variant="secondary"
+                  >
+                    {page.featuredProjects.midCtaLabel}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {supportingProjects.length ? (
+            <div className="featured-grid react-supporting-projects">
+              {supportingProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          ) : null}
         </Container>
       </section>
 
@@ -218,50 +261,6 @@ export function ReactDevelopmentPage() {
         </Container>
       </section>
 
-      <section className="section shopify-featured-section" id="featured-projects">
-        <Container>
-          <SectionHeading
-            eyebrow={page.featuredProjects.eyebrow}
-            intro={page.featuredProjects.intro}
-            title={page.featuredProjects.title}
-          />
-          {featuredProject ? (
-            <div className="shopify-featured">
-              <div className="shopify-featured__visual">
-                {featuredImage ? (
-                  <img
-                    alt={`${featuredProject.title} interface preview`}
-                    loading="lazy"
-                    src={featuredImage}
-                  />
-                ) : null}
-              </div>
-              <div className="shopify-featured__body">
-                <h3>{featuredProject.title}</h3>
-                <p>{page.featuredProjects.primarySummary}</p>
-                <p>{page.featuredProjects.primaryNote}</p>
-                <div className="shopify-featured__actions">
-                  <Button to={`/projects/${featuredProject.id}`}>
-                    View the project
-                  </Button>
-                  <Button to="/case-study/spiegelmax" variant="ghost">
-                    Read the case study
-                  </Button>
-                </div>
-              </div>
-            </div>
-          ) : null}
-
-          {supportingProjects.length ? (
-            <div className="featured-grid react-supporting-projects">
-              {supportingProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
-          ) : null}
-        </Container>
-      </section>
-
       <section className="section shopify-tech-section" id="technologies">
         <Container>
           <SectionHeading
@@ -328,12 +327,14 @@ export function ReactDevelopmentPage() {
             <p>{page.finalCta.text}</p>
           </div>
           <div className="case-cta__actions">
-            <Button icon="none" to={page.finalCta.to} variant="primary">
+            <Button href={page.finalCta.href} icon="none" variant="primary">
               {page.finalCta.ctaLabel}
             </Button>
           </div>
         </Container>
       </section>
+
+      <Contact defaultCategory={page.contactCategory} />
     </div>
   );
 }

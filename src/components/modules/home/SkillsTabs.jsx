@@ -24,13 +24,24 @@ const iconMap = {
   tools: FiTool,
 };
 
+const visibleSkillIds = [
+  "languages-frameworks",
+  "shopify",
+  "validation-forms",
+  "styling-ui",
+];
+
+const visibleSkillCategories = visibleSkillIds
+  .map((id) => skillCategories.find((category) => category.id === id))
+  .filter(Boolean);
+
 export function SkillsTabs() {
   const [activeIndex, setActiveIndex] = useState(0);
   const panelRef = useRef(null);
   const sectionRef = useRef(null);
   const tabRefs = useRef([]);
   const reducedMotion = useReducedMotion();
-  const activeCategory = skillCategories[activeIndex];
+  const activeCategory = visibleSkillCategories[activeIndex];
 
   useGsapContext(
     sectionRef,
@@ -105,12 +116,15 @@ export function SkillsTabs() {
   const handleKeyDown = (event, index) => {
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      moveToTab((index + 1) % skillCategories.length);
+      moveToTab((index + 1) % visibleSkillCategories.length);
     }
 
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      moveToTab((index - 1 + skillCategories.length) % skillCategories.length);
+      moveToTab(
+        (index - 1 + visibleSkillCategories.length) %
+          visibleSkillCategories.length,
+      );
     }
 
     if (event.key === "Home") {
@@ -120,7 +134,7 @@ export function SkillsTabs() {
 
     if (event.key === "End") {
       event.preventDefault();
-      moveToTab(skillCategories.length - 1);
+      moveToTab(visibleSkillCategories.length - 1);
     }
   };
 
@@ -129,13 +143,13 @@ export function SkillsTabs() {
       <Container>
         <SectionHeading
           eyebrow="Skills"
-          intro="No decorative percentage bars, just the tools and practices used in real work."
+          intro="The toolkit behind production React, Shopify Plus, and complex UI systems."
           title="A practical frontend and Shopify toolkit."
         />
 
         <div className="skills-shell">
           <div aria-label="Skill categories" className="skills-tabs" role="tablist">
-            {skillCategories.map((category, index) => {
+            {visibleSkillCategories.map((category, index) => {
               const Icon = iconMap[category.icon] || FiGitBranch;
               const selected = activeIndex === index;
 

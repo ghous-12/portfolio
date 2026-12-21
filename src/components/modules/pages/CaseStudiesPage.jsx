@@ -1,18 +1,25 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 import { Breadcrumbs } from "../../shared/Breadcrumbs.jsx";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { Reveal } from "../../shared/Reveal.jsx";
+import { ProjectArtwork } from "../projects/ProjectCard.jsx";
 import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
 import { useJsonLd } from "../../../hooks/useJsonLd.js";
 import { routeBreadcrumbs, toBreadcrumbList } from "../../../utils/breadcrumbs.js";
 import {
   caseStudyLandingPages,
+  projects,
   seo,
   siteConfig,
 } from "../../../utils/constant.jsx";
+
+const studyCovers = {
+  spiegelmax: "mirror-configurator",
+  curricula: "curricula",
+};
 
 export function CaseStudiesPage() {
   useDocumentTitle(
@@ -48,71 +55,64 @@ export function CaseStudiesPage() {
 
   return (
     <>
-      <section className="section page-hero services-page-hero">
+      <section className="section page-hero page-hero--compact case-studies-hero">
         <Container>
           <Reveal stagger y={24}>
             <Breadcrumbs items={routeBreadcrumbs[seo.caseStudies.path]} />
-            <p className="eyebrow">Case studies</p>
-            <h1>Engineering stories behind the work I shipped.</h1>
+            <h1>Ownership, architecture, and how the systems evolved.</h1>
             <p>
-              Project pages list what shipped. These case studies cover ownership,
-              architecture decisions, and how the systems evolved — choose the
-              story that matches the problem you care about.
+              Two deep engineering stories — open the one that matches the
+              problem you care about.
             </p>
-            <ul className="services-chooser">
-              <li>
-                <strong>Spiegelmax</strong> — Shopify Plus configurator frontend
-                from ~14 templates to 72 live in production.
-              </li>
-              <li>
-                <strong>Curricula</strong> — local-first React resume SPA with
-                Europass/Harvard preview parity and Word export.
-              </li>
-            </ul>
           </Reveal>
         </Container>
       </section>
 
-      <section className="section services-page-section">
+      <section className="section case-studies-index">
         <Container>
-          <div className="services-page-grid">
-            {caseStudyLandingPages.map((study, index) => (
-              <article className="service-card services-page-card" key={study.id}>
-                <span className="service-card__number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h2>{study.title}</h2>
-                <p>{study.description}</p>
-                {study.highlights?.length ? (
-                  <ul>
-                    {study.highlights.map((highlight) => (
-                      <li key={highlight}>
-                        <FiCheckCircle aria-hidden="true" />
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                <Link
-                  aria-label={`Read the ${study.title} case study`}
-                  className="text-link service-card__link"
-                  to={study.href}
-                >
-                  Read case study <FiArrowUpRight aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
+          <div className="case-studies-grid">
+            {caseStudyLandingPages.map((study) => {
+              const coverProject = projects.find(
+                (project) => project.id === studyCovers[study.id],
+              );
+
+              return (
+                <article className="case-study-entry" key={study.id}>
+                  <Link
+                    aria-label={`Read the ${study.title} case study`}
+                    className="case-study-entry__visual"
+                    to={study.href}
+                  >
+                    {coverProject ? (
+                      <ProjectArtwork priority project={coverProject} />
+                    ) : null}
+                  </Link>
+                  <div className="case-study-entry__body">
+                    <h2>
+                      <Link to={study.href}>{study.title}</Link>
+                    </h2>
+                    <p>{study.description}</p>
+                    {study.highlights?.length ? (
+                      <ul className="case-study-entry__metrics">
+                        {study.highlights.slice(0, 3).map((highlight) => (
+                          <li key={highlight}>{highlight}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <Link className="text-link" to={study.href}>
+                      Read case study <FiArrowUpRight aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
-          <div className="services-page-cta">
-            <p>
-              Prefer the shipping checklist first? Start on{" "}
-              <Link className="text-link" to="/projects">
-                projects
-              </Link>
-              , then come back for the engineering depth.
-            </p>
-            <Button to="/#contact">Start a conversation</Button>
+          <div className="case-studies-index__cta">
+            <Button to="/case-study/spiegelmax">Open Spiegelmax study</Button>
+            <Button to="/#contact" variant="ghost">
+              Book a project
+            </Button>
           </div>
         </Container>
       </section>

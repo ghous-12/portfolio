@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { useParams } from "react-router-dom";
+import { Button } from "../../shared/Button.jsx";
+import { Container } from "../../shared/Container.jsx";
 import { ProjectHero } from "../projects/ProjectHero.jsx";
 import { ProjectInformation } from "../projects/ProjectInformation.jsx";
 import { ProjectMediaCarousel } from "../projects/ProjectMediaCarousel.jsx";
@@ -9,6 +11,37 @@ import { useDocumentTitle } from "../../../hooks/useDocumentTitle.js";
 import { useJsonLd } from "../../../hooks/useJsonLd.js";
 import { routeBreadcrumbs, toBreadcrumbList } from "../../../utils/breadcrumbs.js";
 import { projects, siteConfig } from "../../../utils/constant.jsx";
+
+function relatedProjects(project) {
+  const projectClass = project.projectClass || "personal";
+  const peers = projects.filter(
+    (item) => (item.projectClass || "personal") === projectClass,
+  );
+  const peerIndex = peers.findIndex((item) => item.id === project.id);
+
+  if (peers.length > 1 && peerIndex >= 0) {
+    return {
+      previousProject: peerIndex > 0 ? peers[peerIndex - 1] : null,
+      nextProject:
+        peerIndex < peers.length - 1 ? peers[peerIndex + 1] : null,
+    };
+  }
+
+  // Flagship/study with no peer: point to the other elevated project if any.
+  if (projectClass !== "personal") {
+    const elevated = projects.filter(
+      (item) =>
+        item.id !== project.id &&
+        (item.projectClass === "flagship" || item.projectClass === "study"),
+    );
+    return {
+      previousProject: null,
+      nextProject: elevated[0] || null,
+    };
+  }
+
+  return { previousProject: null, nextProject: null };
+}
 
 export function ProjectDetailsPage() {
   const { projectId } = useParams();
@@ -67,16 +100,30 @@ export function ProjectDetailsPage() {
     return <NotFoundPage />;
   }
 
-  const previousProject =
-    projectIndex > 0 ? projects[projectIndex - 1] : projects[projects.length - 1];
-  const nextProject =
-    projectIndex < projects.length - 1 ? projects[projectIndex + 1] : projects[0];
+  const { previousProject, nextProject } = relatedProjects(project);
+  const isElevated =
+    project.projectClass === "flagship" || project.projectClass === "study";
 
   return (
     <>
       <ProjectHero project={project} />
       <ProjectMediaCarousel images={project.images} title={project.title} />
-      <ProjectVideos title={project.title} videos={project.videos} />
+      {isElevated || project.videos?.length ? (
+        <ProjectVideos title={project.title} videos={project.videos} />
+      ) : null}
+      <section className="section project-mid-cta">
+        <Container className="project-mid-cta__inner">
+          <p>Ready to talk about a similar build?</p>
+          <div className="project-mid-cta__actions">
+            {project.caseStudyPath ? (
+              <Button to={project.caseStudyPath} variant="secondary">
+                Read the case study
+              </Button>
+            ) : null}
+            <Button to="/#contact">Book a project</Button>
+          </div>
+        </Container>
+      </section>
       <ProjectInformation
         nextProject={nextProject}
         previousProject={previousProject}

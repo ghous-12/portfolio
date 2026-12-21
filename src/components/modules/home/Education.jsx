@@ -35,12 +35,14 @@ export function Education() {
         <SectionHeading
           align="center"
           eyebrow="Education"
-          intro="Academic background and current study path."
-          title="Computer science foundations in progress."
+          intro="Formal foundations that support production frontend work."
+          title="Computer science, in progress."
         />
 
-        <div className="education-list">
-          {education.map((item) => (
+        <div className="education-list education-list--compact">
+          {education
+            .filter((item) => item.degree.startsWith("BS "))
+            .map((item) => (
             <article className="education-card" key={`${item.degree}-${item.institution}`}>
               <p className="eyebrow">
                 {item.startDate} - {item.endDate}

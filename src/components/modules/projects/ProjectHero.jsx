@@ -1,29 +1,48 @@
-import { FiExternalLink, FiGithub } from "react-icons/fi";
+import { FiExternalLink, FiGithub, FiPackage } from "react-icons/fi";
 import { Breadcrumbs } from "../../shared/Breadcrumbs.jsx";
 import { Button } from "../../shared/Button.jsx";
 import { Container } from "../../shared/Container.jsx";
 import { routeBreadcrumbs } from "../../../utils/breadcrumbs.js";
 import { ProjectArtwork } from "./ProjectCard.jsx";
 
+function formatProjectTimeline(project) {
+  if (project.startDate && project.endDate && project.startDate === project.endDate) {
+    return project.startDate;
+  }
+
+  return [project.startDate, project.endDate].filter(Boolean).join(" – ");
+}
+
+function isNpmUrl(url) {
+  return Boolean(url && /npmjs\.com/i.test(url));
+}
+
+function getProjectClass(project) {
+  return project.projectClass || (project.featured ? "study" : "personal");
+}
+
 export function ProjectHero({ project }) {
-  const timeline = [project.startDate, project.endDate]
-    .filter(Boolean)
-    .join(" - ");
+  const projectClass = getProjectClass(project);
+  const isElevated = projectClass === "flagship" || projectClass === "study";
+  const timeline = formatProjectTimeline(project);
   const metaItems = [
-    project.association,
     project.role,
     project.status,
     timeline,
   ].filter(Boolean);
+  const npmLink = isNpmUrl(project.liveUrl);
+  const primaryIsCaseStudy = Boolean(project.caseStudyPath);
+  const liveLabel = npmLink ? "View on npm" : "Live website";
+  const LiveIcon = npmLink ? FiPackage : FiExternalLink;
+  const techLimit = isElevated ? 5 : 3;
 
   return (
-    <section className="section project-hero">
+    <section
+      className={`section project-hero project-hero--${projectClass}${isElevated ? " project-hero--elevated" : " project-hero--compact"}`}
+    >
       <Container className="project-hero__grid">
-        <div>
+        <div className="project-hero__copy">
           <Breadcrumbs items={routeBreadcrumbs[`/projects/${project.id}`]} />
-          {project.association ? (
-            <p className="eyebrow">{project.association}</p>
-          ) : null}
           <h1>{project.title}</h1>
           {project.shortDescription ? <p>{project.shortDescription}</p> : null}
 
@@ -35,50 +54,63 @@ export function ProjectHero({ project }) {
             </ul>
           ) : null}
 
-          {project.technologies?.length ? (
-            <ul className="tag-list tag-list--large" aria-label="Technologies">
-              {project.technologies.map((technology) => (
-                <li key={technology}>{technology}</li>
-              ))}
-            </ul>
-          ) : null}
-
           <div className="project-hero__actions">
-            {project.liveUrl ? (
+            {primaryIsCaseStudy ? (
+              <Button to={project.caseStudyPath} variant="primary">
+                Read the case study
+              </Button>
+            ) : project.liveUrl ? (
+              <Button external href={project.liveUrl} icon="none" variant="primary">
+                <span className="flex items-center gap-2">
+                  <LiveIcon aria-hidden="true" />
+                  {liveLabel}
+                </span>
+              </Button>
+            ) : (
+              <Button to="/#contact" variant="primary">
+                Book a project
+              </Button>
+            )}
+
+            {primaryIsCaseStudy && project.liveUrl ? (
               <Button
                 external
                 href={project.liveUrl}
                 icon="none"
-                variant="primary"
-              >
-                <span className="flex items-center gap-2">
-                  <FiExternalLink aria-hidden="true" />
-                  Live website
-                </span>
-              </Button>
-            ) : null}
-            {project.caseStudyPath ? (
-              <Button to={project.caseStudyPath} variant="secondary">
-                Read the case study
-              </Button>
-            ) : null}
-            {project.githubUrl ? (
-              <Button
-                external
-                href={project.githubUrl}
-                icon="none"
                 variant="secondary"
               >
                 <span className="flex items-center gap-2">
-                  <FiGithub aria-hidden="true" />
-                  GitHub
+                  <LiveIcon aria-hidden="true" />
+                  {liveLabel}
                 </span>
               </Button>
+            ) : primaryIsCaseStudy || project.liveUrl ? (
+              <Button to="/#contact" variant="ghost">
+                Book a project
+              </Button>
             ) : null}
-            <Button to="/#contact" variant="ghost">
-              Discuss a project
-            </Button>
           </div>
+
+          {project.githubUrl ? (
+            <p className="project-hero__secondary-links">
+              <a
+                className="text-link"
+                href={project.githubUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <FiGithub aria-hidden="true" /> GitHub repository
+              </a>
+            </p>
+          ) : null}
+
+          {project.technologies?.length ? (
+            <ul className="tag-list tag-list--large" aria-label="Technologies">
+              {project.technologies.slice(0, techLimit).map((technology) => (
+                <li key={technology}>{technology}</li>
+              ))}
+            </ul>
+          ) : null}
         </div>
 
         <div className="project-hero__visual">

@@ -15,7 +15,7 @@ export const spiegelmaxCaseStudy = {
     src: "/case-studies/spiegelmax/new.webp",
     alt: "Fourth UI redesign of the Spiegelmax configurator showing a live-preview stage and categorized configuration menu",
     overlayLabel: "Spiegelmax configurator · Fourth UI direction",
-    overlayStatus: "Redesign in progress",
+    overlayStatus: "Production live · fourth UI in progress",
   },
   stats: [
     { value: "~14 → 72", label: "Growth in product templates" },
@@ -290,18 +290,10 @@ export const spiegelmaxCaseStudy = {
     text: "Product visualization, conditional business rules, responsive UX, and real commerce integrations — built and evolved in production.",
     smallprint:
       "Illustrative UI screenshots supplied by the developer · Business analytics not asserted",
-    primary: { to: "/#contact", label: "Discuss a project" },
+    primary: { to: "/#contact", label: "Book a project" },
     secondary: {
-      to: "/services/shopify-product-configurators",
-      label: "Configurator services",
-    },
-    tertiary: {
       to: "/projects/mirror-configurator",
       label: "What shipped",
-    },
-    quaternary: {
-      to: "/services/shopify-development",
-      label: "Shopify development",
     },
   },
 };

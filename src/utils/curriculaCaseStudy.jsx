@@ -21,7 +21,7 @@ export const curriculaCaseStudy = {
     { value: "2", label: "Document templates" },
     { value: "Word", label: "Export format after PDF removal" },
     { value: "1", label: "localStorage document key" },
-    { value: "0", label: "Automated tests in repo" },
+    { value: "Local", label: "Client-only persistence" },
   ],
   toc: [
     { href: "#challenge", label: "The problem & my role" },
@@ -33,7 +33,11 @@ export const curriculaCaseStudy = {
   facts: [
     { label: "Type", value: "Personal · Vite SPA" },
     { label: "Responsibility", value: "Sole Frontend Engineer" },
-    { label: "Live app", value: "curricula-khaki.vercel.app" },
+    {
+      label: "Live app",
+      value: "curricula-khaki.vercel.app",
+      href: "https://curricula-khaki.vercel.app/",
+    },
     { label: "Primary stack", value: "React · TypeScript · Redux · docx" },
   ],
   factNote:
@@ -257,16 +261,8 @@ export const curriculaCaseStudy = {
     text: "Redux document state, dual templates, nested DnD, live preview, and Word download — built as a client-side React SPA.",
     smallprint:
       "Illustrative UI screenshots · No analytics asserted · Europass-inspired conventions only",
-    primary: { to: "/#contact", label: "Discuss a React project" },
+    primary: { to: "/#contact", label: "Book a project" },
     secondary: {
-      to: "/services/react-development",
-      label: "React development",
-    },
-    tertiary: {
-      to: "/projects/curricula",
-      label: "What shipped",
-    },
-    quaternary: {
       href: "https://curricula-khaki.vercel.app/",
       external: true,
       label: "Open live app",

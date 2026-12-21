@@ -111,6 +111,14 @@ export function Services() {
                   Explore React development <FiArrowUpRight aria-hidden="true" />
                 </Link>
               ) : null}
+              {service.title === "Form & Validation Architecture" ? (
+                <Link
+                  className="text-link service-card__link"
+                  to="/services/react-development"
+                >
+                  Explore form architecture <FiArrowUpRight aria-hidden="true" />
+                </Link>
+              ) : null}
             </article>
           ))}
         </div>

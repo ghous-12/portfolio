@@ -13,10 +13,22 @@ export function PageTransition({ children }) {
       return undefined;
     }
 
+    // Skip blur on unknown routes — it reads as a broken page, not polish.
+    const isNotFoundRoute =
+      !["/", "/projects", "/case-study", "/services"].some(
+        (path) =>
+          location.pathname === path ||
+          location.pathname.startsWith(`${path}/`),
+      ) && location.pathname !== "/";
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ref.current,
-        { autoAlpha: 0, filter: "blur(6px)", y: 22 },
+        {
+          autoAlpha: 0,
+          filter: isNotFoundRoute ? "blur(0px)" : "blur(6px)",
+          y: isNotFoundRoute ? 10 : 22,
+        },
         {
           autoAlpha: 1,
           duration: 0.65,

@@ -10,11 +10,11 @@ export function CaseStudyStats({ stats }) {
     ({ gsap }) => {
       gsap.fromTo(
         ".case-stats__grid li",
-        { autoAlpha: 0, y: 28 },
+        { opacity: 0.2, y: 20 },
         {
-          autoAlpha: 1,
           duration: 0.7,
           ease: "power3.out",
+          opacity: 1,
           scrollTrigger: {
             start: "top 80%",
             trigger: sectionRef.current,

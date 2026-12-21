@@ -18,7 +18,19 @@ export function CaseStudyAside({ toc, facts, factNote }) {
           {facts.map((fact) => (
             <div key={fact.label}>
               <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
+              <dd>
+                {fact.href ? (
+                  <a
+                    href={fact.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {fact.value}
+                  </a>
+                ) : (
+                  fact.value
+                )}
+              </dd>
             </div>
           ))}
         </dl>
