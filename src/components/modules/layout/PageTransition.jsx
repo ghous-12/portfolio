@@ -13,7 +13,7 @@ export function PageTransition({ children }) {
       return undefined;
     }
 
-    // Skip blur on unknown routes — it reads as a broken page, not polish.
+    // Skip cinematic wipe on unknown routes — keep recovery calm.
     const isNotFoundRoute =
       !["/", "/projects", "/case-study", "/services"].some(
         (path) =>
@@ -22,16 +22,32 @@ export function PageTransition({ children }) {
       ) && location.pathname !== "/";
 
     const ctx = gsap.context(() => {
+      if (isNotFoundRoute) {
+        gsap.fromTo(
+          ref.current,
+          { autoAlpha: 0.85, y: 12 },
+          {
+            autoAlpha: 1,
+            duration: 0.45,
+            ease: "power3.out",
+            y: 0,
+          },
+        );
+        return;
+      }
+
       gsap.fromTo(
         ref.current,
         {
-          autoAlpha: 0,
-          filter: isNotFoundRoute ? "blur(0px)" : "blur(6px)",
-          y: isNotFoundRoute ? 10 : 22,
+          autoAlpha: 0.92,
+          clipPath: "inset(0 0 12% 0)",
+          filter: "blur(4px)",
+          y: 28,
         },
         {
           autoAlpha: 1,
-          duration: 0.65,
+          clipPath: "inset(0 0 0% 0)",
+          duration: 0.75,
           ease: "power3.out",
           filter: "blur(0px)",
           y: 0,

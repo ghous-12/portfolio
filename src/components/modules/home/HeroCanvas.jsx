@@ -52,9 +52,9 @@ export function HeroCanvas({ progressRef }) {
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
     const material = new THREE.PointsMaterial({
-      color: 0xb8b8b8,
+      color: 0x8fa3c4,
       depthWrite: false,
-      opacity: 0.4,
+      opacity: 0.38,
       size: 0.048,
       sizeAttenuation: true,
       transparent: true,
@@ -79,9 +79,9 @@ export function HeroCanvas({ progressRef }) {
     );
 
     const accentMaterial = new THREE.PointsMaterial({
-      color: 0xe11d2e,
+      color: 0xb794f6,
       depthWrite: false,
-      opacity: 0.65,
+      opacity: 0.7,
       size: 0.07,
       sizeAttenuation: true,
       transparent: true,

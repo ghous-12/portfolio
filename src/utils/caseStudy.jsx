@@ -295,5 +295,17 @@ export const spiegelmaxCaseStudy = {
       to: "/projects/mirror-configurator",
       label: "What shipped",
     },
+    relatedLinks: [
+      {
+        to: "/services/shopify-development",
+        label: "Shopify Development",
+      },
+      {
+        to: "/services/shopify-product-configurators",
+        label: "Product Configurator Development",
+      },
+    ],
+    relatedIntro:
+      "This case study is the engineering proof behind my Shopify Plus and configurator work.",
   },
 };

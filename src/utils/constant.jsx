@@ -12,7 +12,7 @@ export const siteConfig = {
   resumeLabel: "Download resume",
   availability: "",
   description:
-    "I am a Software Engineer specializing in Shopify Plus development, React, TypeScript, custom e-commerce solutions, and scalable web applications.",
+    "Syed Ghous is a Software Engineer specializing in Shopify Plus frontend development, custom product configurators, and React frontend engineering.",
   footer: {
     eyebrow: "Available for thoughtful frontend work",
     ctaTitle: "Have a React or Shopify build that needs sharp execution?",
@@ -108,7 +108,7 @@ export const caseStudyLandingPages = [
 export const profile = {
   eyebrow: "Frontend Software Engineer",
   intro:
-    "I design and ship production-grade React experiences, Shopify Plus integrations, and complex UI systems with thoughtful state, validation, and performance choices.",
+    "I design and ship Shopify Plus storefronts, custom product configurators, and React frontend experiences with careful state, validation, and performance choices.",
   summary:
     "Frontend focused Software Engineer with hands-on experience building production-grade React applications, Shopify Plus integrations, and complex state-driven UIs. Architected and shipped complex systems. Published two open-source npm packages, demonstrating independent ownership of tooling beyond day-to-day feature work.",
   strengths: [
@@ -117,7 +117,7 @@ export const profile = {
     "Complex state-driven UI systems",
   ],
   focus: "React, Shopify Plus, tooling",
-  heroTechnologies: ["React", "Shopify Plus", "Complex UI systems"],
+  heroTechnologies: ["Shopify Plus", "Product configurators", "React"],
 };
 
 export const experience = [
@@ -1158,7 +1158,7 @@ export const formConfig = {
 
 export const seo = {
   home: {
-    title: "Syed Ghous | Software Engineer | React & Shopify Plus",
+    title: "Syed Ghous | Software Engineer | Shopify Plus & Configurators",
     description: siteConfig.description,
     path: "/",
   },
@@ -1234,7 +1234,7 @@ export const shopifyDevelopmentPage = {
     eyebrow: "Services",
     title: "Shopify development services I offer",
     intro:
-      "Four flagship Shopify frontend engagements — theme craft, Plus storefronts, React-in-theme features, and API-backed product flows.",
+      "Shopify Plus storefronts, theme customization, React-in-theme features, and API-backed product flows. Spiegelmax is the verified client Shopify engagement.",
   },
   services: [
     {

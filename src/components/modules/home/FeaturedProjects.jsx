@@ -38,7 +38,7 @@ export function FeaturedProjects() {
         <div className="section-split">
           <SectionHeading
             eyebrow="Featured projects"
-            intro="Three selected pieces of work from the project archive."
+            intro="Two selected pieces of work from the project archive."
             title="Systems with clear constraints and real shipping weight."
           />
           <Button to="/projects" variant="secondary">

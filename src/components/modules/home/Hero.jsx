@@ -28,15 +28,22 @@ export function Hero() {
     const ctx = gsap.context(() => {
       const titleLines = gsap.utils.toArray(".hero__title span > em");
 
-      // Keep name, copy, and hire CTA visible on first paint; enhance with motion only.
       gsap.fromTo(
         titleLines,
-        { yPercent: 28, opacity: 0.35 },
         {
-          duration: 0.9,
-          ease: "power3.out",
+          clipPath: "inset(0 0 100% 0)",
+          opacity: 0.4,
+          yPercent: 40,
+        },
+        {
+          clipPath: "inset(0 0 0% 0)",
+          duration: 1.05,
+          ease: "power4.out",
+          onComplete: () => {
+            gsap.set(titleLines, { clearProps: "clipPath" });
+          },
           opacity: 1,
-          stagger: 0.08,
+          stagger: 0.1,
           yPercent: 0,
         },
       );
@@ -48,16 +55,35 @@ export function Hero() {
           ".hero__actions",
           ".hero__contacts",
           ".hero__socials",
-          ".hero-portrait",
           ".hero-tech",
           ".scroll-cue",
         ],
-        { opacity: 0.2, y: 18 },
+        { opacity: 0.25, y: 22 },
         {
-          duration: 0.75,
+          delay: 0.2,
+          duration: 0.85,
           ease: "power3.out",
           opacity: 1,
-          stagger: 0.06,
+          stagger: 0.07,
+          y: 0,
+        },
+      );
+
+      gsap.fromTo(
+        ".hero-portrait",
+        {
+          clipPath: "inset(12% 12% 12% 12% round 22px)",
+          opacity: 0.45,
+          scale: 0.94,
+          y: 28,
+        },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 22px)",
+          delay: 0.12,
+          duration: 1.1,
+          ease: "power3.out",
+          opacity: 1,
+          scale: 1,
           y: 0,
         },
       );
@@ -73,18 +99,19 @@ export function Hero() {
           start: "top top",
           trigger: heroRef.current,
         },
-        y: 70,
+        y: 90,
       });
 
       gsap.to(".hero__content", {
         ease: "none",
+        opacity: 0.35,
         scrollTrigger: {
           end: "bottom top",
           scrub: 0.85,
           start: "top top",
           trigger: heroRef.current,
         },
-        y: 48,
+        y: 56,
       });
     }, heroRef);
 
@@ -164,16 +191,25 @@ export function Hero() {
             />
           </div>
           <ul className="hero-tech" aria-label="Core technologies">
-            {profile.heroTechnologies.map((technology) => (
-              <li key={technology}>{technology}</li>
+            {profile.heroTechnologies.map((technology, index) => (
+              <li
+                className={
+                  index === profile.heroTechnologies.length - 1
+                    ? "is-accent"
+                    : undefined
+                }
+                key={technology}
+              >
+                {technology}
+              </li>
             ))}
           </ul>
         </div>
       </Container>
       <a
+        aria-label="Scroll to featured work"
         className="scroll-cue"
         href="#featured-projects"
-        aria-label="Scroll to featured work"
       >
         <span />
       </a>

@@ -267,5 +267,13 @@ export const curriculaCaseStudy = {
       external: true,
       label: "Open live app",
     },
+    relatedLinks: [
+      {
+        to: "/services/react-development",
+        label: "React Development",
+      },
+    ],
+    relatedIntro:
+      "This case study is the React product proof behind my frontend development work.",
   },
 };

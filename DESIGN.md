@@ -1,56 +1,58 @@
 ---
 name: Syed Ghous Mohiuddin Portfolio
-description: Dark editorial portfolio for hiring and booking React / Shopify Plus craft.
+description: Night Harbor portfolio — deep purple void with lilac hire signal for React and Shopify Plus craft.
 colors:
-  ink-void: "#050505"
-  ink-soft: "#0c0c0c"
-  surface: "#121212"
-  surface-raised: "#1a1a1a"
-  surface-warm: "#161616"
-  text: "#f5f5f5"
-  text-soft: "#b8b8b8"
-  muted: "#8a8a8a"
-  signal-red: "#e11d2e"
-  signal-red-soft: "rgba(225, 29, 46, 0.22)"
-  line: "rgba(255, 255, 255, 0.1)"
-  line-strong: "rgba(255, 255, 255, 0.22)"
+  ink-void: "#0a0710"
+  ink-soft: "#120e1a"
+  surface: "#1a1424"
+  surface-raised: "#241c30"
+  surface-warm: "#1c1528"
+  text: "#f4f0f8"
+  text-soft: "#d2c9de"
+  muted: "#9a90a8"
+  lilac: "#b794f6"
+  lilac-deep: "#8b6bc9"
+  lilac-soft: "rgba(183, 148, 246, 0.22)"
+  lilac-hover: "#d4bfff"
+  ink-on-accent: "#120a1c"
+  line: "rgba(210, 200, 230, 0.12)"
+  line-strong: "rgba(210, 200, 230, 0.26)"
 typography:
   display:
-    fontFamily: "Newsreader, Iowan Old Style, Georgia, serif"
-    fontSize: "4rem"
-    fontWeight: 500
+    fontFamily: "Fraunces, Iowan Old Style, Georgia, serif"
+    fontSize: "clamp(3.4rem, 8.2vw, 6.2rem)"
+    fontWeight: 550
     lineHeight: 0.98
-    letterSpacing: "0em"
+    letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Newsreader, Iowan Old Style, Georgia, serif"
-    fontSize: "2.15rem"
-    fontWeight: 500
-    lineHeight: 1.18
-    letterSpacing: "0em"
+    fontFamily: "Fraunces, Iowan Old Style, Georgia, serif"
+    fontSize: "clamp(2.4rem, 4.6vw, 3.75rem)"
+    fontWeight: 550
+    lineHeight: 1.02
+    letterSpacing: "-0.025em"
   title:
-    fontFamily: "Manrope, Aptos, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Outfit, Aptos, Segoe UI, system-ui, sans-serif"
     fontSize: "1.45rem"
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "0em"
   body:
-    fontFamily: "Manrope, Aptos, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Outfit, Aptos, Segoe UI, system-ui, sans-serif"
     fontSize: "1.08rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.62
     letterSpacing: "0em"
   label:
-    fontFamily: "Manrope, Aptos, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Outfit, Aptos, Segoe UI, system-ui, sans-serif"
     fontSize: "0.76rem"
     fontWeight: 700
     lineHeight: 1.2
-    letterSpacing: "0em"
+    letterSpacing: "0.02em"
 rounded:
-  sm: "8px"
-  md: "14px"
-  lg: "18px"
-  xl: "20px"
-  pill: "999px"
+  control: "12px"
+  panel: "16px"
+  portrait: "22px"
+  nav: "18px"
 spacing:
   xs: "0.45rem"
   sm: "0.75rem"
@@ -60,38 +62,35 @@ spacing:
   section: "6rem"
 components:
   button-primary:
-    backgroundColor: "{colors.text}"
-    textColor: "{colors.ink-void}"
-    rounded: "{rounded.pill}"
-    padding: "0.78rem 1.15rem"
-    height: "3rem"
+    backgroundColor: "{colors.lilac}"
+    textColor: "{colors.ink-on-accent}"
+    rounded: "{rounded.control}"
+    padding: "0.78rem 1.25rem"
+    height: "3.05rem"
   button-primary-hover:
-    backgroundColor: "{colors.text}"
-    textColor: "{colors.ink-void}"
+    backgroundColor: "{colors.lilac-hover}"
+    textColor: "{colors.ink-on-accent}"
   button-secondary:
-    backgroundColor: "rgba(255, 255, 255, 0.06)"
+    backgroundColor: "rgba(210, 200, 230, 0.08)"
     textColor: "{colors.text}"
-    rounded: "{rounded.pill}"
-    padding: "0.78rem 1.15rem"
-    height: "3rem"
+    rounded: "{rounded.control}"
+    padding: "0.78rem 1.25rem"
+    height: "3.05rem"
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.text}"
-    rounded: "{rounded.pill}"
-    padding: "0.78rem 1.15rem"
-    height: "3rem"
+    rounded: "{rounded.control}"
+    padding: "0.78rem 1.25rem"
+    height: "3.05rem"
   nav-cta:
-    backgroundColor: "{colors.text}"
-    textColor: "{colors.ink-void}"
-    rounded: "{rounded.pill}"
+    backgroundColor: "{colors.lilac}"
+    textColor: "{colors.ink-on-accent}"
+    rounded: "{rounded.control}"
     padding: "0.72rem 0.95rem"
-  nav-cta-hover:
-    backgroundColor: "{colors.signal-red}"
-    textColor: "{colors.text}"
   input:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.control}"
     padding: "0.85rem 1rem"
 ---
 
@@ -99,103 +98,67 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Signal Desk"**
+**Creative North Star: "Night Harbor"**
 
-A dark editorial desk for serious hire-and-book decisions. The nameplate leads in Newsreader; Manrope carries the working copy; signal-red marks the one action that matters — Book a project. Atmosphere comes from fixed void black, a soft red wash, a quiet grid, and film grain — not purple glow kits or cream-serif templates.
+A deep-purple void for hire-and-book decisions — aubergine black like iPhone Deep Purple, not navy or verdant. Fraunces carries the nameplate; Outfit runs the working UI. Lilac marks Book a project. Atmosphere is violet wash + quiet grid.
 
-Proof leads chrome. Featured work, case studies, and experience show craft before claims. Forms stay category→service so merchants and agencies can name the job without chip soup. Motion is short, ease-out, and interruptible under reduced-motion.
+Proof still leads: Featured work before bio. Soft rectangular controls replace pill-everything. Portrait sits as a 4:5 plate, not a round badge.
 
 **Key Characteristics:**
-- Brand-first hero: name as display, one hire CTA, one proof CTA
-- Signal-red reserved for hire/book emphasis and sparse accents
-- Tonal surfaces + one ambient shadow; no multi-layer card chrome
-- Pill controls; soft 14–20px panels for content shells
-- Work-led IA: Featured → Experience → Services → About → Skills → Education → Contact
+- Deep purple void + lilac hire signal
+- Fraunces display / Outfit body
+- Soft rect controls (12px) and panels (16px)
+- Brand-first hero with tighter type measure
+- Work-led IA unchanged for conversion
 
 ## Colors
 
-Near-black void with cool neutrals and a single signal accent — never a second brand hue.
+Near-black aubergine with cool violet neutrals and a single lilac accent.
 
 ### Primary
-- **Signal Red** (#e11d2e): Nav Book CTA, accent rules, scroll-progress start, sparse highlights.
-- **Signal Red Soft** (rgba(225, 29, 46, 0.22)): Washes on body, about facts, focus halo companions.
+- **Lilac** (#b794f6): Hire CTAs, accent chips, sticky Book, focus companions.
+- **Lilac Deep** (#8b6bc9): Accent borders.
+- **Lilac Soft** (rgba(183, 148, 246, 0.22)): Washes and blooms.
+- **Lilac Hover** (#d4bfff): Primary hover lift.
 
 ### Neutral
-- **Ink Void** (#050505): Page ground (`--bg`).
-- **Ink Soft** (#0c0c0c): Soft ground (`--bg-soft`).
-- **Surface** (#121212) / **Surface Raised** (#1a1a1a) / **Surface Warm** (#161616): Panels and cards.
-- **Text** (#f5f5f5): Primary copy and primary button fill.
-- **Text Soft** (#b8b8b8) / **Muted** (#8a8a8a): Supporting copy and labels.
-- **Line** / **Line Strong**: Hairline borders at 10% / 22% white.
+- **Ink Void** (#0a0710): Page ground.
+- **Ink Soft** (#120e1a): Soft ground.
+- **Surface** / **Raised** / **Warm**: Panels (#1a1424 / #241c30 / #1c1528).
+- **Text** (#f4f0f8) / **Text Soft** (#d2c9de) / **Muted** (#9a90a8).
+- **Ink on Accent** (#120a1c): Text on lilac fills.
 
-**The One Signal Rule.** Red means hire/book or a deliberate accent — not decorative fill on every card.
+**The One Signal Rule.** Lilac means hire/book or a deliberate accent — not decorative fill on every card.
 
 ## Typography
 
-**Display / Body / Label Fonts:** Newsreader (display/headlines) and Manrope (UI, body, labels). Display stays medium weight and tight leading; body stays 1.6 with a ~680px measure on intros.
-
-### Hierarchy
-- **Display** (500, 4rem / 0.98): Section and page titles; hero name.
-- **Headline** (500, ~2.15rem / 1.18): About summary and large quotes.
-- **Title** (700, ~1.45–1.72rem): Card and panel titles.
-- **Body** (400, 1.08rem / 1.6): Intros and long copy.
-- **Label** (700, 0.76rem, uppercase): Eyebrows and meta — sparingly.
+**Display / Body:** Fraunces (soft optical display) and Outfit (geometric UI sans). Display tracking tight (−0.03em); section titles capped ~18ch.
 
 ## Layout
 
-Container max-width **1180px**, inline padding **1.25rem**. Section padding-block **6rem**. Section headings cap ~760px; intro paragraphs ~680px. Breakpoints in use: 380, 640, 900, 1023, 1080. Hero is a two-column desk at ≥1080; stacks below. Spacing rhythm favors tight action groups and generous section separation.
+Container 1180px. Hero grid aligns content to end with portrait as a vertical plate. Section padding 6rem. Prefer asymmetric proof blocks over equal card farms.
 
 ## Elevation & Depth
 
-Tonal layering first: translucent white fills (~3–4%) on void, inset highlights on resume panels, one ambient drop for navbar (scrolled), skills shell, and project cards.
-
-### Shadow Vocabulary
-- **Ambient** (`0 28px 90px rgba(0, 0, 0, 0.55)`): Raised shells and scrolled nav — never stacked multi-shadow kits.
-
-**The Flat Desk Rule.** Prefer border + tone over extra elevation; one shadow family only.
+One ambient shadow family. Borders use cool violet line tokens. Prefer tone over stacked shadows.
 
 ## Shapes
 
-- **Pill (999px):** Buttons, nav shell, chips, nav CTA.
-- **Panel (14–20px):** Skills, projects, services, contact, education.
-- **Small (8px / 4–5px):** Inputs, tight UI chrome.
-- **Circle:** Brand mark, icon buttons, portrait.
-
-Borders use `--line` / `--line-strong`; no hard neobrutal offsets.
+Controls 12px, panels 16px, portrait 22px, nav shell 18px. Avoid pill-everything.
 
 ## Components
 
-**Primary Button** — High-contrast hire/proof action. Pill; fill `--text` on `--bg`; hover lifts 2px; disabled at 0.62 opacity.
-
-**Secondary / Ghost Button** — Secondary: soft white wash. Ghost: transparent border. Same pill geometry and hover lift.
-
-**Nav CTA** — High-contrast Book a project (text-on-void, accent on hover); only primary-nav path to `#contact` (Contact link omitted from text links).
-
-**Inputs** — Surface fill, 8px radius, strong focus-visible ring from palette; error text names problem + recovery (mailto).
-
-**Navigation** — Pill frosted bar on scroll (`backdrop-filter` + ambient shadow); brand mark circle + Newsreader name.
-
-**Signature: Skills Tabs** — Four curated categories (must include Shopify); pill tabs + panel of skill chips.
-
-**Signature: Contact Service Picker** — Category then multi-select services (not flat chips); keep taxonomy intentional.
-
-**Cards (projects / services)** — Surface or soft wash, 18px radius; service cards use a top accent rule on hover — not left-edge bars.
+Primary buttons are lilac on deep-purple ink text. Nav Book matches. Sticky hire (mobile) uses lilac after scroll.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep Newsreader + Manrope and `#050505` / `#e11d2e` as the brand pair.
-- **Do** lead with work proof (Featured, case studies) before bio chrome.
+- **Do** keep Fraunces + Outfit and deep purple `#0a0710` / lilac `#b794f6`.
+- **Do** lead with work proof before bio chrome.
 - **Do** use Book a project as the single hire CTA in nav and hero.
 - **Do** preserve category→service contact selection.
-- **Do** show Shopify in the visible Skills tabs.
-- **Do** put Spiegelmax / 72-template proof first in Associate experience bullets.
-- **Do** honor `prefers-reduced-motion` for GSAP and canvas.
 
 ### Don't:
-- **Don't** invent testimonials, metrics, or outcomes not already in site copy.
-- **Don't** introduce a second accent hue or purple/cream template looks.
-- **Don't** duplicate Contact and Book as equal nav destinations to `#contact`.
-- **Don't** replace factual project or case-study substance without an explicit ask.
-- **Don't** use card grids as the hero structure or overlay promo badges on hero media.
-- **Don't** expand Shopify service listboxes past a short differentiated set (~5).
+- **Don't** revert to red, brass, or verdant as the brand accent without an explicit ask.
+- **Don't** invent testimonials or outcomes.
+- **Don't** use cream+terracotta template looks.

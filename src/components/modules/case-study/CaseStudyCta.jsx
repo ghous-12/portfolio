@@ -1,8 +1,10 @@
+import { Link } from "react-router-dom";
 import { Container } from "../../shared/Container.jsx";
 import { Button } from "../../shared/Button.jsx";
 
 export function CaseStudyCta({ cta }) {
   const secondary = cta.secondary || cta.tertiary || cta.quaternary;
+  const relatedLinks = cta.relatedLinks || [];
 
   return (
     <section className="section case-cta">
@@ -13,6 +15,18 @@ export function CaseStudyCta({ cta }) {
           <p>{cta.text}</p>
           {cta.smallprint ? (
             <p className="case-cta__smallprint">{cta.smallprint}</p>
+          ) : null}
+          {relatedLinks.length ? (
+            <div className="case-cta__related">
+              {cta.relatedIntro ? <p>{cta.relatedIntro}</p> : null}
+              <p className="case-cta__related-links">
+                {relatedLinks.map((link) => (
+                  <Link className="text-link" key={link.to} to={link.to}>
+                    {link.label}
+                  </Link>
+                ))}
+              </p>
+            </div>
           ) : null}
         </div>
         <div className="case-cta__actions">

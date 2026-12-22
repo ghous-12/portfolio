@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { siteConfig } from "../utils/constant.jsx";
+import { getShareImage } from "../utils/shareImages.js";
 
 function upsertMeta(attribute, key, content) {
-  if (!content) {
+  if (content === undefined || content === null || content === "") {
     return;
   }
 
@@ -14,7 +15,7 @@ function upsertMeta(attribute, key, content) {
     document.head.appendChild(element);
   }
 
-  element.setAttribute("content", content);
+  element.setAttribute("content", String(content));
 }
 
 function upsertCanonical(href) {
@@ -27,6 +28,22 @@ function upsertCanonical(href) {
   }
 
   link.setAttribute("href", href);
+}
+
+function removeCanonicalAndOgUrl() {
+  document.querySelector('link[rel="canonical"]')?.remove();
+  document.querySelector('meta[property="og:url"]')?.remove();
+}
+
+function applyShareImage(path) {
+  const image = getShareImage(path);
+
+  upsertMeta("property", "og:image", image.url);
+  upsertMeta("property", "og:image:alt", image.alt);
+  upsertMeta("property", "og:image:width", image.width);
+  upsertMeta("property", "og:image:height", image.height);
+  upsertMeta("name", "twitter:image", image.url);
+  upsertMeta("name", "twitter:image:alt", image.alt);
 }
 
 export function useDocumentTitle(title, description, path) {
@@ -52,8 +69,11 @@ export function useDocumentTitle(title, description, path) {
       upsertCanonical(canonicalUrl);
       upsertMeta("property", "og:url", canonicalUrl);
       upsertMeta("name", "robots", "index, follow, max-image-preview:large");
+      applyShareImage(path);
     } else if (path === null) {
       upsertMeta("name", "robots", "noindex, follow");
+      removeCanonicalAndOgUrl();
+      applyShareImage(null);
     }
   }, [title, description, path]);
 }

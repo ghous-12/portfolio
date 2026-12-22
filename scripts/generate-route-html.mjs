@@ -1,10 +1,11 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   routeBreadcrumbs,
   toBreadcrumbList,
 } from "../src/utils/breadcrumbs.js";
+import { getShareImage } from "../src/utils/shareImages.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, "..");
@@ -231,6 +232,7 @@ function buildPages(constantSource) {
       path: `/projects/${project.id}`,
       title: project.seoTitle,
       description: project.seoDescription,
+      heading: project.title,
     });
   }
 
@@ -307,6 +309,50 @@ function applySharedMeta(html, { title, description }) {
   return next;
 }
 
+function applyShareImage(html, path) {
+  const image = getShareImage(path);
+  let next = html;
+
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*property=["']og:image["'][^>]*content=["'])([^"']*)(["'])/i,
+    image.url,
+    "og:image",
+  );
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*property=["']og:image:alt["'][^>]*content=["'])([^"']*)(["'])/i,
+    image.alt,
+    "og:image:alt",
+  );
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*property=["']og:image:width["'][^>]*content=["'])([^"']*)(["'])/i,
+    String(image.width),
+    "og:image:width",
+  );
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*property=["']og:image:height["'][^>]*content=["'])([^"']*)(["'])/i,
+    String(image.height),
+    "og:image:height",
+  );
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*name=["']twitter:image["'][^>]*content=["'])([^"']*)(["'])/i,
+    image.url,
+    "twitter:image",
+  );
+  next = replaceAttrValue(
+    next,
+    /(<meta\s[^>]*name=["']twitter:image:alt["'][^>]*content=["'])([^"']*)(["'])/i,
+    image.alt,
+    "twitter:image:alt",
+  );
+
+  return next;
+}
+
 function buildPageJsonLd(page, extras = {}) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -347,6 +393,24 @@ function buildPageJsonLd(page, extras = {}) {
 }
 
 const SERVICE_PAGE_EXTRAS = {
+  "/": {
+    noscript: {
+      h1: "Syed Ghous Mohiuddin",
+      body: "Services include Shopify Plus storefront development, custom product configurators, and React frontend engineering for SaaS, dashboards, and product interfaces.",
+      links: [
+        { href: "/services", label: "Services" },
+        { href: "/services/shopify-development", label: "Shopify Development" },
+        {
+          href: "/services/shopify-product-configurators",
+          label: "Product Configurator Development",
+        },
+        { href: "/services/react-development", label: "React Development" },
+        { href: "/projects", label: "Projects" },
+        { href: "/case-study", label: "Case studies" },
+        { href: "/#contact", label: "Book a project" },
+      ],
+    },
+  },
   "/services": {
     service: {
       name: "Frontend engineering services",
@@ -357,11 +421,18 @@ const SERVICE_PAGE_EXTRAS = {
       ],
     },
     noscript: {
-      h1: "Focused React, Shopify, and product configurator services.",
-      body: "Shopify storefront work, custom product configurators, and React application frontends — choose the service page that matches the project.",
-      featured: "Proof of complex frontend work: Spiegelmax Mirror Configurator.",
-      ctaLabel: "Start a conversation",
-      ctaPath: "/#contact",
+      h1: "Pick the lane that matches your build.",
+      body: "Product configurators are the signature offer. Shopify storefronts and React product UIs sit beside it.",
+      links: [
+        {
+          href: "/services/shopify-product-configurators",
+          label: "Product Configurator Development",
+        },
+        { href: "/services/shopify-development", label: "Shopify Development" },
+        { href: "/services/react-development", label: "React Development" },
+        { href: "/case-study/spiegelmax", label: "Spiegelmax case study" },
+        { href: "/#contact", label: "Book a project" },
+      ],
     },
   },
   "/services/shopify-development": {
@@ -376,10 +447,19 @@ const SERVICE_PAGE_EXTRAS = {
     },
     noscript: {
       h1: "Shopify Developer for Custom Storefronts and Shopify Plus Solutions",
-      body: "Shopify development services including Shopify Plus development, Shopify theme development, React integration in Shopify themes, custom Shopify store development, and Shopify API integrations.",
-      featured: "Featured project: Spiegelmax Mirror Configurator on Shopify Plus.",
-      ctaLabel: "Discuss Your Shopify Project",
-      ctaPath: "/?category=Shopify%20Development#contact",
+      body: "Custom Shopify experiences, theme development and customization, Shopify Plus storefront work, React features inside themes, and API-backed product flows. Verified client proof: Spiegelmax.",
+      links: [
+        { href: "/projects/mirror-configurator", label: "Spiegelmax project" },
+        { href: "/case-study/spiegelmax", label: "Spiegelmax case study" },
+        {
+          href: "/services/shopify-product-configurators",
+          label: "Product Configurator Development",
+        },
+        {
+          href: "/?category=Shopify%20Development#contact",
+          label: "Discuss Your Shopify Project",
+        },
+      ],
     },
   },
   "/services/shopify-product-configurators": {
@@ -394,10 +474,16 @@ const SERVICE_PAGE_EXTRAS = {
     },
     noscript: {
       h1: "Custom Shopify Product Configurator Development",
-      body: "Custom Shopify product configurators with dynamic product options, conditional configuration logic, custom dimensions, dynamic pricing, and React-powered interfaces for complex e-commerce products.",
-      featured: "Featured project: Spiegelmax Mirror Configurator on Shopify Plus.",
-      ctaLabel: "Discuss Your Project",
-      ctaPath: "/?category=Product%20Configurators#contact",
+      body: "Custom Shopify product configurators with dynamic options, conditional logic, dimensions, live pricing, and React interfaces embedded in the storefront. Strongest proof: Spiegelmax.",
+      links: [
+        { href: "/projects/mirror-configurator", label: "Spiegelmax project" },
+        { href: "/case-study/spiegelmax", label: "Spiegelmax case study" },
+        { href: "/services/shopify-development", label: "Shopify Development" },
+        {
+          href: "/?category=Product%20Configurators#contact",
+          label: "Discuss Your Project",
+        },
+      ],
     },
   },
   "/services/react-development": {
@@ -411,29 +497,40 @@ const SERVICE_PAGE_EXTRAS = {
       ],
     },
     noscript: {
-      h1: "React Frontend Development for Modern Web Applications",
-      body: "I build responsive React applications, SaaS interfaces, business dashboards, and API-integrated web experiences.",
-      featured: "Selected work includes the Spiegelmax Mirror Configurator frontend, import-pilot, and mini-rte.",
-      ctaLabel: "Let's Discuss Your Project",
-      ctaPath: "/?category=React%20and%20Frontend%20Development#contact",
+      h1: "React frontends for SaaS, dashboards, and custom apps",
+      body: "Responsive React interfaces for SaaS platforms, dashboards, business applications, and API-integrated frontend work. Curricula is the featured React product proof.",
+      links: [
+        { href: "/projects/curricula", label: "Curricula project" },
+        { href: "/case-study/curricula", label: "Curricula case study" },
+        { href: "/projects", label: "Projects" },
+        {
+          href: "/?category=React%20and%20Frontend%20Development#contact",
+          label: "Discuss Your Project",
+        },
+      ],
     },
   },
   "/projects": {
     noscript: {
       h1: "Selected systems I designed, shipped, and still own.",
       body: "Work I shipped: the Spiegelmax Shopify Plus configurator, Curricula, Brief Forge, Page Pulse, and open-source packages import-pilot and mini-rte.",
-      featured: "Case studies cover engineering depth — they are not second copies of the project pages.",
-      ctaLabel: "Spiegelmax project",
-      ctaPath: "/projects/mirror-configurator",
+      links: [
+        { href: "/projects/mirror-configurator", label: "Spiegelmax project" },
+        { href: "/projects/curricula", label: "Curricula project" },
+        { href: "/case-study", label: "Case studies" },
+        { href: "/#contact", label: "Book a project" },
+      ],
     },
   },
   "/case-study": {
     noscript: {
-      h1: "Engineering stories behind the work I shipped.",
-      body: "Case studies for the Spiegelmax Shopify Plus configurator and Curricula, a Word-first React resume SPA — ownership, architecture, and how each system evolved.",
-      featured: "Project pages list what shipped; case studies cover the engineering depth.",
-      ctaLabel: "Spiegelmax case study",
-      ctaPath: "/case-study/spiegelmax",
+      h1: "Ownership, architecture, and how the systems evolved.",
+      body: "Two engineering case studies: the Spiegelmax Shopify Plus configurator and Curricula, a Word-first React resume SPA.",
+      links: [
+        { href: "/case-study/spiegelmax", label: "Spiegelmax case study" },
+        { href: "/case-study/curricula", label: "Curricula case study" },
+        { href: "/#contact", label: "Book a project" },
+      ],
     },
   },
   "/case-study/spiegelmax": {
@@ -446,11 +543,17 @@ const SERVICE_PAGE_EXTRAS = {
       },
     },
     noscript: {
-      h1: "From about 14 templates to 72 live in production.",
-      body: "How I evolved the Spiegelmax Shopify Plus configurator frontend through four UI stages. The project page lists what shipped; this case study is the engineering story.",
-      featured: "Frontend ownership only — I did not build the backend.",
-      ctaLabel: "What shipped",
-      ctaPath: "/projects/mirror-configurator",
+      h1: "From ~14 templates to 72 live in production.",
+      body: "How I evolved the Spiegelmax Shopify Plus configurator frontend through four UI stages. Frontend ownership only — I did not build the backend.",
+      links: [
+        { href: "/projects/mirror-configurator", label: "What shipped" },
+        { href: "/services/shopify-development", label: "Shopify Development" },
+        {
+          href: "/services/shopify-product-configurators",
+          label: "Product Configurator Development",
+        },
+        { href: "/#contact", label: "Book a project" },
+      ],
     },
   },
   "/case-study/curricula": {
@@ -464,10 +567,12 @@ const SERVICE_PAGE_EXTRAS = {
     },
     noscript: {
       h1: "Two resume conventions. One Word-first SPA.",
-      body: "How I built Curricula — a local-first React resume builder where Europass and Harvard live previews stay aligned with Word (.docx) export.",
-      featured: "Europass-inspired conventions only — not an official EU-certified generator. No backend.",
-      ctaLabel: "What shipped",
-      ctaPath: "/projects/curricula",
+      body: "How I built Curricula — a local-first React resume builder where Europass and Harvard live previews stay aligned with Word (.docx) export. No backend. Europass-inspired conventions only.",
+      links: [
+        { href: "/projects/curricula", label: "What shipped" },
+        { href: "/services/react-development", label: "React Development" },
+        { href: "/#contact", label: "Book a project" },
+      ],
     },
   },
   "/projects/mirror-configurator": {
@@ -482,11 +587,17 @@ const SERVICE_PAGE_EXTRAS = {
       },
     },
     noscript: {
-      h1: "Spiegelmax Mirror Configurator",
+      h1: "Spiegelmax Mirror Configurator (Shopify Plus)",
       body: "What I shipped on the Spiegelmax Shopify Plus configurator: 72 live product templates, React storefront embedding, live pricing, and cart payloads for fulfillment.",
-      featured: "Read the case study for how the UI grew from about 14 templates to 72.",
-      ctaLabel: "Read the case study",
-      ctaPath: "/case-study/spiegelmax",
+      links: [
+        { href: "/case-study/spiegelmax", label: "Read the case study" },
+        { href: "/services/shopify-development", label: "Shopify Development" },
+        {
+          href: "/services/shopify-product-configurators",
+          label: "Product Configurator Development",
+        },
+        { href: "/#contact", label: "Book a project" },
+      ],
     },
   },
   "/projects/curricula": {
@@ -503,9 +614,11 @@ const SERVICE_PAGE_EXTRAS = {
     noscript: {
       h1: "Curricula — Europass & Harvard Resume Builder",
       body: "I built Curricula as a Vite + React SPA for drafting resumes in Europass or Harvard style with live preview, drag-and-drop sections, and Word (.docx) export.",
-      featured: "Personal SPA — Europass-inspired conventions, not official EU certification.",
-      ctaLabel: "Read the case study",
-      ctaPath: "/case-study/curricula",
+      links: [
+        { href: "/case-study/curricula", label: "Read the case study" },
+        { href: "/services/react-development", label: "React Development" },
+        { href: "/#contact", label: "Book a project" },
+      ],
     },
   },
   "/projects/brief-forge": {
@@ -521,10 +634,12 @@ const SERVICE_PAGE_EXTRAS = {
     },
     noscript: {
       h1: "Brief Forge",
-      body: "I built Brief Forge, a React + Vite SPA that collects five client answers, generates a structured developer brief with Google Gemini, and exports a PDF with jsPDF.",
-      featured: "Personal tooling — browser-side Gemini calls, not a multi-user SaaS.",
-      ctaLabel: "React frontend development",
-      ctaPath: "/services/react-development",
+      body: "I built Brief Forge, a React + Vite SPA that collects five client answers, generates a structured developer brief with Google Gemini, and exports a PDF with jsPDF. Personal tooling, not a client engagement.",
+      links: [
+        { href: "/projects", label: "Projects" },
+        { href: "/services/react-development", label: "React Development" },
+        { href: "/#contact", label: "Book a project" },
+      ],
     },
   },
   "/projects/page-pulse": {
@@ -540,10 +655,12 @@ const SERVICE_PAGE_EXTRAS = {
     },
     noscript: {
       h1: "Page Pulse",
-      body: "I built Page Pulse, a React and Vite SPA that analyzes a URL with Google PageSpeed Insights (mobile) and shows the performance score, lab metrics, and ranked fixes.",
-      featured: "Personal developer tooling — not a client SaaS dashboard.",
-      ctaLabel: "React frontend development",
-      ctaPath: "/services/react-development",
+      body: "I built Page Pulse, a React and Vite SPA that analyzes a URL with Google PageSpeed Insights (mobile) and shows the performance score, lab metrics, and ranked fixes. Personal developer tooling.",
+      links: [
+        { href: "/projects", label: "Projects" },
+        { href: "/services/react-development", label: "React Development" },
+        { href: "/#contact", label: "Book a project" },
+      ],
     },
   },
   "/projects/import-pilot": {
@@ -559,10 +676,11 @@ const SERVICE_PAGE_EXTRAS = {
     },
     noscript: {
       h1: "import-pilot",
-      body: "I designed and published import-pilot, an AST-based npm CLI that safely bulk-adds and merges JavaScript and TypeScript imports.",
-      featured: "Independent developer tooling, not a client SaaS product.",
-      ctaLabel: "React frontend development",
-      ctaPath: "/services/react-development",
+      body: "I designed and published import-pilot, an AST-based npm CLI that safely bulk-adds and merges JavaScript and TypeScript imports. Independent developer tooling, not a client SaaS product.",
+      links: [
+        { href: "/projects", label: "Projects" },
+        { href: "/services/react-development", label: "React Development" },
+      ],
     },
   },
   "/projects/mini-rte": {
@@ -578,30 +696,40 @@ const SERVICE_PAGE_EXTRAS = {
     },
     noscript: {
       h1: "mini-rte",
-      body: "I built and published mini-rte, a small React rich text editor with no runtime dependencies and constrained HTML or markdown output.",
-      featured: "Open-source package, not a client editor product.",
-      ctaLabel: "React frontend development",
-      ctaPath: "/services/react-development",
+      body: "I built and published mini-rte, a small React rich text editor with no runtime dependencies and constrained HTML or markdown output. Open-source package, not a client editor product.",
+      links: [
+        { href: "/projects", label: "Projects" },
+        { href: "/services/react-development", label: "React Development" },
+      ],
     },
   },
 };
 
-const ROUTE_SHARE_IMAGES = {
-  "/projects/mirror-configurator":
-    "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
-  "/case-study/spiegelmax":
-    "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
-  "/case-study/curricula":
-    "https://www.syedghous.com/curricula/cover.png",
-  "/services/shopify-product-configurators":
-    "https://www.syedghous.com/spiegelmax/Spiegelmax-1.webp",
-  "/projects/curricula": "https://www.syedghous.com/curricula/cover.png",
-  "/projects/brief-forge": "https://www.syedghous.com/brief-forge/cover.png",
-  "/projects/page-pulse": "https://www.syedghous.com/page-pulse/cover.png",
-  "/projects/import-pilot":
-    "https://www.syedghous.com/import-pilot/import-pilot-1.webp",
-  "/projects/mini-rte": "https://www.syedghous.com/mini-rte/mini-rte-4.webp",
-};
+function buildNoscript(page, noscript) {
+  const heading = noscript.h1 || page.heading || page.title;
+  const links = (noscript.links || [])
+    .map(
+      (link) =>
+        `<li><a href="${escapeAttr(link.href)}">${escapeHtml(link.label)}</a></li>`,
+    )
+    .join("");
+
+  return `<noscript>
+      <main>
+        <h1>${escapeHtml(heading)}</h1>
+        <p>${escapeHtml(page.description)}</p>
+        <p>${escapeHtml(noscript.body)}</p>
+        <ul>${links}</ul>
+      </main>
+    </noscript>`;
+}
+
+function stripHomeWebpageJsonLd(html) {
+  return html.replace(
+    /\s*<script type="application\/ld\+json" id="home-webpage-jsonld">[\s\S]*?<\/script>/i,
+    "",
+  );
+}
 
 function applyRouteMeta(html, page) {
   let next = applySharedMeta(html, page);
@@ -620,44 +748,21 @@ function applyRouteMeta(html, page) {
     "og:url",
   );
 
-  const shareImage = ROUTE_SHARE_IMAGES[page.path];
-  if (shareImage) {
-    next = replaceAttrValue(
-      next,
-      /(<meta\s[^>]*property=["']og:image["'][^>]*content=["'])([^"']*)(["'])/i,
-      shareImage,
-      "og:image",
-    );
-    next = replaceAttrValue(
-      next,
-      /(<meta\s[^>]*name=["']twitter:image["'][^>]*content=["'])([^"']*)(["'])/i,
-      shareImage,
-      "twitter:image",
-    );
-  }
+  next = applyShareImage(next, page.path);
 
   const extras = SERVICE_PAGE_EXTRAS[page.path];
-  const crumbs = routeBreadcrumbs[page.path];
-  if (extras || crumbs) {
+
+  if (page.path !== "/") {
+    next = stripHomeWebpageJsonLd(next);
     const jsonLd = JSON.stringify(buildPageJsonLd(page, extras || {}));
     next = next.replace(
       /<\/head>/i,
-      `    <script type="application/ld+json">${jsonLd}</script>\n  </head>`,
+      `    <script type="application/ld+json" id="page-jsonld">${jsonLd}</script>\n  </head>`,
     );
   }
 
   if (extras?.noscript) {
-    // Provide crawlable fallback content for non-JS agents without affecting the SPA root.
-    const noscript = `<noscript>
-      <main>
-        <h1>${escapeHtml(extras.noscript.h1)}</h1>
-        <p>${escapeHtml(page.description)}</p>
-        <p>${escapeHtml(extras.noscript.body)}</p>
-        <p>${escapeHtml(extras.noscript.featured)}</p>
-        <p><a href="${escapeAttr(`${page.siteUrl}${extras.noscript.ctaPath}`)}">${escapeHtml(extras.noscript.ctaLabel)}</a></p>
-      </main>
-    </noscript>`;
-
+    const noscript = buildNoscript(page, extras.noscript);
     next = next.replace(
       /(<div id=["']root["']><\/div>)/i,
       `$1\n    ${noscript}`,
@@ -684,15 +789,40 @@ function applyNotFoundMeta(html, { title, description }) {
     "robots meta",
   );
 
-  // Avoid advertising the homepage as the canonical of unknown URLs.
+  next = applyShareImage(next, null);
+
   next = next.replace(/\s*<link\s[^>]*rel=["']canonical["'][^>]*\/?>\s*/i, "\n");
   next = next.replace(
     /\s*<meta\s[^>]*property=["']og:url["'][^>]*\/?>\s*/i,
     "\n",
   );
+  next = stripHomeWebpageJsonLd(next);
+  next = next.replace(
+    /\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/gi,
+    "",
+  );
+
+  const noscript = `<noscript>
+      <main>
+        <h1>This page isn’t available.</h1>
+        <p>${escapeHtml(description)}</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </main>
+    </noscript>`;
+
+  next = next.replace(/(<div id=["']root["']><\/div>)/i, `$1\n    ${noscript}`);
 
   if (/rel=["']canonical["']/i.test(next)) {
     throw new Error("404.html still contains a canonical link");
+  }
+
+  if (/application\/ld\+json/i.test(next)) {
+    throw new Error("404.html still contains JSON-LD");
   }
 
   if (!/content=["']noindex,\s*follow["']/i.test(next)) {
@@ -724,8 +854,41 @@ function outputPathForRoute(path) {
   return join(rootDir, "dist", ...segments, "index.html");
 }
 
+function findLatinFont(files, family) {
+  return files.find(
+    (file) =>
+      file.startsWith(`${family}-latin-`) &&
+      !file.startsWith(`${family}-latin-ext-`) &&
+      file.endsWith(".woff2"),
+  );
+}
+
+function injectFontPreloads(html) {
+  const assetsDir = join(rootDir, "dist", "assets");
+  const files = readdirSync(assetsDir);
+  const fraunces = findLatinFont(files, "fraunces");
+  const outfit = findLatinFont(files, "outfit");
+
+  if (!fraunces || !outfit) {
+    throw new Error(
+      `Could not find latin font files for preload. Found: ${files.filter((file) => file.endsWith(".woff2")).join(", ")}`,
+    );
+  }
+
+  const tags = [
+    `<link rel="preload" href="/assets/${fraunces}" as="font" type="font/woff2" crossorigin />`,
+    `<link rel="preload" href="/assets/${outfit}" as="font" type="font/woff2" crossorigin />`,
+  ].join("\n    ");
+
+  if (/rel=["']preload["'][^>]*as=["']font["']/i.test(html)) {
+    return html;
+  }
+
+  return html.replace(/<\/head>/i, `    ${tags}\n  </head>`);
+}
+
 function main() {
-  const templateHtml = readFileSync(distIndexPath, "utf8");
+  const templateHtml = injectFontPreloads(readFileSync(distIndexPath, "utf8"));
   const constantSource = readFileSync(constantPath, "utf8");
   const pages = buildPages(constantSource);
   const notFound = extractNotFoundPage(constantSource);
